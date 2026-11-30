@@ -45,6 +45,18 @@ async function setup({ cutoff = PAST } = {}) {
   return { d1, phone, stranger, env: { DB: d1, CORS_ORIGIN: "*", DEVICE_LOOKUP_SIGNING_CUTOFF: cutoff } };
 }
 
+// The rate limits count in one-minute windows (Math.floor(now / 60)). A test that
+// fills a window and then expects the next call to be refused fails if the real
+// clock crosses a minute while it runs (CI run 45809565952 did, at 11:20:00 UTC:
+// call 601 landed in a fresh window and got 200). So the rate limit tests hold the
+// clock still in the middle of the current minute. The Worker code is unchanged.
+function inOneMinute(fn) {
+  const real = Date.now;
+  const mid = Math.floor(real() / 60000) * 60000 + 30000;
+  Date.now = () => mid;
+  return Promise.resolve().then(fn).finally(() => { Date.now = real; });
+}
+
 // The header org-entry.html sends (deviceLookupHeaders).
 async function proof(device, { kind, org = "sample-club", ts = Math.floor(Date.now() / 1000), pub = device.pub, tamper } = {}) {
   const payload = { mode: "device_lookup", kind, org, pub, ts, v: 1 };
@@ -173,7 +185,7 @@ test("REFUSED: a signed proof from org A's page never answers for org B", async 
 });
 
 // ---- rate limits ----
-test("RATE LIMIT: one device key is limited to 20 lookups a minute per org; other phones are unaffected", async () => {
+test("RATE LIMIT: one device key is limited to 20 lookups a minute per org; other phones are unaffected", () => inOneMinute(async () => {
   const { env, phone, stranger } = await setup();
   for (let i = 0; i < 20; i++) assert.equal((await lookup(env, "recognize", phone.fp, { ip: "203.0.113.1" })).status, 200, "call " + (i + 1));
   const over = await lookup(env, "recognize", phone.fp, { ip: "203.0.113.2" });
@@ -182,9 +194,9 @@ test("RATE LIMIT: one device key is limited to 20 lookups a minute per org; othe
   assert.equal(over.data.retry_after, 60);
   assert.ok(noDetail(over));
   assert.equal((await lookup(env, "recognize", stranger.fp, { ip: "203.0.113.1" })).status, 200);
-});
+}));
 
-test("RATE LIMIT: unproven lookups from one network: 600 a minute per org; another network or org is not blocked", async () => {
+test("RATE LIMIT: unproven lookups from one network: 600 a minute per org; another network or org is not blocked", () => inOneMinute(async () => {
   const { env } = await setup();
   let lastOk = 0;
   for (let i = 0; i < 600; i++) {
@@ -195,9 +207,9 @@ test("RATE LIMIT: unproven lookups from one network: 600 a minute per org; anoth
   assert.equal((await lookup(env, "recognize", "fp_guess_extra001", { ip: "198.51.100.7" })).status, 429);
   assert.equal((await lookup(env, "recognize", "fp_guess_extra001", { ip: "198.51.100.8" })).status, 200, "another network is not blocked");
   assert.equal((await lookup(env, "recognize", "fp_guess_extra001", { orgKey: "other-club", ip: "198.51.100.7" })).status, 200, "another org is not blocked");
-});
+}));
 
-test("RATE LIMIT: signed lookups never count towards the network limit (a busy door of new phones is never slowed)", async () => {
+test("RATE LIMIT: signed lookups never count towards the network limit (a busy door of new phones is never slowed)", () => inOneMinute(async () => {
   const { env, phone, stranger } = await setup();
   // the network is used up by unproven lookups...
   for (let i = 0; i < 600; i++) await lookup(env, "recognize", "fp_fill_" + String(i).padStart(7, "0"), { ip: "198.51.100.9" });
@@ -209,9 +221,9 @@ test("RATE LIMIT: signed lookups never count towards the network limit (a busy d
       assert.equal(r.status, 200, kind);
     }
   }
-});
+}));
 
-test("RATE LIMIT (b): someone with a receipt fingerprint cannot block that person's phone", async () => {
+test("RATE LIMIT (b): someone with a receipt fingerprint cannot block that person's phone", () => inOneMinute(async () => {
   const { env, phone } = await setup();
   // 25 unproven lookups for the victim's fingerprint, from anywhere
   for (let i = 0; i < 25; i++) await lookup(env, "active-checkin", phone.fp, { ip: "203.0.113." + (i % 5) });
@@ -222,14 +234,14 @@ test("RATE LIMIT (b): someone with a receipt fingerprint cannot block that perso
   assert.equal(mine.data.checkin_id, "ci-1");
   const rec = await lookup(env, "recognize", phone.fp, { proofHeader: await proof(phone, { kind: "recognize" }) });
   assert.equal(rec.data.name, "Sam Example");
-});
+}));
 
-test("RATE LIMIT: a phone's own signed lookups are capped at 60 a minute (its own bucket)", async () => {
+test("RATE LIMIT: a phone's own signed lookups are capped at 60 a minute (its own bucket)", () => inOneMinute(async () => {
   const { env, phone } = await setup();
   const header = await proof(phone, { kind: "recognize" });
   for (let i = 0; i < 60; i++) assert.equal((await lookup(env, "recognize", phone.fp, { proofHeader: header })).status, 200, "call " + (i + 1));
   assert.equal((await lookup(env, "recognize", phone.fp, { proofHeader: header })).status, 429);
-});
+}));
 
 test("answers are never cached by the browser", async () => {
   const { env, phone } = await setup();
