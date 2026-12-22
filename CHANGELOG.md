@@ -2,6 +2,10 @@
 
 Release history of the dashboard shell, newest first. It used to live in one very long comment on the `CACHE_VERSION` line in `sw.js`. Copied here unchanged on 10 Nov 2026 (review 5.3) so it can be read on a phone. Each entry starts with its service-worker cache version where the original had one.
 
+## irlid-shell-v225
+
+v6.8.34 — Last seen shows the latest check-in date in London time, including visits before today.
+
 ## irlid-shell-v224
 
 v6.8.33 Attendance — Today shows an em dash in First seen and Last seen until an expected attendee checks in.

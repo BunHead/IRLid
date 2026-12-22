@@ -496,11 +496,13 @@ test("slug-level picker (GET /org/expected): redacted, active people only, and c
 });
 
 test("slug-level lookup by device key (GET /org/active-checkin): an org only ever matches its own check-ins", async () => {
-  // Design: the phone asks "am I already signed in?" with its own device key
-  // and the venue slug, no login. A device key from A, sent for B, matches
-  // nothing in B, and the reverse. (A key that is known can still be looked up
-  // in the org that holds it: reported to Spencer, not changed here.)
   const { env } = makeEnv();
+  // After the signing cutoff an unsigned lookup cannot reveal even presence.
+  env.DEVICE_LOOKUP_SIGNING_CUTOFF = "1";
+  const limited = await call(env, "GET", "/org/active-checkin?device_pub=fp_ada_aaa_00000001", { orgId: B.id });
+  assert.deepEqual(limited.data, { limited: true });
+  // Exercise the legacy full response too, so redaction cannot mask a match.
+  env.DEVICE_LOOKUP_SIGNING_CUTOFF = String(NOW() + 3600);
   const aKeyAtB = await call(env, "GET", "/org/active-checkin?device_pub=fp_ada_aaa_00000001", { orgId: B.id });
   assert.deepEqual(aKeyAtB.data, { active: false });
   const bKeyAtA = await call(env, "GET", "/org/active-checkin?device_pub=fp_bea_ZZB_0000001", { orgKey: A.key });
@@ -563,4 +565,21 @@ test("every /org and /user route in the Worker is in this sweep or has a written
   for (const r of QUERY_ORG) known.add(r.split("?")[0]);
   const missing = [...found].filter(p => !known.has(p) && !known.has(p.replace(/:id$/, ":id")));
   assert.deepEqual(missing, [], "New route(s) not in the cross-org sweep. Add each to READS, BY_NAME or EXEMPT (with a reason): " + missing.join(", "));
+});
+
+test("staff Last seen matches the latest weekly check-in, including older device-only records", async () => {
+  const { env, d1 } = makeEnv();
+  const staff = { orgKey: A.key };
+  d1.exec("UPDATE org_checkins SET checkin_at=?, checkout_at=? WHERE id='ci-a-1'", NOW() - 86400, NOW());
+  d1.exec("UPDATE org_checkins SET expected_id=1 WHERE id IN ('ci-a-2','ci-b-1')");
+  const week = await call(env, "GET", "/org/attendance?range=7d", staff);
+  const roster = await call(env, "GET", "/org/expected", staff);
+  assert.equal(roster.data.expected[0].last_seen, week.data.checkins.find(c => c.id === "ci-a-1").checkin_at);
+  const picker = await call(env, "GET", "/org/expected", { orgId: A.id });
+  assert.ok(!("last_seen" in picker.data.expected[0]));
+  d1.exec("UPDATE org_checkins SET status='invalid' WHERE id='ci-a-1'");
+  const older = week.data.checkins.find(c => c.id === "ci-a-2");
+  assert.equal((await call(env, "GET", "/org/expected", staff)).data.expected[0].last_seen, older.checkin_at);
+  d1.exec("DELETE FROM org_checkins WHERE org_id=?", A.id);
+  assert.equal((await call(env, "GET", "/org/expected", staff)).data.expected[0].last_seen, null);
 });
