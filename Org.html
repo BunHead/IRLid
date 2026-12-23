@@ -111,7 +111,7 @@
     <div class="nav-item" id="navSettings" data-min-role="lead_admin" onclick="showPanel('settings', this)">⚙ <span>Settings</span></div>
     <!-- v5.9 - first live deployment of the Org dashboard. From here, live and test-env version pills track separately.
          v5.9.0.5 - env strings hostname-gated via .env-badge-test / .env-badge-live spans. -->
-    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="color: var(--accent, #58a6ff); font-weight: 600;">Build v6.8.34</span></div>
+    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="color: var(--accent, #58a6ff); font-weight: 600;">Build v6.8.35</span></div>
   </div>
 </div>
 
@@ -13070,10 +13070,20 @@ function renderTable(rows) {
   const expectedById = new Map(
     expectedAttendees.map(e => [String(e.id), e])
   );
+  // Keep valid visits in the staff snapshot when the next London day
+  // replaces today's rows. Never associate visit history by display name.
+  for (const row of rows) {
+    const exp = row.expected_id != null && expectedById.get(String(row.expected_id));
+    if (exp && row.last_seen > (exp.last_seen || 0)) exp.last_seen = row.last_seen;
+  }
   const enrichedRows = rows.map(r => {
-    if (r.prototype_role) return r;
     const exp = r.expected_id != null ? expectedById.get(String(r.expected_id)) : null;
-    return exp ? Object.assign({}, r, { prototype_role: exp.prototype_role || 'attendee' }) : r;
+    if (!exp) return r;
+    return {
+      ...r,
+      prototype_role: r.prototype_role || exp.prototype_role || 'attendee',
+      last_seen: exp.last_seen ?? r.last_seen
+    };
   });
   renderReceiptsHistory();
   const attendanceNames = new Set(enrichedRows.map(r => String(r.name || '').trim().toLowerCase()).filter(Boolean));
