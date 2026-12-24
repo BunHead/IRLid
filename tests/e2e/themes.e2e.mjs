@@ -39,23 +39,9 @@ const THEMES = {
 const KNOWN_LOW_CONTRAST = new Set([
   // Attendee phone, first scan: white text on the orange screen (2.0 to 2.9:1).
   "entry|#title", "entry|#subtitle", "entry|#orangeScanInstruction", "entry|#helloStatus",
-  // Dashboard sidebar footer, every panel: grey on dark (3.8:1); in light mode the
-  // blue "Build v..." line on white (2.5:1).
-  "checkin|.sidebar-footer", "dashboard|.sidebar-footer", "settings|.sidebar-footer",
-  "checkin|.env-badge-test", "dashboard|.env-badge-test", "settings|.env-badge-test",
-  "checkin|.sidebar-footer>span", "dashboard|.sidebar-footer>span", "settings|.sidebar-footer>span",
-  // Check-in panel, light mode: white banner and crosshair labels on the pale
-  // preview stage (1.1:1), the blue event badge (2.5:1), grey card note (3.1:1).
+  // Check-in panel, light mode: white banner and crosshair labels, measured
+  // against the pale preview stage rather than the colour layer drawn over it.
   "checkin|.v511-theme-preview-banner", "checkin|.v512-stage-crosshair>span",
-  "checkin|#currentEventQrBadge", "checkin|.card-header>div",
-  // Dashboard panel, light mode: the expected-attendee box keeps a dark
-  // background with dark text (1.1:1) and grey labels (2.7:1); stat and refresh text.
-  "dashboard|#expectedAdminPanelTitle", "dashboard|#expectedArchivedBox>label", "dashboard|.match-panel>h5",
-  "dashboard|.match-panel>p", "dashboard|.mini-help", "dashboard|.input-group>label",
-  "dashboard|#statBio", "dashboard|#lastRefresh",
-  // Settings: white name and slug on the yellow masthead (1.2 and 2.4:1), map
-  // attribution links in default blue on dark (1.7:1).
-  "settings|.v511-masthead-name", "settings|.v511-masthead-slug", "settings|.v511-hint>a",
 ]);
 
 // Theme text and an organisation name with script in them (S11). The Worker

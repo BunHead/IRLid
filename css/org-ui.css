@@ -1,0 +1,261 @@
+/* css/org-ui.css - visual refresh of the dashboard (Org.html).
+   Loaded straight after css/org.css, so it wins ties by order. Settings rules
+   are prefixed with #panel-settings because the settings panel has its own
+   inline <style> further down the page.
+   Only the dashboard uses this file: the landing page never loads it.
+   Not restyled here on purpose: the venue QR stage, the theme preview and the
+   full-screen check-in screens. Their look belongs to each organisation. */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  color-scheme: dark;
+  --panel: #141a22;
+  --panel-2: #1d2530;
+  --line: #2b3440;
+  --line-soft: #212934;
+  --muted: #9ba7b4;
+  --radius: 8px;
+  --ui-field: #0d1218;
+  --ui-field-line: #667383;      /* 3:1 against the field and the card (1.4.11) */
+  --ui-action: #1f6feb;
+  --ui-action-hover: #1a5fcc;
+  --ui-purple: #bc8cff;
+  --ui-in-bg: rgba(63, 185, 80, 0.13);
+  --ui-out-bg: rgba(248, 81, 73, 0.13);
+  --ui-font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --panel: #ffffff;
+  --panel-2: #edf1f5;
+  --line: #d5dbe2;
+  --line-soft: #e7ebef;
+  --muted: #535e6a;
+  --blue: #0860ca;
+  --green: #187533;
+  --orange: #875300;
+  --ui-field: #ffffff;
+  --ui-field-line: #7d8894;
+  --ui-action: #0860ca;
+  --ui-action-hover: #064da3;
+  --ui-purple: #7a3fd0;
+  --ui-in-bg: rgba(24, 117, 51, 0.08);
+  --ui-out-bg: rgba(207, 34, 46, 0.07);
+}
+
+/* ---------- 2. Type and base ---------- */
+body { font-family: var(--ui-font); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+.btn, .input-group input, .input-group select, .input-group textarea { font-family: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible, [tabindex]:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.content input[type="checkbox"], .content input[type="radio"] { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--ui-action); vertical-align: middle; }
+
+/* ---------- 3. Sidebar ---------- */
+.sidebar-logo { min-height: 64px; padding: 12px 20px; border-bottom: 0; }
+.sidebar-logo img { height: 34px; opacity: 1; }
+.org-badge { margin: 0 12px 12px; padding: 10px 12px; border-radius: var(--radius); }
+.org-badge .org-name { font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+.org-badge .org-plan { font-size: 12px; color: var(--muted); }
+.nav-main { padding: 0 12px; display: grid; gap: 4px; }
+.nav-bottom { padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+.nav-item { gap: 12px; min-height: 40px; padding: 8px 12px; border-left: 0; border-radius: 6px; font-size: 14px; font-weight: 500; transition: background-color .15s, color .15s; }
+.nav-item.active { background: var(--panel-2); color: var(--text); font-weight: 600; box-shadow: inset 3px 0 0 var(--blue); }
+.nav-item:focus-visible { outline-offset: -3px; }
+.nav-icon { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.nav-item.active .nav-icon { color: var(--blue); }
+.sidebar-footer { padding: 12px 12px 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+
+/* ---------- 4. Top bar and page ---------- */
+.topbar { min-height: 64px; padding: 12px 24px; }
+.topbar-title { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; }
+.topbar-actions { flex-wrap: nowrap; }
+.content { padding: 24px; }
+
+/* ---------- 5. Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 14px; font-size: 13px; font-weight: 600; line-height: 1.2; transition: background-color .15s, border-color .15s; }
+.btn-sm { min-height: 32px; padding: 5px 12px; font-size: 12px; }
+.btn-primary { background: var(--ui-action); }
+.btn-primary:hover { background: var(--ui-action-hover); }
+.btn-secondary { background: transparent; }
+.btn-secondary:hover { background: var(--panel-2); border-color: var(--ui-field-line); }
+.btn-danger, .btn-confirm { background: #c9302c; }
+.btn-danger:hover, .btn-confirm:hover { background: #ab2723; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Delete sits on every row, so it is outlined; solid red is for the final confirm. */
+.att-table .btn-danger { background: transparent; border: 1px solid var(--red); color: var(--red); }
+.att-table .btn-danger:hover { background: #c9302c; border-color: #c9302c; color: #fff; }
+
+/* ---------- 6. Cards ---------- */
+.card { margin-bottom: 16px; overflow: hidden; }
+.card-header { min-height: 52px; padding: 12px 20px; }
+.card-title { font-size: 15px; font-weight: 650; }
+.card-header > div:not(.card-title) { color: var(--muted) !important; font-size: 12px !important; }
+.card-body { padding: 20px; }
+.setup-card { border-radius: var(--radius); margin: 32px auto; }
+.setup-card h2 { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
+.setup-card p { font-size: 14px; }
+.input-group label { font-size: 13px; font-weight: 500; }
+.input-group input, .input-group textarea, .input-group select { min-height: 40px; border-color: var(--ui-field-line); background: var(--ui-field); }
+
+/* ---------- 7. Stats ---------- */
+.stats-row { gap: 16px; margin-bottom: 16px; }
+.stat-card { padding: 16px 20px; }
+.stat-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.stat-label::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--muted); }
+.stat-label:has(+ .green)::before { background: var(--green); }
+.stat-label:has(+ .blue)::before { background: var(--blue); }
+.stat-label:has(+ .orange)::before { background: var(--orange); }
+.stat-label:has(+ .purple)::before { background: var(--ui-purple); }
+.stat-value, .stat-value.green, .stat-value.blue, .stat-value.orange, .stat-value.purple { color: var(--text); font-size: 30px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat-sub { font-size: 12px; }
+
+/* ---------- 8. Attendance table ---------- */
+#attendanceBody { max-height: clamp(260px, 46dvh, 560px); }
+.att-table th { position: sticky; top: 0; z-index: 1; background: var(--panel); font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; padding: 8px 12px; box-shadow: inset 0 -1px 0 var(--line); }
+.att-table td { height: 48px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.att-table td:first-child { font-weight: 600; }
+.att-table th:first-child, .att-table td:first-child { padding-left: 20px; }
+/* Room for "offline / unverified", which used to be cut off. */
+.att-table th:nth-child(4), .att-table td:nth-child(4) { width: 8%; }
+.att-table th:nth-child(5), .att-table td:nth-child(5) { width: 17%; }
+.att-table th:nth-child(2), .att-table td:nth-child(2), .att-table th:nth-child(3), .att-table td:nth-child(3) { width: 15.5%; }
+.att-action-passive { color: var(--muted); font-size: 12px; }
+.role-mini { min-width: 24px; height: 24px; font-size: 11px; }
+body:not(.audit-mode) .att-table .status-in, body:not(.audit-mode) .att-table .status-out { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+body:not(.audit-mode) .att-table .status-in { background: var(--ui-in-bg); }
+body:not(.audit-mode) .att-table .status-out { background: var(--ui-out-bg); }
+.status-conflict, .status-invalid, .late-marker { font-size: 12px; }
+.assurance-offline-badge, .checkout-signed-badge, .checkout-legacy-badge { font-size: 12px; }
+body.audit-mode .att-table th { background: var(--panel); }
+
+/* ---------- 9. Collapsible sections ---------- */
+.dashboard-collapsible { margin: 0 0 12px; }
+.dashboard-collapsible > summary { min-height: 52px; padding: 8px 20px; font-size: 14px; color: var(--text); background: var(--panel); }
+.dashboard-collapsible > summary:hover { background: var(--panel-2); border-color: var(--line); color: var(--text); }
+.dashboard-collapsible > summary:focus-visible { outline-offset: -3px; }
+.dashboard-collapsible[open], :root[data-theme="light"] .dashboard-collapsible[open] { background: var(--panel); }
+.dashboard-collapsible[open] > summary, .dashboard-collapsible[open] > summary::before { color: var(--text); }
+:root[data-theme="light"] .dashboard-collapsible > summary { background: var(--panel); color: var(--text); }
+.dashboard-collapsible[open] > .card-body, .dashboard-collapsible[open] > .checkin-lower-grid, .dashboard-collapsible[open] > .debug-maintenance { padding: 20px; }
+.match-panel { background: var(--ui-field); }
+.match-panel h5, .expected-admin-panel h5 { font-size: 14px; }
+.match-panel p, .mini-help, .staff-auth-sub, .dashboard-scan-sub, .scan-panel-sub { font-size: 12px; line-height: 1.5; }
+.staff-auth-panel, .scan-panel { border-radius: var(--radius); background: var(--ui-field); }
+.staff-auth-badge { font-size: 11px; }
+.expected-item { font-size: 13px; padding: 12px 16px; }
+.expected-meta, .expected-pill { font-size: 12px; }
+/* Light mode: these rules exist in org.css but an unclosed comment there
+   switches them off, which left dark boxes with dark text. */
+:root[data-theme="light"] .match-panel,
+:root[data-theme="light"] .expected-admin-panel { background: #f5f7f9; border-color: var(--line); color: var(--text); }
+:root[data-theme="light"] .match-panel h5,
+:root[data-theme="light"] .expected-admin-panel h5 { color: var(--text); }
+
+/* ---------- 10. Check-in ---------- */
+.prototype-checkin #panel-checkin .card-header { padding: 12px 20px; }
+.prototype-checkin #panel-checkin .card-title::after { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
+
+#currentEventQrBadge { color: var(--blue) !important; }
+
+/* ---------- 11. Settings ---------- */
+#panel-settings .v511-mockup { max-width: 1120px; margin: 0 auto; padding: 0; }
+#panel-settings .v511-tabs { flex-wrap: nowrap; gap: 0; padding: 0 4px; margin-bottom: 16px; top: -24px; overflow-x: auto; scrollbar-width: thin; background: var(--panel); border-radius: var(--radius); backdrop-filter: none; -webkit-backdrop-filter: none; }
+#panel-settings .v511-tabs button { flex: 0 0 auto; min-height: 48px; padding: 0 12px; border: 0; border-radius: 0; font-size: 13px; font-weight: 500; color: var(--muted); background: transparent; box-shadow: none; }
+#panel-settings .v511-tabs button:hover { color: var(--text); background: var(--panel-2); }
+#panel-settings .v511-tabs button.active { color: var(--text); font-weight: 650; background: transparent; box-shadow: inset 0 -3px 0 var(--blue); }
+#panel-settings .v511-tabs button:focus-visible { outline-offset: -3px; }
+#panel-settings .v511-tab-icon { display: none; }
+#panel-settings .v511-panel:not([data-v511-panel="theme"]) { background: var(--panel); border-color: var(--line); }
+#panel-settings .v511-panel { border-radius: var(--radius); padding: 20px 24px 72px; }
+#panel-settings .v511-panel .v511-save { right: 24px; bottom: 16px; }
+#panel-settings .v511-head { padding-bottom: 12px; margin-bottom: 16px; }
+#panel-settings .v511-head h3 { font-size: 17px; font-weight: 650; }
+#panel-settings .v511-sub { font-size: 14px; margin: 24px 0 8px; }
+#panel-settings .v511-sub:first-child { margin-top: 0; }
+#panel-settings .v511-hint { font-size: 12px; line-height: 1.5; }
+#panel-settings .v511-day-chip:not(.is-current) { color: var(--muted); }
+#panel-settings .v511-day-chip { min-height: 28px; }
+#panel-settings .v511-hint a { color: var(--blue); }
+#panel-settings .v511-row input[type=text], #panel-settings .v511-row input[type=url], #panel-settings .v511-row input[type=number],
+#panel-settings .v511-row input[type=email], #panel-settings .v511-row input[type=tel], #panel-settings .v511-row select,
+#panel-settings .v511-row textarea { min-height: 36px; border-color: var(--ui-field-line); border-radius: 6px; background-color: var(--ui-field); color: var(--text); }
+#panel-settings input[type=number] { min-height: 32px; padding: 0 8px; border: 1px solid var(--ui-field-line); border-radius: 6px; background: var(--ui-field); color: var(--text); font: inherit; }
+#panel-settings .v511-btn { min-height: 34px; font-weight: 500; border-radius: 6px; }
+#panel-settings .v511-btn-mini { min-height: 28px; font-size: 12px; }
+#panel-settings .v511-btn-primary { background: var(--ui-action); border-color: var(--ui-action); color: #fff; font-weight: 600; }
+#panel-settings .v511-btn-primary:hover { background: var(--ui-action-hover); }
+#panel-settings .v511-btn.is-saved { background: #1d7a35; border-color: #1d7a35; color: #fff; }
+/* The masthead shows the organisation's own colours, so its white name and
+   slug need their own dark plate to stay readable on any of them. */
+#panel-settings .v511-masthead-name { width: fit-content; padding: 2px 10px; border-radius: 6px; background: #14181d; }
+#panel-settings .v511-masthead-slug { background: #14181d; color: #fff; opacity: 1; }
+
+/* ---------- 12. Messages ---------- */
+.toast { border-radius: 6px; font-weight: 500; background: #1d7a35; }
+
+/* ---------- 13. Phones and small tablets ----------
+   The icon-only side rail becomes a labelled bar at the bottom, which gives
+   the content the full width of the screen. .sidebar is display:contents, so
+   its parts sit in the page grid. audit-mode still hides it (!important). */
+@media (max-width: 760px) {
+  body:not(.audit-mode) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "logo org org" "main main main" "nav nav set"; }
+  .sidebar { display: contents; }
+  .main { grid-area: main; }
+  .sidebar-logo { grid-area: logo; min-height: 48px; padding: 6px 8px 6px 16px; background: var(--panel); justify-content: flex-start; }
+  .sidebar-logo img { height: 28px; max-width: 96px; }
+  .org-badge { grid-area: org; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; min-width: 0; margin: 0; padding: 4px 16px; border: 0; border-radius: 0; background: var(--panel); text-align: right; }
+  .org-badge .org-name, .org-badge .org-plan { max-width: 100%; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35; }
+  .nav-main, .nav-bottom { background: var(--panel); border-top: 1px solid var(--line); margin: 0; padding: 0 0 env(safe-area-inset-bottom); }
+  .nav-main { grid-area: nav; display: flex; }
+  .nav-bottom { grid-area: set; }
+  .nav-item { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 60px; padding: 6px 4px; border-radius: 0; font-size: 12px; line-height: 1.2; }
+  .nav-bottom .nav-item { width: 25vw; }
+  .nav-item span { display: inline; }
+  .nav-item.active { background: transparent; box-shadow: inset 0 3px 0 var(--blue); }
+  .nav-icon { width: 22px; height: 22px; flex-basis: 22px; }
+  .topbar { min-height: 56px; padding: 6px 16px; border-top: 1px solid var(--line); }
+  .topbar-title { font-size: 18px; min-width: 0; }
+  .content { height: auto; padding: 16px; }
+  .prototype-checkin .content { scrollbar-gutter: auto; }
+  .setup-card { margin: 8px auto; padding: 24px 20px; }
+  .toast { right: 16px; left: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); text-align: center; }
+  .post-resolution-toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .expected-delete-active .sidebar-logo, .expected-delete-active .org-badge,
+  .expected-delete-active .nav-main, .expected-delete-active .nav-bottom { opacity: .4; }
+  #panel-settings .v511-tabs { top: -16px; margin-inline: -16px; border-radius: 0; border-inline: 0; }
+  #panel-settings .v511-panel { padding: 16px 16px 72px; }
+  #panel-settings .v511-panel .v511-save { right: 16px; }
+  /* 16px stops iPhones zooming in when a field is tapped. */
+  #panel-settings .v511-masthead-name { margin-inline: auto; }
+  #panel-settings .v511-row input:not([type=checkbox]):not([type=radio]), #panel-settings .v511-row select, #panel-settings .v511-row textarea,
+  .input-group input, .input-group select, .input-group textarea { font-size: 16px; min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .btn, .btn-sm, #panel-settings .v511-btn { min-height: 44px; font-size: 14px; }
+  body[data-active-panel="dashboard"] .stats-row { gap: 12px; }
+  body[data-active-panel="dashboard"] .stats-row .stat-card { padding: 14px 16px; }
+  body[data-active-panel="dashboard"] .stats-row .stat-label { font-size: 13px; }
+  body[data-active-panel="dashboard"] .stats-row .stat-value { font-size: 28px; }
+  body[data-active-panel="dashboard"] .stats-row .stat-sub { font-size: 12px; }
+  .view-board-btn { margin: 16px 0; min-height: 52px; padding: 12px 16px; background: var(--ui-action); font-family: inherit; border-radius: var(--radius); }
+  .staff-auth-head { flex-direction: column; }
+}
+/* Attendance board on an upright phone: name, last seen and status, large
+   enough to read. Six columns cut every name down to a letter or two. Turn the
+   phone sideways for first seen, scan count and role. */
+@media (max-width: 760px) and (orientation: portrait) {
+  body.audit-mode #dashboardAttendanceCard { padding: 16px 0; }
+  body.audit-mode .att-table th:nth-child(2), body.audit-mode .att-table td:nth-child(2):not([colspan]),
+  body.audit-mode .att-table th:nth-child(4), body.audit-mode .att-table td:nth-child(4),
+  body.audit-mode .att-table th:nth-child(6), body.audit-mode .att-table td:nth-child(6) { display: none; }
+  body.audit-mode .att-table th:nth-child(1), body.audit-mode .att-table td:nth-child(1):not([colspan]) { width: 40%; overflow-wrap: anywhere; }
+  body.audit-mode .att-table th:nth-child(3), body.audit-mode .att-table td:nth-child(3) { width: 28%; font-size: 13px; font-weight: 400; }
+  body.audit-mode .att-table th:nth-child(5), body.audit-mode .att-table td:nth-child(5) { width: 32%; }
+  body.audit-mode .att-table th { padding: 10px 12px; letter-spacing: 0; }
+  body.audit-mode .att-table td { padding: 10px 12px; }
+  body.audit-mode .assurance-offline-badge, body.audit-mode .checkout-signed-badge, body.audit-mode .checkout-legacy-badge { display: block; margin-left: 0; white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-item, .btn, .toast { transition: none; }
+}

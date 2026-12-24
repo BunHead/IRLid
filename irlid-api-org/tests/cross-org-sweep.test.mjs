@@ -496,11 +496,13 @@ test("slug-level picker (GET /org/expected): redacted, active people only, and c
 });
 
 test("slug-level lookup by device key (GET /org/active-checkin): an org only ever matches its own check-ins", async () => {
-  // Design: the phone asks "am I already signed in?" with its own device key
-  // and the venue slug, no login. A device key from A, sent for B, matches
-  // nothing in B, and the reverse. (A key that is known can still be looked up
-  // in the org that holds it: reported to Spencer, not changed here.)
   const { env } = makeEnv();
+  // After the signing cutoff an unsigned lookup cannot reveal even presence.
+  env.DEVICE_LOOKUP_SIGNING_CUTOFF = "1";
+  const limited = await call(env, "GET", "/org/active-checkin?device_pub=fp_ada_aaa_00000001", { orgId: B.id });
+  assert.deepEqual(limited.data, { limited: true });
+  // Exercise the legacy full response too, so redaction cannot mask a match.
+  env.DEVICE_LOOKUP_SIGNING_CUTOFF = String(NOW() + 3600);
   const aKeyAtB = await call(env, "GET", "/org/active-checkin?device_pub=fp_ada_aaa_00000001", { orgId: B.id });
   assert.deepEqual(aKeyAtB.data, { active: false });
   const bKeyAtA = await call(env, "GET", "/org/active-checkin?device_pub=fp_bea_ZZB_0000001", { orgKey: A.key });
