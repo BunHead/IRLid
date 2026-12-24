@@ -1,0 +1,130 @@
+/* css/app.css - visual refresh of the signed-in / app pages: scan, accept,
+   check, receipt, account, settings, login and org-login.
+   Linked after each page's own <style>, so it wins ties by order.
+   The landing page (index.html) and the public information pages do not load
+   this file. css/style.css is shared with them, so it is left unchanged. */
+:root {
+  --ui-ink: #12171d;
+  --ui-muted: #55606c;
+  --ui-line: #d8dee4;
+  --ui-field-line: #7d8894;     /* 3:1 on white (1.4.11) */
+  --ui-soft: #f4f6f8;
+  --ui-bar: #0d1117;
+  --ui-link: #0860ca;
+  --ui-radius: 8px;
+  --mobile-nav-h: 64px;
+  --accent: #1f6feb;            /* the "members" tag js/nav.js draws: white on blue */
+}
+body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; color: var(--ui-ink); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: inherit; }
+h1, h2, h3 { letter-spacing: -0.01em; line-height: 1.25; }
+main h1, main h2 { font-size: 24px; font-weight: 650; }
+main h3 { font-size: 17px; font-weight: 650; }
+main a:not(.btn):not(.nav-btn) { color: var(--ui-link); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible,
+[tabindex]:focus-visible, [role="button"]:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+
+/* ---------- Header and navigation ---------- */
+.site-header { display: flex; align-items: stretch; background: var(--ui-bar); }
+.brand-wrap { width: auto; padding: 10px 20px; display: flex; align-items: center; }
+#logo { filter: invert(1); }
+.site-nav { position: static; width: auto; flex: 1; background: transparent; }
+.site-nav .nav-btn { min-height: 56px; padding: 0 16px; border-right: 0; font-size: 15px; font-weight: 500; }
+.site-nav .nav-btn:hover { background: #1d2530; }
+.site-nav .nav-btn[aria-current="page"] { box-shadow: inset 0 -3px 0 #58a6ff; font-weight: 650; }
+.site-nav .nav-btn:focus-visible, .dropdown-menu a:focus-visible { outline-color: #58a6ff; outline-offset: -3px; }
+.nav-dropdown > summary { display: flex; cursor: pointer; }
+.dropdown-menu { min-width: 200px; background: var(--ui-bar); border-radius: 0 0 var(--ui-radius) var(--ui-radius); overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, .25); }
+.dropdown-menu a { padding: 12px 16px; font-size: 15px; }
+.dropdown-menu a:hover { background: #1d2530; }
+
+/* ---------- Page, cards, fields, buttons ---------- */
+.page-main { padding-top: 24px; }
+.small, .settings-kv { font-size: 14px; opacity: 1; color: var(--ui-muted); line-height: 1.5; }
+.settings-kv code { font-size: 13px; }
+.panel, .card, .person-panel, .device-card, .receipt-item, .statusBox { border: 1px solid var(--ui-line); border-radius: var(--ui-radius); }
+.panel, .card { background: #fff; padding: 20px; margin-block: 0 16px; }
+.statusBox:empty { display: none; }
+.receipt-item { padding: 14px 16px; }
+.receipt-item:hover { background: var(--ui-soft); }
+.receipt-item-sub, .page-info, .loading-msg, .device-meta, .link-code-timer, .or-divider { opacity: 1; color: var(--ui-muted); }
+.receipt-item-badge, .device-badge { border-radius: 4px; font-size: 12px; }
+.receipt-item-logo { border-radius: 4px; }
+.receipt-group-header { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 650; color: var(--ui-muted); }
+.btn, .check-input-wrap button, .check-scan-btn, .login-primary, .login-secondary, .back-btn { border-radius: 6px; font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; background: var(--ui-ink); border-color: var(--ui-ink); font-size: 15px; line-height: 1.25; text-decoration: none; }
+.btn:hover { background: #2a333d; }
+.btn.secondary { background: #fff; color: var(--ui-ink); border-color: var(--ui-field-line); }
+.btn.secondary:hover { background: var(--ui-soft); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.device-actions button { min-height: 36px; font-size: 13px; }
+main input[type="text"], main input[type="number"], main select, main textarea { border: 1px solid var(--ui-field-line); border-radius: 6px; font-size: 16px; }
+main select { min-height: 44px; padding: 0 12px; background-color: #fff; color: var(--ui-ink); }
+main input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--ui-link); }
+.settings-row label { min-height: 28px; cursor: pointer; }
+
+/* ---------- Settings chips ---------- */
+.settings-group-label { font-size: 14px; font-weight: 650; text-transform: none; letter-spacing: 0; color: var(--ui-ink); }
+.chip-row { gap: 8px; margin-bottom: 8px; }
+.chip-pick { min-height: 36px; border: 1px solid var(--ui-field-line); border-radius: 6px; font-size: 13px; background: #fff; color: var(--ui-ink); }
+.chip-pick.strict { border-color: #927400; }
+.chip-pick.active { background: var(--ui-ink); border-color: var(--ui-ink); color: #fff; }
+.chip-pick.strict.active { background: #7a6000; border-color: #7a6000; color: #fff; }
+.chip-desc { font-size: 13px; margin-bottom: 20px; }
+
+/* ---------- Scan, check, receipt, login ---------- */
+.scan-viewport { max-width: 720px; }
+.idle-label { color: rgba(255, 255, 255, .85); text-transform: none; letter-spacing: 0; font-size: 16px; }
+/* The word used to run through the bottom-left marker. */
+.idle-label { bottom: auto; top: 50%; transform: translateY(-50%); }
+.scan-status.active { color: #c00; }
+.active-scan { background: #c81e1e !important; border-color: #c81e1e !important; }
+.accept-hint { text-transform: none; letter-spacing: 0; font-size: 17px; color: var(--ui-ink); }
+.accept-waiting { border: 1px solid var(--ui-line); background: var(--ui-soft); }
+.check-main { padding-top: 24px; }
+.check-title { font-size: 24px; font-weight: 650; }
+.check-input-wrap input { min-width: 0; min-height: 48px; border: 1px solid var(--ui-field-line); }
+.check-input-wrap input:focus { border-color: var(--ui-link); }
+.check-input-wrap button { min-height: 48px; background: var(--ui-ink); }
+.check-scan-btn { min-height: 48px; border: 1px solid var(--ui-field-line); background: #fff; color: var(--ui-ink); }
+.check-scan-btn:hover { background: var(--ui-soft); }
+.check-result { border-width: 1px; border-radius: var(--ui-radius); }
+.party-role { text-transform: none; letter-spacing: 0; }
+.confirm-bar { border-radius: 6px; }
+.check-result .confirm-bar { border-radius: 0; }
+.back-btn { border: 1px solid var(--ui-field-line); }
+main a.back-btn.back-btn { color: var(--ui-ink); }
+.receipt-hash-chip { min-height: 28px; font-size: 12px; }
+.person-note, .check-detail, .receipt-hint { font-size: 13px; }
+.login-primary { background: var(--ui-ink); }
+.login-primary:disabled { background: #646e79; }
+.login-secondary { border: 1px solid var(--ui-field-line); }
+.link-code-inputs input { border: 1px solid var(--ui-field-line); border-radius: 6px; }
+.site-footer, .site-footer a { color: var(--ui-muted); }
+.site-footer a { display: inline-block; padding: 4px 2px; }
+
+/* Long check names and the receipt code used to push the page wider than a
+   phone screen. */
+@media (max-width: 859px) {
+  .detail-top { grid-template-columns: minmax(0, 1fr); }
+  .checks-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+  .check-item, .centre-col { min-width: 0; }
+  .check-label { min-width: 0; white-space: normal; }
+  .receipt-hash-chip, .receipt-qr canvas, .receipt-qr img { max-width: 100%; }
+}
+
+/* ---------- Phones: one row of buttons at the bottom ---------- */
+@media (max-width: 720px) {
+  .brand-wrap { padding: 10px 16px; }
+  .site-nav { position: fixed; width: 100%; height: var(--mobile-nav-h); background: var(--ui-bar); grid-template-columns: none; grid-template-rows: 1fr; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .site-nav .nav-btn { min-height: 0; height: 100%; padding: 4px; border: 0; font-size: 15px; white-space: nowrap; overflow: hidden; }
+  .site-nav .nav-btn[aria-current="page"] { box-shadow: inset 0 3px 0 #58a6ff; }
+  .dropdown-menu { border-radius: var(--ui-radius) var(--ui-radius) 0 0; }
+  .dropdown-menu a { min-height: 48px; }
+  .page-main { padding-inline: 16px; }
+  .panel, .card { padding: 16px; }
+  .card { width: 100%; }
+  /* The page reserves room for the bar once, on the body. */
+  .page-main, .scan-main, .accept-main, .check-main { padding-bottom: 24px; }
+  .site-footer { padding-bottom: 18px; }
+}

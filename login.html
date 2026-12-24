@@ -38,11 +38,11 @@
       gap: 8px;
     }
     .receipt-row:last-child { border-bottom: none; }
-    .receipt-row-meta { color: #888; font-size: 12px; }
+    .receipt-row-meta { color: #55606c; font-size: 12px; }
     .receipt-row-hash {
       font-family: monospace;
       font-size: 11px;
-      color: #bbb;
+      color: #55606c;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -55,8 +55,9 @@
       color: #111;
       text-decoration: underline;
     }
-    .receipt-empty { font-size: 13px; color: #888; }
+    .receipt-empty { font-size: 13px; color: #55606c; }
   </style>
+  <link rel="stylesheet" href="css/app.css">
 </head>
 
 <body>
@@ -92,14 +93,14 @@
         <!-- Welcome header -->
         <div class="panel" style="margin-bottom:16px;">
           <h2 style="margin:0 0 4px;">Welcome, <span id="welcomeName"></span></h2>
-          <p id="welcomeInfo" style="margin:0; font-size:13px; color:#888;"></p>
+          <p id="welcomeInfo" style="margin:0; font-size:13px; color:#55606c;"></p>
         </div>
 
         <!-- Recent receipts -->
         <div class="panel" id="receiptsPanel">
           <h3 style="margin:0 0 12px; font-size:15px;">Recent Receipts</h3>
           <div id="receiptsList">
-            <p style="font-size:13px; color:#888;">Loading receipts…</p>
+            <p style="font-size:13px; color:#55606c;">Loading receipts…</p>
           </div>
           <div style="margin-top:12px;">
             <a class="btn" href="receipt.html" style="font-size:13px;">View all receipts</a>
@@ -217,7 +218,7 @@
         } else if (result.status === 403 && result.data && result.data.error === "not_on_allowlist") {
           googleStatus.innerHTML = '<strong>IRLid login is currently for Recognised members.</strong><br>'
             + '<a href="https://patreon.com/c/IRLid" target="_blank" rel="noopener">Support on Patreon (from &pound;1/month)</a> to unlock receipt history, login, and trust score.'
-            + '<br><span style="font-size:12px;color:#888;">Anonymous handshakes and receipts are always free &mdash; no login needed.</span>';
+            + '<br><span style="font-size:12px;color:#55606c;">Anonymous handshakes and receipts are always free &mdash; no login needed.</span>';
         } else {
           googleStatus.textContent = "Error: " + (result.error || "Google sign-in failed.");
         }
@@ -239,7 +240,7 @@
     // ===== Load and render recent receipts =====
     // listReceipts(page) returns { receipts: [{hash, created_at, ...}], total, page }
     async function loadRecentReceipts() {
-      receiptsList.innerHTML = '<p style="font-size:13px;color:#888;">Loading receipts…</p>';
+      receiptsList.innerHTML = '<p style="font-size:13px;color:#55606c;">Loading receipts…</p>';
       try {
         var result = await window.IRLBackend.listReceipts(1);
         if (!result || !result.ok) throw new Error(result ? (result.error || "failed") : "no response");
