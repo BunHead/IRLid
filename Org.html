@@ -111,7 +111,7 @@
     <div class="nav-item" id="navSettings" data-min-role="lead_admin" onclick="showPanel('settings', this)">⚙ <span>Settings</span></div>
     <!-- v5.9 - first live deployment of the Org dashboard. From here, live and test-env version pills track separately.
          v5.9.0.5 - env strings hostname-gated via .env-badge-test / .env-badge-live spans. -->
-    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="color: var(--accent, #58a6ff); font-weight: 600;">Build v6.8.33</span></div>
+    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="color: var(--accent, #58a6ff); font-weight: 600;">Build v6.8.35</span></div>
   </div>
 </div>
 
@@ -12314,7 +12314,7 @@ function aggregateAttendees(checkins) {
   (checkins || []).forEach((row) => {
     const id = row.status === 'conflict' ? `conflict:${row.conflict_id || row.id}` : (row.attendee_key_id || row.attendee_label || row.name || row.id);
     const firstSeen = row.checkin_at || row.created_at || 0;
-    const lastSeen = row.checkout_at || row.checkin_at || row.created_at || 0;
+    const lastSeen = ['invalid', 'conflict'].includes(row.status) ? null : row.checkin_at || null;
     const isActive = !row.checkout_at;
     const existing = byAttendee.get(id);
     if (!existing) {
@@ -12342,7 +12342,7 @@ function aggregateAttendees(checkins) {
       return;
     }
     existing.first_seen = Math.min(existing.first_seen || firstSeen, firstSeen || existing.first_seen);
-    existing.last_seen = Math.max(existing.last_seen || lastSeen, lastSeen || existing.last_seen);
+    if (lastSeen > existing.last_seen) existing.last_seen = lastSeen;
     existing.scan_count += 1;
     if (!existing.name && (row.name || row.attendee_label)) existing.name = row.name || row.attendee_label;
     if (!existing.name_label && row.name_label) existing.name_label = row.name_label;
@@ -12364,9 +12364,10 @@ function aggregateAttendees(checkins) {
       existing.checkout_method = row.checkout_method;
       existing.status = row.status || existing.status;
     }
-    if (row.receipt_id && (!existing.receipt_id || lastSeen >= (existing.receipt_seen_at || 0))) {
+    const receiptTime = row.checkout_at || firstSeen;
+    if (row.receipt_id && (!existing.receipt_id || receiptTime >= (existing.receipt_seen_at || 0))) {
       existing.receipt_id = row.receipt_id;
-      existing.receipt_seen_at = lastSeen || firstSeen || 0;
+      existing.receipt_seen_at = receiptTime;
     }
   });
   return Array.from(byAttendee.values()).sort((a, b) => (b.last_seen || 0) - (a.last_seen || 0));
@@ -12379,6 +12380,10 @@ function dateFromStoredTimestamp(ts) {
 function formatTimestamp(ts) {
   const d = dateFromStoredTimestamp(ts);
   return d ? d.toLocaleString(displayLocale(), { dateStyle: 'short', timeStyle: 'short' }) : '—';
+}
+function formatLastSeen(ts) {
+  const date = dateFromStoredTimestamp(ts);
+  return date ? date.toLocaleDateString('en-GB', { timeZone: 'Europe/London' }) : '—';
 }
 function timestampMs(ts) {
   const d = dateFromStoredTimestamp(ts);
@@ -13065,10 +13070,20 @@ function renderTable(rows) {
   const expectedById = new Map(
     expectedAttendees.map(e => [String(e.id), e])
   );
+  // Keep valid visits in the staff snapshot when the next London day
+  // replaces today's rows. Never associate visit history by display name.
+  for (const row of rows) {
+    const exp = row.expected_id != null && expectedById.get(String(row.expected_id));
+    if (exp && row.last_seen > (exp.last_seen || 0)) exp.last_seen = row.last_seen;
+  }
   const enrichedRows = rows.map(r => {
-    if (r.prototype_role) return r;
     const exp = r.expected_id != null ? expectedById.get(String(r.expected_id)) : null;
-    return exp ? Object.assign({}, r, { prototype_role: exp.prototype_role || 'attendee' }) : r;
+    if (!exp) return r;
+    return {
+      ...r,
+      prototype_role: r.prototype_role || exp.prototype_role || 'attendee',
+      last_seen: exp.last_seen ?? r.last_seen
+    };
   });
   renderReceiptsHistory();
   const attendanceNames = new Set(enrichedRows.map(r => String(r.name || '').trim().toLowerCase()).filter(Boolean));
@@ -13083,7 +13098,7 @@ function renderTable(rows) {
       name: expectedDisplayName(row),
       name_label: row.name_label || null,
       first_seen: null,
-      last_seen: null,
+      last_seen: row.last_seen ?? null,
       scan_count: 0,
       status: row.status === 'linked' ? 'expected_linked' : 'expected',
       expected_only: true,
@@ -13127,7 +13142,7 @@ function renderTable(rows) {
     const lateMinutes = isCurrentlyIn ? lateMinutesForAttendanceRow(r, eventInfo) : 0;
     const lateHtml = lateMinutes > 0 ? `<span class="late-marker">${lateMinutes} min late</span>` : '';
     const roleHtml = expectedRoleBadge(r.prototype_role, isCurrentlyIn);
-    return `<tr${rowClass}><td>${escapeHtml(displayLabel)}${pendingPill}</td><td>${formatTimestamp(r.first_seen)}</td><td>${formatTimestamp(r.last_seen)}${lateHtml}</td><td>${r.scan_count || 0}</td><td>${rowStatus}${assuranceHtml}${gpsBandHtml}</td><td class="att-role-col">${roleHtml}</td><td><div class="att-action-cell">${actionHtml}</div></td></tr>`;
+    return `<tr${rowClass}><td>${escapeHtml(displayLabel)}${pendingPill}</td><td>${formatTimestamp(r.first_seen)}</td><td>${formatLastSeen(r.last_seen)}${lateHtml}</td><td>${r.scan_count || 0}</td><td>${rowStatus}${assuranceHtml}${gpsBandHtml}</td><td class="att-role-col">${roleHtml}</td><td><div class="att-action-cell">${actionHtml}</div></td></tr>`;
   }).join('');
 }
 // Nonce-less check-ins are accepted (offline-first) but never shown as live-
