@@ -111,7 +111,7 @@
     <div class="nav-item" id="navSettings" data-min-role="lead_admin" onclick="showPanel('settings', this)">⚙ <span>Settings</span></div>
     <!-- v5.9 - first live deployment of the Org dashboard. From here, live and test-env version pills track separately.
          v5.9.0.5 - env strings hostname-gated via .env-badge-test / .env-badge-live spans. -->
-    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="color: var(--accent, #58a6ff); font-weight: 600;">Build v6.8.35</span></div>
+    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="color: var(--accent, #58a6ff); font-weight: 600;">Build v6.8.37</span></div>
   </div>
 </div>
 
@@ -12323,6 +12323,7 @@ function aggregateAttendees(checkins) {
         name: row.name || row.attendee_label || id,
         name_label: row.name_label || null,
         first_seen: firstSeen,
+        first_valid_checkin: lastSeen,
         last_seen: lastSeen,
         scan_count: 1,
         active_checkin_id: isActive ? row.id : null,
@@ -12343,6 +12344,7 @@ function aggregateAttendees(checkins) {
     }
     existing.first_seen = Math.min(existing.first_seen || firstSeen, firstSeen || existing.first_seen);
     if (lastSeen > existing.last_seen) existing.last_seen = lastSeen;
+    if (lastSeen && (!existing.first_valid_checkin || lastSeen < existing.first_valid_checkin)) existing.first_valid_checkin = lastSeen;
     existing.scan_count += 1;
     if (!existing.name && (row.name || row.attendee_label)) existing.name = row.name || row.attendee_label;
     if (!existing.name_label && row.name_label) existing.name_label = row.name_label;
@@ -13072,16 +13074,33 @@ function renderTable(rows) {
   );
   // Keep valid visits in the staff snapshot when the next London day
   // replaces today's rows. Never associate visit history by display name.
+  // Display history separately so today's active check-in and receipt data stay unchanged.
+  const validFirstCheckin = row => {
+    if (row.pending_sync) return row.first_seen || null;
+    if (Object.prototype.hasOwnProperty.call(row, 'first_valid_checkin')) return row.first_valid_checkin || null;
+    if (['invalid', 'conflict'].includes(row.status)) return null;
+    return row.first_seen || null;
+  };
+  const firstCheckinDisplay = (row, exp) => {
+    const current = validFirstCheckin(row);
+    const history = exp ? exp.first_seen : null;
+    if (!history) return current;
+    if (!current || row.pending_sync) return history;
+    return Math.min(history, current);
+  };
   for (const row of rows) {
     const exp = row.expected_id != null && expectedById.get(String(row.expected_id));
     if (exp && row.last_seen > (exp.last_seen || 0)) exp.last_seen = row.last_seen;
+    const first = !row.pending_sync && validFirstCheckin(row);
+    if (exp && first && (!exp.first_seen || first < exp.first_seen)) exp.first_seen = first;
   }
   const enrichedRows = rows.map(r => {
     const exp = r.expected_id != null ? expectedById.get(String(r.expected_id)) : null;
-    if (!exp) return r;
+    if (!exp) return { ...r, first_seen_display: firstCheckinDisplay(r, null) };
     return {
       ...r,
       prototype_role: r.prototype_role || exp.prototype_role || 'attendee',
+      first_seen_display: firstCheckinDisplay(r, exp),
       last_seen: exp.last_seen ?? r.last_seen
     };
   });
@@ -13098,6 +13117,7 @@ function renderTable(rows) {
       name: expectedDisplayName(row),
       name_label: row.name_label || null,
       first_seen: null,
+      first_seen_display: row.first_seen ?? null,
       last_seen: row.last_seen ?? null,
       scan_count: 0,
       status: row.status === 'linked' ? 'expected_linked' : 'expected',
@@ -13142,7 +13162,7 @@ function renderTable(rows) {
     const lateMinutes = isCurrentlyIn ? lateMinutesForAttendanceRow(r, eventInfo) : 0;
     const lateHtml = lateMinutes > 0 ? `<span class="late-marker">${lateMinutes} min late</span>` : '';
     const roleHtml = expectedRoleBadge(r.prototype_role, isCurrentlyIn);
-    return `<tr${rowClass}><td>${escapeHtml(displayLabel)}${pendingPill}</td><td>${formatTimestamp(r.first_seen)}</td><td>${formatLastSeen(r.last_seen)}${lateHtml}</td><td>${r.scan_count || 0}</td><td>${rowStatus}${assuranceHtml}${gpsBandHtml}</td><td class="att-role-col">${roleHtml}</td><td><div class="att-action-cell">${actionHtml}</div></td></tr>`;
+    return `<tr${rowClass}><td>${escapeHtml(displayLabel)}${pendingPill}</td><td>${formatTimestamp(r.first_seen_display)}</td><td>${formatLastSeen(r.last_seen)}${lateHtml}</td><td>${r.scan_count || 0}</td><td>${rowStatus}${assuranceHtml}${gpsBandHtml}</td><td class="att-role-col">${roleHtml}</td><td><div class="att-action-cell">${actionHtml}</div></td></tr>`;
   }).join('');
 }
 // Nonce-less check-ins are accepted (offline-first) but never shown as live-

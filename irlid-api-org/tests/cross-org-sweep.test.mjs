@@ -583,3 +583,60 @@ test("staff Last seen matches the latest weekly check-in, including older device
   d1.exec("DELETE FROM org_checkins WHERE org_id=?", A.id);
   assert.equal((await call(env, "GET", "/org/expected", staff)).data.expected[0].last_seen, null);
 });
+
+test("staff First seen uses the earliest valid check-in across all history and stays private", async () => {
+  const { env, d1 } = makeEnv();
+  const t = NOW();
+  const add = (id, org, expected, fp, at, status = "checked_in", assurance = "fresh") => d1.exec(
+    "INSERT INTO org_checkins (id,org_id,mode,attendee_label,name,device_key_fp,expected_id,checkin_at,created_at,status,assurance) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+    id, org.id, "attendee_scan", "Ada AAA Active", "Ada AAA Active", fp, expected, at, at, status, assurance);
+  d1.exec("INSERT INTO org_expected (id,org_id,display_name,device_pub_fp,created_at) VALUES (10,?,'Ada AAA Active','fp_never_aaa',?)", A.id, t - 100 * 86400);
+  d1.exec("INSERT INTO org_expected (id,org_id,display_name,device_pub_fp,created_at) VALUES (11,?,'Legacy AAA','fp_legacy_aaa',?)", A.id, t);
+  add("other-org", B, 1, "fp_ada_aaa_00000001", t - 90 * 86400);
+  add("invalid-first", A, 1, "fp_ada_aaa_00000001", t - 80 * 86400, "invalid");
+  add("conflict-first", A, 1, "fp_ada_aaa_00000001", t - 70 * 86400, "conflict");
+  add("offline-first", A, 1, "fp_old_device_aaa", t - 30 * 86400, "checked_in", "offline");
+  add("legacy-first", A, null, "fp_legacy_aaa", t - 20 * 86400, null, "offline");
+  add("rebound-other-person", A, 2, "fp_ada_aaa_00000001", t - 60 * 86400);
+  add("other-org-legacy", B, null, "fp_never_aaa", t - 95 * 86400);
+
+  await call(env, "GET", "/org/expected", { orgKey: A.key });
+  const snapshot = () => JSON.stringify([
+    d1.all("SELECT * FROM org_checkins ORDER BY id"),
+    d1.all("SELECT * FROM org_expected ORDER BY id")
+  ]);
+  const before = snapshot();
+  const roster = await call(env, "GET", "/org/expected", { token: TOK.staffA, orgId: A.id });
+  assert.equal(roster.status, 200);
+  const person = id => roster.data.expected.find(p => p.id === id);
+  assert.equal(person(1).first_seen, t - 30 * 86400);
+  assert.equal(person(1).last_seen, d1.all("SELECT checkin_at FROM org_checkins WHERE id='ci-a-1'")[0].checkin_at);
+  assert.equal(person(10).first_seen, null);
+  assert.equal(person(10).last_seen, null);
+  assert.equal(person(11).first_seen, t - 20 * 86400);
+
+  const week = await call(env, "GET", "/org/attendance?range=7d", { orgKey: A.key });
+  assert.ok(!week.data.checkins.some(c => c.id === "offline-first"));
+
+  const picker = await call(env, "GET", "/org/expected", { orgId: A.id });
+  assert.equal(picker.status, 200);
+  assert.equal(picker.data.redacted, true);
+  for (const p of picker.data.expected) {
+    assert.ok(!("first_seen" in p));
+    assert.ok(!("last_seen" in p));
+  }
+  const cross = await call(env, "GET", "/org/expected", { token: TOK.staffA, orgId: B.id });
+  if (cross.status === 200) {
+    assert.equal(cross.data.redacted, true);
+    for (const p of cross.data.expected) {
+      assert.ok(!("first_seen" in p));
+      assert.ok(!("last_seen" in p));
+    }
+  } else {
+    assert.ok([401, 403].includes(cross.status));
+  }
+  const other = await call(env, "GET", "/org/expected", { orgKey: B.key });
+  assert.equal(other.data.expected.find(p => p.id === 3).first_seen,
+    d1.all("SELECT checkin_at FROM org_checkins WHERE id='ci-b-1'")[0].checkin_at);
+  assert.equal(snapshot(), before);
+});

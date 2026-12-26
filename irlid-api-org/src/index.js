@@ -7045,7 +7045,7 @@ async function orgExpectedList(request, env) {
   // Staff only. Prefer the recorded person over any later device rebind.
   // Aggregate once per organisation, independent of today's pagination.
   const visits = await env.DB.prepare(`
-    SELECT COALESCE(c.expected_id, e.id) AS person_id, MAX(c.checkin_at) AS last_seen
+    SELECT COALESCE(c.expected_id, e.id) AS person_id, MIN(c.checkin_at) AS first_seen, MAX(c.checkin_at) AS last_seen
     FROM org_checkins c
     LEFT JOIN org_expected e ON c.expected_id IS NULL AND e.org_id=c.org_id
       AND e.device_pub_fp=c.device_key_fp AND e.archived_at IS NULL
@@ -7053,7 +7053,11 @@ async function orgExpectedList(request, env) {
     GROUP BY COALESCE(c.expected_id, e.id)
   `).bind(org.id).all();
   const latest = new Map(visits.results.map(r => [String(r.person_id), r.last_seen]));
-  for (const row of rows.results) row.last_seen = latest.get(String(row.id)) ?? null;
+  const earliest = new Map(visits.results.map(r => [String(r.person_id), r.first_seen]));
+  for (const row of rows.results) {
+    row.first_seen = earliest.get(String(row.id)) ?? null;
+    row.last_seen = latest.get(String(row.id)) ?? null;
+  }
   // v6.8.26: staff list only (never the attendee picker above): name_label for
   // people who share a name.
   const nameCtx = await sharedActiveNames(env, org.id);

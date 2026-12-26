@@ -12,12 +12,12 @@ function displayAttendance(rows, expectedAttendees) {
     page.indexOf('if (!displayRows.length)'));
   return runInNewContext(`${timestamps}
     ${buildRows}
-    displayRows.map(r => [formatTimestamp(r.first_seen), formatLastSeen(r.last_seen), r.scan_count]);
+    displayRows.map(r => [formatTimestamp(r.first_seen_display), formatLastSeen(r.last_seen), r.scan_count]);
   `, { rows, expectedAttendees, expectedDisplayName: row => row.name,
     renderReceiptsHistory() {}, displayLocale: () => 'en-GB' });
 }
 
-test('Last seen includes prior visits while today’s count and first scan stay empty', () => {
+test('Last seen includes prior visits while today’s count stays empty and people without visits show dashes', () => {
   const rows = [{ expected_id: 3, name: 'Sam', first_seen: 1700000000, last_seen: 1700003600, scan_count: 2 }];
   const expectedAttendees = [
     { id: 1, name: 'Alex', created_at: 1600000000 },
@@ -70,8 +70,56 @@ test('the first empty Today refresh after London midnight retains the visit with
   })));
   const before = displayAttendance(rows, staff);
   assert.deepEqual(Array.from(before, row => row[1]), ['15/06/2026', '15/06/2026']);
+  const formatted = new Date(Date.parse('2026-06-15T22:59Z')).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
   assert.deepEqual(structuredClone(displayAttendance(todayRows([]), staff)), [
-    ['—', '15/06/2026', 0],
-    ['—', '15/06/2026', 0]
+    [formatted, '15/06/2026', 0],
+    [formatted, '15/06/2026', 0]
   ]);
+});
+
+test('First seen displays the earliest valid check-in before and after today’s visit', () => {
+  const at = value => Date.parse(value) / 1000;
+  const first = at('2026-11-01T10:00Z');
+  const today = at('2026-12-26T10:00Z');
+  const formatted = seconds => new Date(seconds * 1000).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
+  const staff = [
+    { id: 1, name: 'Jo', first_seen: first, last_seen: at('2026-12-16T10:00Z') },
+    { id: 2, name: 'Jo', name_label: 'Jo (other)', created_at: first, linked_at: first },
+    { id: 3, name: 'Sam', created_at: first, linked_at: first }
+  ];
+  assert.deepEqual(structuredClone(displayAttendance([], staff)), [
+    [formatted(first), '16/12/2026', 0],
+    ['—', '—', 0],
+    ['—', '—', 0]
+  ]);
+  const rows = todayRows([
+    { id: 'bad', expected_id: 1, attendee_key_id: 'one', name: 'Jo', status: 'invalid', checkin_at: first - 100 },
+    { id: 'good', expected_id: 1, attendee_key_id: 'one', name: 'Jo', assurance: 'offline', checkin_at: today },
+    { id: 'conflict', expected_id: 2, name: 'Jo', status: 'conflict', conflict_id: 'c2', checkin_at: today },
+    { id: 'invalid', expected_id: 3, name: 'Sam', status: 'invalid', checkin_at: today }
+  ]);
+  const result = displayAttendance(rows, staff);
+  assert.deepEqual(Array.from(result, row => row[0]), [formatted(first), '—', '—']);
+  assert.equal(rows[0].active_checkin_at, today);
+  assert.equal(rows[0].first_seen, first - 100);
+  assert.equal(staff[1].first_seen, undefined);
+  assert.equal(staff[2].first_seen, undefined);
+  const earlierOffline = first - 86400;
+  const synced = todayRows([{ id: 'offline', expected_id: 1, name: 'Jo', assurance: 'offline', checkin_at: earlierOffline }]);
+  assert.equal(displayAttendance(synced, staff)[0][0], formatted(earlierOffline));
+  assert.equal(displayAttendance([], staff)[0][0], formatted(earlierOffline));
+});
+
+test('First seen keeps pending offline check-ins and older cached attendance visible', () => {
+  const at = Date.parse('2026-12-26T10:00Z') / 1000;
+  const formatted = new Date(at * 1000).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
+  const pending = { id: 'pending', name: 'Jo', pending_sync: true, first_seen: new Date(at * 1000).toISOString(), scan_count: 1 };
+  const cached = { id: 'cached', expected_id: 1, name: 'Jo', first_seen: at, last_seen: at, scan_count: 1 };
+  // Preserve the existing display of a queued row until the server records it.
+  assert.equal(displayAttendance([pending], [])[0][0], '—');
+  const earlier = at - 30 * 86400;
+  const staff = [{ id: 1, name: 'Jo', first_seen: earlier }];
+  displayAttendance([{ ...pending, expected_id: 1 }], staff);
+  assert.equal(staff[0].first_seen, earlier);
+  assert.equal(displayAttendance([cached], [{ id: 1, name: 'Jo' }])[0][0], formatted);
 });
