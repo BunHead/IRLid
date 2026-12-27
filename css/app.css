@@ -131,3 +131,10 @@ main a.back-btn.back-btn { color: var(--ui-ink); }
 }
 /* No small print: 14px is the floor. */
 .site-footer, .site-footer a, .check-or, #v5StatusText, #bioStatusText { font-size: 14px; }
+.check-badge, .check-label, .version-pill, .receipt-copy-btn, .receipt-item-sub, .receipt-row-meta { font-size: 14px !important; }
+/* Faded text is shown at full strength; it was as low as 2.5:1. */
+#resultCard > [style*="opacity"], .field-row label span[style*="opacity"], #debugState span[style*="opacity"], .settings-kv span[style*="opacity"] { opacity: 1 !important; font-size: 14px !important; color: var(--ui-muted); }
+.receipt-hash-chip .copy-icon { opacity: 1; }
+.device-card.revoked { opacity: 1; background: var(--ui-soft); color: var(--ui-muted); }
+.party-role, .page-info, .device-meta, .link-code-timer, .or-divider, .receipt-empty, .bio-status-row, #metaHash, main summary, main label { font-size: 15px; }
+main p[style*="font-size:12px"], main p[style*="font-size:13px"], main .btn[style*="font-size"] { font-size: 15px !important; }
