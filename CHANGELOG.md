@@ -4,7 +4,7 @@ Release history of the dashboard shell, newest first. It used to live in one ver
 
 ## irlid-shell-v230
 
-v6.8.39 PUBLIC WEBSITE REDESIGN: `index.html`, `about.html`, `features.html`, `contact.html`, `forums.html` and the blog have a new look from one new stylesheet, `css/site.css`, and no longer load `css/style.css`. The landing page still makes your code as soon as it opens, and now also explains IRLid in plain words. New on the landing page: a "Full screen" button (double tap still works), a "New code" button, and a note when the code is more than 90 seconds old (the other phone refuses it after that). The code is never replaced by itself, so a scan already under way is not broken. The landing page's QR library is served from our own site (`js/vendor/qrcode.min.js`), so making the code no longer needs any other site. The footer text and "How does this work?" link now meet WCAG AA. About and Features use simpler wording with the same section links; the blog article's words are unchanged. The font is Atkinson Hyperlegible Next (free, `fonts/`). `js/nav.js`: the account menu is no longer announced as an application menu it never was. The dashboard and app pages look the same.
+v6.8.39 PUBLIC INFORMATION PAGES: about.html, features.html, contact.html, forums.html and the blog have clearer content and layout in the original black-and-white style (css/site.css). The landing page keeps its original minimal QR code design, with better contrast for its link. The dashboard image upload and QR data field have accessible labels, and the dashboard export buttons are separate from the disclosure controls.
 
 ## irlid-shell-v229
 

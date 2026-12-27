@@ -9,11 +9,11 @@ const read = (p) => readFileSync(new URL(p, ROOT), "utf8");
 const PAGES = ["index.html", "about.html", "features.html", "contact.html", "forums.html", "blog-proof-of-personhood.html"];
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 
-test("public pages load css/site.css only, and scripts, styles, fonts and pictures from this site only", () => {
+test("public pages load their intended stylesheet, and scripts, styles, fonts and pictures from this site only", () => {
   for (const p of PAGES) {
     const html = read(p);
     const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
-    assert.deepEqual(sheets, ["css/site.css"], p);
+    assert.deepEqual(sheets, [p === "index.html" ? "css/style.css" : "css/site.css"], p);
     for (const [, u] of html.matchAll(/<(?:script|img|iframe|source)[^>]*\ssrc="([^"]+)"/g)) assert.ok(!/^(https?:)?\/\//.test(u), p + " " + u);
   }
   const css = read("css/site.css");
@@ -51,11 +51,32 @@ test("each page has one h1, a main area, a skip link and unique ids (I5)", () =>
     const html = read(p);
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1, p);
     assert.match(html, /<html lang="en">/);
-    assert.match(html, /class="skip-link" href="#main-content"/);
+    if (p === "index.html") {
+      assert.match(read("js/nav.js"), /Skip to main content/);
+    } else {
+      assert.match(html, /class="skip-link" href="#main-content"/);
+    }
     assert.match(html, /<main id="main-content"/);
     assert.ok(!/role="menu"/.test(html), p + ": a list of links is not an application menu");
     const all = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(all.length, new Set(all).size, p + ": repeated id");
   }
   assert.ok(!/role="menu"/.test(read("js/nav.js")));
+});
+
+test("landing page keeps the original minimal QR layout", () => {
+  const html = read("index.html");
+  assert.match(html, /class="qr-box home-qr" id="myQr"/);
+  assert.match(html, /How does this work\?/);
+  assert.ok(!/class="[^"]*\bhero\b/.test(html));
+  assert.ok(!html.includes("Meet in real life. Get a signed record."));
+});
+
+test("public information pages and their illustrations are monochrome", () => {
+  for (const p of ["css/site.css", ...PAGES.filter((p) => p !== "index.html"), "img/step1-hello.svg", "img/step2-accept.svg", "img/step3-receipt.svg"]) {
+    for (const [hex] of read(p).matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {
+      const h = hex.length === 4 ? [...hex.slice(1)].map((c) => c + c).join("") : hex.slice(1);
+      assert.ok(h.slice(0, 2) === h.slice(2, 4) && h.slice(2, 4) === h.slice(4, 6), p + " " + hex);
+    }
+  }
 });
