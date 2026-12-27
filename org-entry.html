@@ -28,8 +28,13 @@
   html:not(.irlid-debug-on) [data-debug-gated] { display: none !important; }
   :root{
     --bg:#000000;
-    --fg:#ffffff;
-    --muted:rgba(255,255,255,0.82);
+    /* v6.8.38 - text, icons and buttons. White here; near-black on the bright
+       status colours below (5.8:1 on red, 8.7:1 or more on orange, amber and
+       green). White on those was 1.8 to 3.3:1. The status colours themselves
+       are unchanged: staff look for them. */
+    --ink:#ffffff;
+    --on-ink:#0b0f14;
+    --line:rgba(255,255,255,0.6);
     --green:#12da73;
     --amber:#ffb300;
     --orange:#FF9500;
@@ -49,15 +54,18 @@
     margin:0;
     min-height:100vh;
     background:var(--bg);
-    color:var(--fg);
+    color:var(--ink);
     font-family:"Segoe UI", system-ui, sans-serif;
     display:flex;
-    align-items:center;
+    /* .wrap does the centring. Tall content scrolls instead of being cut off. */
+    align-items:flex-start;
     justify-content:center;
-    overflow:hidden;
+    overflow-y:auto;
     transition: background-color 480ms ease;
   }
 
+  body.status-allow, body.status-review, body.status-orange, body.status-deny,
+  body.status-orange.status-identity { --ink:#0b0f14; --on-ink:#ffffff; --line:#0b0f14; }
   body.status-allow { background: var(--green); }
   body.status-review { background: var(--amber); }
   body.status-orange { background: var(--orange); }
@@ -65,6 +73,7 @@
   body.status-identity {
     background:#3b2b00;
     overflow:auto;
+    --ink:#ffffff; --on-ink:#0b0f14; --line:rgba(255,255,255,0.6);
   }
   body.status-orange.status-identity {
     background:var(--orange);
@@ -92,7 +101,7 @@
 
   body.ready .card{
     opacity:1;
-    transform:translateY(-5vh);
+    transform:none;
   }
 
   .logo{
@@ -111,16 +120,15 @@
     width:min(44vw, 144px);
     height:min(44vw, 144px);
     margin:0 auto 36px;
-    border:3px solid rgba(255,255,255,0.82);
+    border:3px solid var(--ink);
     border-radius:28px;
     align-items:center;
     justify-content:center;
-    color:#fff;
+    color:var(--ink);
     font-size:clamp(34px, 11vw, 58px);
     font-weight:800;
     letter-spacing:0.03em;
     text-transform:uppercase;
-    box-shadow:0 10px 24px rgba(0,0,0,0.18);
   }
 
   .brand-fallback.show{ display:flex; }
@@ -137,11 +145,13 @@
 
   /* v5.7.1k — bumped sizing for non-orange gateway states. Orange keeps its
      v5.7.1g QR-first overrides below. */
-  body:not(.status-orange) .title{ font-size:clamp(40px, 8vw, 96px); }
-  body:not(.status-orange) .subtitle{ font-size:clamp(22px, 4vw, 40px); }
-  body:not(.status-orange) .icon-shell{ width:min(54vw, 340px); height:min(54vw, 340px); }
-  body:not(.status-orange) .logo{ width:min(70vw, 320px); max-height:240px; }
-  body:not(.status-orange) .brand-fallback{ width:min(56vw, 200px); height:min(56vw, 200px); }
+  /* v6.8.38 - sizes also follow the screen height, so the logo, the icon and
+     the whole answer show at once without scrolling. */
+  body:not(.status-orange) .title{ font-size:clamp(34px, min(8vw, 8vh), 96px); }
+  body:not(.status-orange) .subtitle{ margin-top:clamp(10px, 2vh, 28px); font-size:clamp(22px, min(4vw, 4vh), 40px); }
+  body:not(.status-orange) .icon-shell{ width:min(54vw, 24vh, 340px); height:min(54vw, 24vh, 340px); margin-bottom:12px; transform:none; }
+  body:not(.status-orange) .logo{ width:min(70vw, 320px); max-height:min(15vh, 240px); margin-bottom:12px; }
+  body:not(.status-orange) .brand-fallback{ width:min(56vw, 15vh, 200px); height:min(56vw, 15vh, 200px); margin-bottom:12px; border-radius:18%; font-size:clamp(24px, 6vh, 58px); }
 
   .icon-svg{
     width:100%;
@@ -151,12 +161,11 @@
 
   .icon-path{
     fill:none;
-    stroke:#ffffff;
+    stroke:var(--ink);
     stroke-width:16;
     stroke-linecap:round;
     stroke-linejoin:round;
     vector-effect:non-scaling-stroke;
-    filter:drop-shadow(0 10px 18px rgba(0,0,0,0.18));
   }
 
   .draw{
@@ -213,7 +222,6 @@
     line-height:1.06;
     font-weight:800;
     letter-spacing:-0.02em;
-    text-shadow:0 6px 16px rgba(0,0,0,0.12);
     font-family:var(--brand-font, "Segoe UI", system-ui, sans-serif);
   }
 
@@ -222,23 +230,23 @@
     max-width:26ch;
     font-size:clamp(18px, 3vw, 30px);
     line-height:1.35;
-    color:var(--muted);
+    color:var(--ink);
     font-weight:500;
-    text-shadow:0 4px 12px rgba(0,0,0,0.08);
   }
 
   .meta{
     margin-top:22px;
-    font-size:clamp(13px, 2.2vw, 15px);
-    color:rgba(255,255,255,0.68);
+    font-size:clamp(17px, 2.2vw, 20px);
+    line-height:1.4;
+    color:var(--ink);
     letter-spacing:0.02em;
   }
 
   /* v5.9.0.9 — Organisation terms / disclaimer footer. Optional informational
      text the org sets in Settings → Branding → Organisation terms. Shown on
      allow/orange states; suppressed on deny (attendee isn't on-site / accepted
-     yet so terms don't apply visually there). Small, faded, max-width to keep
-     it from competing with the main title/subtitle. Captain's directive
+     yet so terms don't apply visually there). Smaller than the title/subtitle so
+     it doesn't compete, but never faded (v6.8.38). Captain's directive
      11 May morning — display version, no accept gate. */
   .org-terms-footer{
     display:none;
@@ -247,23 +255,24 @@
     max-width:min(640px, 92vw);
     margin-left:auto;
     margin-right:auto;
-    font-size:clamp(11px, 1.8vw, 13px);
+    font-size:16px;
     line-height:1.5;
-    color:rgba(255,255,255,0.55);
+    color:var(--ink);
     letter-spacing:0.01em;
     white-space:pre-wrap;
     text-align:center;
-    border-top:1px solid rgba(255,255,255,0.15);
+    border-top:1px solid var(--line);
   }
-  .org-terms-location{ margin-top:6px; opacity:.8; }
+  .org-terms-footer.org-terms-footer:empty{ display:none; }
+  .org-terms-location{ margin-top:6px; }
   body.status-allow .org-terms-footer,
   body.status-orange .org-terms-footer,
   body.status-review .org-terms-footer{ display:block; }
 
   .hint{
     margin-top:14px;
-    font-size:12px;
-    color:rgba(255,255,255,0.58);
+    font-size:16px;
+    color:var(--ink);
     opacity:0;
     transition:opacity 200ms ease 650ms;
   }
@@ -273,20 +282,21 @@
   .next-btn{
     display:none;
     margin:24px auto 0;
-    border:1px solid rgba(255,255,255,0.42);
+    align-items:center;
+    min-height:48px;
+    border:2px solid var(--ink);
     border-radius:999px;
-    padding:11px 18px;
-    background:rgba(0,0,0,0.2);
-    color:#fff;
+    padding:11px 22px;
+    background:var(--ink);
+    color:var(--on-ink);
     font:inherit;
-    font-size:15px;
+    font-size:18px;
     font-weight:700;
     cursor:pointer;
-    box-shadow:0 8px 18px rgba(0,0,0,0.18);
   }
 
   .next-btn.show{ display:inline-flex; }
-  .next-btn:focus-visible{ outline:3px solid rgba(255,255,255,0.7); outline-offset:3px; }
+  .next-btn:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
 
   .choice-actions{
     display:none;
@@ -297,19 +307,19 @@
   }
   .choice-actions.show{ display:flex; }
   .choice-btn{
-    border:1px solid rgba(255,255,255,0.2);
+    min-height:48px;
+    border:2px solid var(--ink);
     border-radius:999px;
-    padding:10px 16px;
-    background:rgba(255,255,255,0.12);
-    color:#fff;
+    padding:10px 22px;
+    background:transparent;
+    color:var(--ink);
+    font:inherit;
+    font-size:18px;
     font-weight:700;
     cursor:pointer;
   }
-  .choice-btn.primary{
-    background:rgba(63,185,80,0.92);
-    border-color:rgba(63,185,80,0.98);
-    color:#03120a;
-  }
+  .choice-btn.primary{ background:var(--ink); color:var(--on-ink); }
+  .choice-btn:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
 
   .identity-picker{
     display:none;
@@ -322,17 +332,17 @@
 
   .identity-search{
     width:100%;
-    border:1px solid rgba(255,255,255,0.36);
+    border:1px solid var(--line);
     border-radius:8px;
     padding:12px 14px;
     background:rgba(0,0,0,0.24);
-    color:#fff;
+    color:var(--ink);
     font:inherit;
-    font-size:16px;
-    outline:none;
+    font-size:18px;
   }
 
-  .identity-search::placeholder{ color:rgba(255,255,255,0.62); }
+  .identity-search:focus-visible{ outline:3px solid var(--ink); outline-offset:2px; }
+  .identity-search::placeholder{ color:var(--ink); opacity:0.8; }
 
   .identity-list{
     margin-top:12px;
@@ -345,12 +355,13 @@
   .identity-row,
   .identity-walkin{
     width:100%;
-    border:1px solid rgba(255,255,255,0.24);
+    border:1px solid var(--line);
     border-radius:8px;
     padding:12px 14px;
     background:rgba(0,0,0,0.22);
-    color:#fff;
+    color:var(--ink);
     font:inherit;
+    font-size:18px;
     text-align:left;
     cursor:pointer;
     display:flex;
@@ -364,8 +375,9 @@
   .identity-walkin:hover,
   .identity-walkin:focus-visible{
     background:rgba(255,255,255,0.14);
-    outline:none;
   }
+  .identity-row:focus-visible,
+  .identity-walkin:focus-visible{ outline:3px solid var(--ink); outline-offset:-3px; }
 
   .identity-row[disabled]{
     opacity:0.58;
@@ -373,33 +385,35 @@
   }
 
   .identity-row-name{ font-weight:700; }
-  .identity-row-meta{ color:rgba(255,255,255,0.66); font-size:12px; margin-top:3px; }
-  .identity-pill{ flex:0 0 auto; border:1px solid rgba(255,255,255,0.28); border-radius:999px; padding:3px 8px; color:rgba(255,255,255,0.78); font-size:11px; }
-  .identity-error{ min-height:18px; margin-top:10px; color:#ffe4e4; font-size:13px; line-height:1.35; }
+  .identity-row-meta{ display:block; color:var(--ink); font-size:16px; margin-top:3px; }
+  .identity-pill{ flex:0 0 auto; border:1px solid var(--line); border-radius:999px; padding:4px 12px; color:var(--ink); font-size:16px; }
+  .identity-error{ min-height:18px; margin-top:10px; color:#ffe4e4; font-size:16px; line-height:1.4; }
   .identity-walkin{ margin-top:12px; justify-content:center; font-weight:700; }
   .hello-panel{
     display:none;
     width:min(100%, 420px);
     margin:24px auto 0;
     padding:14px;
-    border:1px solid rgba(255,255,255,0.24);
+    border:1px solid var(--line);
     border-radius:12px;
-    background:rgba(0,0,0,0.18);
+    background:rgba(255,255,255,0.2);
   }
   .hello-panel.show{ display:block; }
+  /* Outside the orange screen the panel has nothing in it: no empty box. */
+  body:not(.status-orange) .hello-panel:not(:has(.hello-qr.show)){ display:none; }
   .hello-actions{ display:flex; justify-content:center; }
   .hello-btn{
-    border:1px solid rgba(255,255,255,0.36);
+    border:2px solid var(--ink);
     border-radius:999px;
     padding:11px 16px;
-    background:rgba(0,0,0,0.24);
-    color:#fff;
+    background:var(--ink);
+    color:var(--on-ink);
     font:inherit;
-    font-size:14px;
+    font-size:18px;
     font-weight:800;
     cursor:pointer;
   }
-  .hello-btn:focus-visible{ outline:3px solid rgba(255,255,255,0.7); outline-offset:3px; }
+  .hello-btn:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
   .hello-qr{
     display:none;
     width:240px;
@@ -413,7 +427,8 @@
   }
   .hello-qr.show{ display:grid; place-items:center; }
   .hello-qr canvas,.hello-qr img{ max-width:220px; max-height:220px; }
-  .hello-status{ min-height:17px; margin-top:10px; color:rgba(255,255,255,0.72); font-size:12px; line-height:1.35; text-align:center; }
+  .hello-status{ min-height:22px; margin-top:10px; color:var(--ink); font-size:16px; line-height:1.35; text-align:center; }
+  .hello-status.is-error{ padding:8px 12px; border-radius:8px; background:#7a1f1f; color:#fff; }
   /* v5.7.0v — Hard-lock the orange body to the viewport. position:fixed
      + inset:0 + overflow:hidden prevents any child element from creating
      a scrollable area regardless of width. touch-action:none kills the
@@ -442,6 +457,8 @@
   }
   body.status-orange .card{ transform:translateY(0); }
   body.status-orange .icon-shell{ display:none; }
+  body.status-orange .subtitle{ margin-top:12px; font-size:clamp(26px, 5vw, 36px); font-weight:700; }
+  body.status-orange .meta:empty{ display:none; }
   body.status-orange .title{
     font-size:clamp(96px, 24vw, 188px);
     line-height:0.86;
@@ -467,8 +484,6 @@
     max-width:560px;
     margin:14px auto 0;
     padding:clamp(10px, 3vw, 16px);
-    border-color:rgba(255,255,255,0.34);
-    background:rgba(0,0,0,0.16);
   }
   body.status-orange .hello-actions{ display:none; }
   body.status-orange .hello-qr{
@@ -477,24 +492,24 @@
     /* v5.7.1g — same fix as .hello-panel above. width:100% relative to the
        (now correctly-centred) panel, capped at 540px, aspect-ratio:1 to
        keep the QR square without pinning to a vw value that overflows. */
-    width:100%;
-    max-width:540px;
+    /* v6.8.38 - also at most about half the screen height, so the instruction under
+       it is never cut off on a small phone. */
+    width:min(100%, 540px, 46dvh);
     aspect-ratio:1;
     height:auto;
-    max-height:min(66dvh, 540px);
     margin:0 auto;
     padding:clamp(10px, 3vw, 18px);
     border-radius:14px;
   }
   body.status-orange .hello-qr canvas,
   body.status-orange .hello-qr img{ width:100% !important; height:100% !important; max-width:100%; max-height:100%; }
-  .orange-scan-instruction{ display:none; margin:10px auto 0; color:rgba(255,255,255,0.92); font-size:13px; line-height:1.35; font-weight:800; text-align:center; max-width:34ch; }
+  .orange-scan-instruction{ display:none; margin:10px auto 0; color:var(--ink); font-size:18px; line-height:1.35; font-weight:700; text-align:center; max-width:34ch; }
   body.status-orange .orange-scan-instruction{ display:block; }
-  body.status-orange .hello-status{ color:rgba(255,255,255,0.86); font-weight:700; }
+  body.status-orange .hello-status{ font-weight:700; }
 
   @media (max-width: 700px){
     body.ready .card{
-      transform:translateY(-7vh);
+      transform:none;
     }
     .subtitle, .title{
       max-width:18ch;
@@ -550,10 +565,9 @@
       <img id="logo" class="logo" alt="Organisation logo">
       <div id="brandFallback" class="brand-fallback" aria-hidden="true">IRL</div>
       <div class="icon-shell" id="iconShell"></div>
-      <h1 class="title" id="title">Welcome to IRLid Event</h1>
-      <div class="subtitle" id="subtitle">You’re checked in</div>
+      <h1 class="title" id="title" aria-live="polite">Welcome to IRLid Event</h1>
+      <div class="subtitle" id="subtitle" aria-live="polite">You’re checked in</div>
       <div class="meta" id="meta"></div>
-      <div class="org-terms-footer" id="orgTermsFooter"></div>
       <button class="next-btn" id="nextBtn" type="button">Next scan</button>
       <div class="choice-actions" id="choiceActions"></div>
       <div class="hint" id="hint"></div>
@@ -575,8 +589,10 @@
              position and the closest available staff. v6 brief defines the protocol. -->
         <div class="hello-qr" id="helloQrBox" aria-label="Attendee HELLO QR"></div>
         <div class="orange-scan-instruction" id="orangeScanInstruction">Hold your phone up so staff can scan it. You don't need to hand it over.</div>
-        <div class="hello-status" id="helloStatus"></div>
+        <div class="hello-status" id="helloStatus" role="status"></div>
       </div>
+      <!-- v6.8.38: last, so the answer and its buttons come before the small print. -->
+      <div class="org-terms-footer" id="orgTermsFooter"></div>
     </div>
   </div>
 
@@ -1235,7 +1251,7 @@
       el = document.createElement("div");
       el.id = "queueNotice";
       el.setAttribute("role", "alert");
-      el.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:12px 14px;border-radius:12px;background:#7a1f1f;color:#fff;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)";
+      el.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:12px 14px;border-radius:12px;background:#7a1f1f;color:#fff;font:600 17px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)";
       el.addEventListener("click", () => el.remove());
       document.body.appendChild(el);
     }
@@ -1333,7 +1349,7 @@
     const el = document.getElementById("helloStatus");
     if (!el) return;
     el.textContent = message || "";
-    el.style.color = isError ? "#ffe4e4" : "rgba(255,255,255,0.86)";
+    el.classList.toggle("is-error", !!isError);
   }
 
   function stopOrangePolling() {
@@ -1899,7 +1915,7 @@
     const el = document.getElementById("helloStatus");
     if (!el) return;
     el.textContent = message || "";
-    el.style.color = isError ? "#ffe4e4" : "rgba(255,255,255,0.72)";
+    el.classList.toggle("is-error", !!isError);
   }
 
   function normalizeHelloQr(target) {

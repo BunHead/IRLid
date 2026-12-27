@@ -2,6 +2,10 @@
 
 Release history of the dashboard shell, newest first. It used to live in one very long comment on the `CACHE_VERSION` line in `sw.js`. Copied here unchanged on 10 Nov 2026 (review 5.3) so it can be read on a phone. Each entry starts with its service-worker cache version where the original had one.
 
+## irlid-shell-v229
+
+v6.8.38 UI REFRESH: a sharper look for the dashboard (`css/org-ui.css`) and the app pages scan, accept, check, receipt, account, settings, login and org-login (`css/app.css`). On phones the dashboard's icon-only side rail is now a labelled bar at the bottom, and the app pages' menu is one row instead of two. The settings chips are real buttons, so they work from a keyboard. On an upright phone the attendance board shows name, First seen, Last seen and status, one block per person (sideways shows every column). Text on the dashboard is larger (14px is the smallest) and meets WCAG AA contrast in light and dark mode, including every Settings tab and the labels on the check-in stage. The attendee check-in page (`org-entry.html`) keeps its green, amber, orange and red, now with near-black text and icons instead of white; the answer and its buttons come before the small print. The landing page (`index.html`, `css/style.css`) is unchanged.
+
 ## irlid-shell-v228
 
 v6.8.37 — First seen shows the earliest valid check-in across the person's history, including offline check-ins. People with no valid check-in still show a dash.
