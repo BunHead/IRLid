@@ -2,6 +2,10 @@
 
 Release history of the dashboard shell, newest first. It used to live in one very long comment on the `CACHE_VERSION` line in `sw.js`. Copied here unchanged on 10 Nov 2026 (review 5.3) so it can be read on a phone. Each entry starts with its service-worker cache version where the original had one.
 
+## irlid-shell-v231
+
+v6.8.40 PUBLIC INFORMATION PAGES: about.html, features.html, contact.html, forums.html and the blog have clearer content and layout in the original black-and-white style (css/site.css). The landing page keeps its original minimal QR code design, with better contrast for its link. The dashboard image upload and QR data field have accessible labels, and the dashboard export buttons are separate from the disclosure controls.
+
 ## irlid-shell-v230
 
 v6.8.39 — Last seen shows the check-in time after the date, in the same format as First seen (for example 16/12/2026, 14:00), on the dashboard and the attendance board, phones included. It is still the latest valid check-in, in London time. The green "linked expected" label now meets WCAG AA contrast in dark mode.

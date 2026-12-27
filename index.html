@@ -14,6 +14,18 @@
   <meta property="og:url" content="https://irlid.co.uk" />
   <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Accessibility fixes for the original landing page. */
+    .home-help { margin-top: 14px; font-size: 1rem; text-align: center; }
+    .home-help a { display: inline-block; padding: 6px 4px; color: #111; text-decoration: underline; text-underline-offset: 3px; }
+    .skip-link { background: #fff; color: #000; border: 2px solid #000; border-radius: 0; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+    .site-nav :focus-visible { outline-color: #fff; outline-offset: -4px; }
+    #qrError { border-color: #000; background: #fff; color: #000; font-size: 1rem; }
+    #accountSlot [data-members-only] span { background: #fff !important; color: #000 !important; font-size: 1rem !important; border-radius: 0 !important; }
+    footer, footer a, footer * { color: #444 !important; font-size: 1rem !important; }
+    footer a { text-decoration: underline; }
+  </style>
 </head>
 
 <body>
@@ -30,7 +42,7 @@
 
       <details class="nav-dropdown" id="aboutDropdown">
         <summary class="nav-btn">Info ▼</summary>
-        <div class="dropdown-menu" role="menu" aria-label="Info menu">
+        <div class="dropdown-menu" aria-label="Info menu">
         <a href="check.html">Check</a>
         <a href="about.html">About</a>
         <a href="forums.html">Community</a>
@@ -46,11 +58,12 @@
   <div id="qrError" aria-live="polite"></div>
 
   <!-- Force column layout only on this page so debug button sits UNDER QR -->
-  <main class="home-main" style="flex-direction:column; align-items:center;">
-    <div class="qr-box home-qr" id="myQr" aria-label="Your IRLid Signed HELLO (Offer) QR"></div>
+  <main id="main-content" class="home-main" style="flex-direction:column; align-items:center;">
+    <h1 class="sr-only">IRLid</h1>
+    <div class="qr-box home-qr" id="myQr" role="img" aria-label="Your IRLid Signed HELLO (Offer) QR"></div>
 
-    <p style="margin-top:14px; font-size:0.85rem; color:#888; text-align:center;">
-      <a href="about.html#a2" style="color:#888; text-decoration:underline; text-underline-offset:3px;">How does this work?</a>
+    <p class="home-help">
+      <a href="about.html#a2">How does this work?</a>
     </p>
 
     <div id="debugControls" style="display:none; text-align:center; margin-top:12px;">
@@ -62,6 +75,7 @@
   <script src="js/backend.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/sign.js?v=5.0"></script>
+  <script src="js/vendor/qrcode.min.js?v=1.5.1"></script>
   <script src="js/qr.js?v=63"></script>
 
   <script>

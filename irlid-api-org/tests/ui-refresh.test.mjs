@@ -1,5 +1,5 @@
-// UI refresh (v6.8.38): the new look must stay off the landing page and the
-// public information pages, load in the right order on the app pages, and
+// UI refresh (v6.8.38): the app look must stay off the public website (which
+// has its own, css/site.css, since v6.8.39: tests/public-site.test.mjs), load in the right order on the app pages, and
 // never fetch anything from another site (free to use, works offline: C1).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -9,11 +9,11 @@ const ROOT = new URL("../../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, ROOT), "utf8");
 const APP_PAGES = ["scan", "accept", "check", "receipt", "account", "settings", "login", "org-login"].map((p) => p + ".html");
 
-test("the landing page and the public information pages do not load the refresh stylesheets", () => {
+test("the public pages do not load the app stylesheets", () => {
   for (const p of ["index.html", "about.html", "features.html", "contact.html", "forums.html", "blog-proof-of-personhood.html"]) {
     assert.ok(!/css\/(app|org-ui)\.css/.test(read(p)), p);
   }
-  assert.ok(!/@import/.test(read("css/style.css")), "css/style.css (shared with the landing page) pulls nothing in");
+  assert.ok(!/@import/.test(read("css/style.css")), "css/style.css pulls nothing in");
 });
 
 test("app pages load css/app.css after css/style.css and after their own <style>", () => {

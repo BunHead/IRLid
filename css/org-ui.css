@@ -326,3 +326,16 @@ body.audit-mode .att-table th { background: var(--panel); }
 @media (prefers-reduced-motion: reduce) {
   .nav-item, .btn, .toast { transition: none; }
 }
+
+/* Export buttons sit beside the disclosure control, outside its summary. */
+.dashboard-export-panel { position: relative; margin: 0 0 12px; }
+.dashboard-export-panel > .dashboard-collapsible { margin: 0; }
+.dashboard-export-panel > .dashboard-collapsible > summary { padding-right: 140px; }
+.dashboard-export-panel > .dashboard-summary-action {
+  position: absolute; top: 26px; right: 20px; transform: translateY(-50%);
+  margin: 0; z-index: 1;
+}
+.dashboard-scan-file { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dashboard-scan-file label { font-size: 16px; }
+.dashboard-scan-file input { max-width: 100%; }
+.dashboard-export-panel:has(> details[hidden]) { display: none; }

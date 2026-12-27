@@ -112,7 +112,7 @@
     <div class="nav-item" id="navSettings" data-min-role="lead_admin" onclick="showPanel('settings', this)"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></div>
     <!-- v5.9 - first live deployment of the Org dashboard. From here, live and test-env version pills track separately.
          v5.9.0.5 - env strings hostname-gated via .env-badge-test / .env-badge-live spans. -->
-    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="font-weight: 600;">Build v6.8.39</span></div>
+    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="font-weight: 600;">Build v6.8.40</span></div>
   </div>
 </div>
 
@@ -390,8 +390,8 @@
                         </div>
                       </div>
                       <div class="dashboard-scan-grid">
-                        <textarea id="dashboardScanPayloadInput" placeholder="Paste H: / HZ: payload or raw JSON"></textarea>
-                        <input type="file" id="dashboardScanImageInput" accept="image/*">
+                        <textarea id="dashboardScanPayloadInput" aria-label="QR code data" placeholder="Paste H: / HZ: payload or raw JSON"></textarea>
+                        <div class="dashboard-scan-file"><label for="dashboardScanImageInput">QR code image</label><input type="file" id="dashboardScanImageInput" accept="image/*"></div>
                       </div>
                       <div class="dashboard-scan-actions">
                         <button class="btn btn-primary btn-sm" type="button" id="dashboardScanCameraStartBtn">Scan with camera</button>
@@ -450,22 +450,22 @@
                 </div>
                 </details>
 
-                <details class="dashboard-collapsible" id="receiptsHistoryPanel" data-min-role="staff">
-                  <summary><span class="dashboard-summary-title">Receipts</span><button class="btn btn-secondary btn-sm dashboard-summary-action" type="button" id="receiptsExportCsvBtn" onclick="event.preventDefault(); event.stopPropagation(); exportReceiptsHistoryCsv();">Export CSV</button></summary>
+                <div class="dashboard-export-panel"><details class="dashboard-collapsible" id="receiptsHistoryPanel" data-min-role="staff">
+                  <summary><span class="dashboard-summary-title">Receipts</span></summary>
                   <div class="card-body">
                     <div class="receipts-history-wrap" id="receiptsHistoryBody">
                       <div class="empty-state receipts-history-empty">No receipts yet today &mdash; receipts are minted at check-in.</div>
                     </div>
                   </div>
-                </details>
+                </details><button class="btn btn-secondary btn-sm dashboard-summary-action" type="button" id="receiptsExportCsvBtn" data-min-role="staff" aria-label="Export CSV of receipts" onclick="event.preventDefault(); event.stopPropagation(); exportReceiptsHistoryCsv();">Export CSV</button></div>
 
-                <details class="dashboard-collapsible" id="attendanceWeekPanel" data-min-role="staff">
-                  <summary><span class="dashboard-summary-title">Last 7 days</span><button class="btn btn-secondary btn-sm dashboard-summary-action" type="button" id="attendanceWeekExportBtn" onclick="event.preventDefault(); event.stopPropagation(); exportAttendanceWeekCsv();">Export CSV</button></summary>
+                <div class="dashboard-export-panel"><details class="dashboard-collapsible" id="attendanceWeekPanel" data-min-role="staff">
+                  <summary><span class="dashboard-summary-title">Last 7 days</span></summary>
                   <div class="card-body">
                     <div class="v511-hint" id="attendanceWeekStatus" aria-live="polite">Open this list to load the last 7 days (UK time).</div>
                     <div class="receipts-history-wrap" id="attendanceWeekBody"></div>
                   </div>
-                </details>
+                </details><button class="btn btn-secondary btn-sm dashboard-summary-action" type="button" id="attendanceWeekExportBtn" data-min-role="staff" aria-label="Export CSV of the last 7 days" onclick="event.preventDefault(); event.stopPropagation(); exportAttendanceWeekCsv();">Export CSV</button></div>
               </div>
 
               <div id="checkoutSettingsCard" data-min-role="lead_admin" style="background:#1a1f29;border:1px solid #30363d;border-radius:8px;padding:12px 14px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">

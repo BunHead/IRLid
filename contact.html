@@ -1,82 +1,89 @@
-<!-- contact.html -->
 <!DOCTYPE html>
-<!-- Deploy 72 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <script src="js/irlid-env.js?v=6.8.16"></script><!-- v6.8.16: LIVE vs TEST, first script on the page -->
   <meta name="copyright" content="Copyright 2026 Spencer Austin. All rights reserved." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'" />
+  <meta name="theme-color" content="#ffffff" />
   <title>IRLid — Contact</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Contact IRLid: email support, send feedback, support the project on Patreon, or see the code on GitHub." />
+  <link rel="stylesheet" href="css/site.css?v=6.8.40">
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="brand-wrap">
       <a class="brand" href="index.html" aria-label="IRLid Home">
-        <img src="logo.png" alt="IRLid Logo" id="logo">
+        <img src="logo.png" alt="" width="59" height="40">
       </a>
     </div>
-
     <nav class="site-nav" aria-label="Primary">
       <a class="nav-btn" href="index.html">Home</a>
       <a class="nav-btn" href="scan.html">Scan</a>
-
       <details class="nav-dropdown" id="aboutDropdown">
-        <summary class="nav-btn">Info ▼</summary>
-        <div class="dropdown-menu" role="menu" aria-label="Info menu">
-        <a href="check.html">Check</a>
-        <a href="about.html">About</a>
-        <a href="forums.html">Community</a>
-        <a href="features.html">Features</a>
-        <a href="contact.html">Contact</a>
-      </div>
+        <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+        <div class="dropdown-menu">
+          <a href="check.html">Check</a>
+          <a href="about.html">About</a>
+          <a href="forums.html">Community</a>
+          <a href="features.html">Features</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </div>
       </details>
-
-      <span id="accountSlot"></span>
+      <!-- js/nav.js swaps this for the account menu when you are signed in -->
+      <span id="accountSlot"><a class="nav-btn" href="login.html">Login</a></span>
     </nav>
   </header>
 
-  <main class="page-main page-content">
-    <h2>Contact</h2>
-    <p>IRLid is an independent project by Spencer Austin. If you have questions, feedback, or want to support development, you're welcome to get in touch.</p>
-
-    <h3 style="margin-top:1.4rem;">Support &amp; Feedback</h3>
-    <p>
-      For questions, bug reports, or general feedback:<br>
-      <a href="mailto:support@irlid.co.uk">support@irlid.co.uk</a>
-    </p>
-
-    <h3 style="margin-top:1.4rem;">Support the Project</h3>
-    <p>IRLid is free and open source. If you find it useful, consider supporting development on Patreon:</p>
-    <p>
-      <a href="https://patreon.com/c/IRLid" target="_blank" rel="noopener noreferrer">patreon.com/c/IRLid</a>
-    </p>
-
-    <h3 style="margin-top:1.4rem;">Open Source</h3>
-    <p>
-      IRLid is open source and available on GitHub:<br>
-      <a href="https://github.com/BunHead/IRLid" target="_blank" rel="noopener noreferrer">github.com/BunHead/IRLid</a>
-    </p>
-
-    <p style="margin-top:2rem; font-size:0.9rem; color:#666;">
-      IRLid&trade; is a project by Spencer Austin &mdash; Spondon, Derby, UK.
-    </p>
+  <main id="main-content" tabindex="-1">
+    <div class="band blue page-head">
+      <h1>Contact</h1>
+      <p class="lead">Questions, ideas or feedback? Please get in touch. IRLid is an independent project by Spencer Austin.</p>
+    </div>
+    <div class="band">
+      <div class="pairs" style="margin-top:0">
+        <div>
+          <h2>Support &amp; Feedback</h2>
+          <p>For questions, bug reports or general feedback, send an email:</p>
+          <p><a href="mailto:support@irlid.co.uk">support@irlid.co.uk</a></p>
+        </div>
+        <div>
+          <h2>Support the Project</h2>
+          <p>IRLid is free and open source. If you find it useful, you can help pay for its development on Patreon:</p>
+          <p><a href="https://patreon.com/c/IRLid" target="_blank" rel="noopener noreferrer">patreon.com/c/IRLid (opens in a new tab)</a></p>
+        </div>
+        <div>
+          <h2>Open Source</h2>
+          <p>All of the IRLid code is on GitHub:</p>
+          <p><a href="https://github.com/BunHead/IRLid" target="_blank" rel="noopener noreferrer">github.com/BunHead/IRLid (opens in a new tab)</a></p>
+        </div>
+        <div>
+          <h2>Where we are</h2>
+          <p>IRLid&trade; is a project by Spencer Austin, in Spondon, Derby, UK.</p>
+        </div>
+      </div>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="check.html">Check a receipt</a></li>
+        <li><a href="forums.html">Community</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 Spencer Austin. All rights reserved. IRLid&trade;</p>
+  </footer>
 
   <script src="js/auth.js"></script>
   <script src="js/backend.js"></script>
   <script src="js/nav.js"></script>
-
-  <footer class="site-footer">
-    &copy; 2026 Spencer Austin. All rights reserved.
-    &nbsp;&middot;&nbsp;
-    <a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a>
-    &nbsp;&middot;&nbsp;
-    IRLid&trade;
-  </footer>
 </body>
 </html>

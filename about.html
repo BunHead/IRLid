@@ -1,6 +1,4 @@
-<!-- about.html -->
 <!DOCTYPE html>
-<!-- Deploy 90 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -8,374 +6,235 @@
   <meta name="copyright" content="Copyright 2026 Spencer Austin. All rights reserved." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'" />
+  <meta name="theme-color" content="#ffffff" />
   <title>IRLid — About</title>
-  <meta name="description" content="Learn how IRLid works — a cryptographic proof-of-presence tool that lets two people prove they physically met, with no app, no biometrics, and no central authority." />
+  <meta name="description" content="Learn how IRLid works. Two people scan each other’s phones and get a signed record of the meeting, with no app, no biometrics and no central authority." />
   <meta property="og:title" content="IRLid — Proof of Personhood Without Biometrics" />
-  <meta property="og:description" content="Two phones, two scans, one cryptographic receipt. IRLid proves real-world presence without biometrics or centralised identity." />
+  <meta property="og:description" content="Two phones, two scans, one signed receipt. A record of meeting in real life, without biometrics or a central ID." />
   <meta property="og:url" content="https://irlid.co.uk/about.html" />
-  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    .about-section {
-      margin: 0 0 32px;
-    }
-    .about-section h2 {
-      font-size: 22px;
-      margin: 0 0 10px;
-      letter-spacing: -0.02em;
-    }
-    .about-section p {
-      font-size: 15px;
-      line-height: 1.65;
-      color: #333;
-      margin: 0 0 12px;
-    }
-    .about-hero {
-      text-align: center;
-      padding: 28px 0 8px;
-    }
-    .about-hero h1 {
-      font-size: 32px;
-      margin: 0 0 8px;
-      letter-spacing: -0.03em;
-    }
-    .about-hero .subtitle {
-      font-size: 17px;
-      color: #555;
-      margin: 0 0 24px;
-      line-height: 1.5;
-    }
-    .divider {
-      border: none;
-      border-top: 1px solid #E5E5E5;
-      margin: 28px 0;
-    }
-    .guarantee-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin: 16px 0;
-    }
-    @media (min-width: 600px) {
-      .guarantee-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .guarantee-card {
-      border: 1px solid #E5E5E5;
-      padding: 16px 18px;
-      background: #FAFAFA;
-    }
-    .guarantee-card .card-label {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #888;
-      margin: 0 0 6px;
-    }
-    .guarantee-card h3 {
-      font-size: 16px;
-      margin: 0 0 6px;
-    }
-    .guarantee-card p {
-      font-size: 14px;
-      line-height: 1.55;
-      color: #444;
-      margin: 0;
-    }
-    .use-case-list {
-      margin: 12px 0;
-      padding: 0;
-      list-style: none;
-    }
-    .use-case-list li {
-      padding: 10px 0;
-      border-top: 1px solid #E5E5E5;
-      font-size: 15px;
-      line-height: 1.5;
-      color: #333;
-    }
-    .use-case-list li:first-child { border-top: none; }
-    .use-case-list li strong {
-      display: block;
-      font-size: 15px;
-      color: #000;
-      margin-bottom: 2px;
-    }
-    .cta-bar {
-      text-align: center;
-      padding: 24px 0;
-      margin: 16px 0 0;
-      border-top: 1px solid #E5E5E5;
-    }
-    .cta-bar p {
-      font-size: 15px;
-      color: #555;
-      margin: 0 0 14px;
-    }
-    .cta-bar .btn {
-      display: inline-block;
-      text-decoration: none;
-      font-size: 15px;
-      padding: 12px 28px;
-    }
-  </style>
+  <link rel="stylesheet" href="css/site.css?v=6.8.40">
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="brand-wrap">
       <a class="brand" href="index.html" aria-label="IRLid Home">
-        <img src="logo.png" alt="IRLid Logo" id="logo">
+        <img src="logo.png" alt="" width="59" height="40">
       </a>
     </div>
-
     <nav class="site-nav" aria-label="Primary">
       <a class="nav-btn" href="index.html">Home</a>
       <a class="nav-btn" href="scan.html">Scan</a>
-
       <details class="nav-dropdown" id="aboutDropdown">
-        <summary class="nav-btn">Info ▼</summary>
-        <div class="dropdown-menu" role="menu" aria-label="Info menu">
-        <a href="check.html">Check</a>
-        <a href="about.html">About</a>
-        <a href="forums.html">Community</a>
-        <a href="features.html">Features</a>
-        <a href="contact.html">Contact</a>
-      </div>
+        <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+        <div class="dropdown-menu">
+          <a href="check.html">Check</a>
+          <a href="about.html" aria-current="page">About</a>
+          <a href="forums.html">Community</a>
+          <a href="features.html">Features</a>
+          <a href="contact.html">Contact</a>
+        </div>
       </details>
-
-      <span id="accountSlot"></span>
+      <!-- js/nav.js swaps this for the account menu when you are signed in -->
+      <span id="accountSlot"><a class="nav-btn" href="login.html">Login</a></span>
     </nav>
   </header>
 
-  <main class="page-main page-content">
-
-    <div class="about-hero">
+  <main id="main-content" tabindex="-1">
+    <div class="band blue page-head">
       <h1>Proof of Personhood</h1>
-      <p class="subtitle">
-        IRLid lets two people prove they met in the real world — currently requiring nothing more than two phones, two scans, and a cryptographic receipt.
-      </p>
+      <p class="lead">IRLid lets two people make a signed record that they met in the real world. All it takes is two phones, two scans and one receipt.</p>
     </div>
+    <div class="band">
+      <div class="doc">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ul>
+            <li><a href="#a1">What is Proof of Personhood?</a></li>
+            <li><a href="#a2">How IRLid Works</a></li>
+            <li><a href="#a3">Cryptographic Guarantees</a>
+              <ul>
+                <li><a href="#a3-1">ECDSA P-256</a></li>
+                <li><a href="#a3-2">Hash Chaining</a></li>
+                <li><a href="#a3-3">90-Second Window</a></li>
+                <li><a href="#a3-4">12-Metre Tolerance</a></li>
+              </ul>
+            </li>
+            <li><a href="#a4">Privacy &amp; Data</a></li>
+            <li><a href="#a5">Use Cases</a></li>
+            <li><a href="#a6">Open &amp; Verifiable</a></li>
+            <li><a href="#a7">Technical Writeup</a></li>
+            <li><a href="#a8">Where IRLid Is Heading</a></li>
+          </ul>
+        </nav>
+        <article>
+          <section>
+          <h2 id="a1">What is Proof of Personhood?</h2>
+          <p>Proof of personhood is a way to check that an online account belongs to one real human. Not a bot, not an AI agent, and not a second account for the same person.</p>
+          <p>More and more of the internet is automated. That makes it harder, and more important, to tell real people apart from machines.</p>
+          <p>Other systems often use body scans, one central ID provider, or trust in a single company. These can work, but they can cost you privacy, shut some people out, or tie you to one supplier.</p>
+          <p>IRLid does not ask <em>who</em> you are. Instead, two phones make a signed record <em>that</em> they reported the same place (within 12 metres) at the same time (within 90 seconds). Both people’s phones sign it, so any later change can be spotted.</p>
+          </section>
 
-    <hr class="divider">
+          <section>
+          <h2 id="a2">How IRLid Works</h2>
+          <p>When two people meet, they scan each other’s QR codes. This is called a handshake. It takes about ten seconds. There is no app to download, because IRLid runs in the web browser.</p>
+          <ol class="steps">
+            <li>
+              <img src="img/step1-hello.svg" alt="" width="480" height="320" loading="lazy">
+              <div>
+                <h3>1. Show</h3>
+                <p>Person A opens IRLid. Their phone shows a signed QR code, called a HELLO. It holds their public key, their location, the time and a random number.</p>
+              </div>
+            </li>
+            <li>
+              <img src="img/step2-accept.svg" alt="" width="480" height="320" loading="lazy">
+              <div>
+                <h3>2. Scan &amp; Accept</h3>
+                <p>Person B scans that code with their phone camera. IRLid opens and makes a signed reply that only fits Person A’s code. Person B’s phone then shows its own code, called an Accept.</p>
+              </div>
+            </li>
+            <li>
+              <img src="img/step3-receipt.svg" alt="" width="480" height="320" loading="lazy">
+              <div>
+                <h3>3. Verify</h3>
+                <p>Person A opens the Scan page and scans Person B’s code. IRLid checks both signatures, checks the times are within 90 seconds, and checks the locations are within 12 metres. It then joins everything into one signed receipt. The receipt is uploaded, and both people can see it straight away.</p>
+              </div>
+            </li>
+          </ol>
+          <p>Each phone has its own pair of keys, made in the browser (the type is called ECDSA P-256). The keys tie both signatures to the time and place. Anyone can check the finished receipt for themselves.</p>
+          <p>Want to go deeper? Read the <a href="blog-proof-of-personhood.html#s3">full technical writeup</a>.</p>
+          </section>
 
-    <nav class="toc" aria-label="Jump to section" style="margin:1.6rem auto 2rem; max-width:680px; padding:1rem 1.2rem; background:#f7f7f7; border-left:3px solid #ccc; border-radius:4px; font-size:0.9rem; line-height:2;">
-      <strong style="display:block; margin-bottom:0.4rem; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em; color:#666;">Contents</strong>
-      <a href="#a1" style="display:block; color:inherit; text-decoration:none;">What is Proof of Personhood?</a>
-      <a href="#a2" style="display:block; color:inherit; text-decoration:none;">How IRLid Works</a>
-      <a href="#a3" style="display:block; color:inherit; text-decoration:none;">Cryptographic Guarantees</a>
-      <a href="#a3-1" style="display:block; color:inherit; text-decoration:none; padding-left:1.2rem;">↳ ECDSA P-256</a>
-      <a href="#a3-2" style="display:block; color:inherit; text-decoration:none; padding-left:1.2rem;">↳ Hash Chaining</a>
-      <a href="#a3-3" style="display:block; color:inherit; text-decoration:none; padding-left:1.2rem;">↳ 90-Second Window</a>
-      <a href="#a3-4" style="display:block; color:inherit; text-decoration:none; padding-left:1.2rem;">↳ 12-Metre Tolerance</a>
-      <a href="#a4" style="display:block; color:inherit; text-decoration:none;">Privacy &amp; Data</a>
-      <a href="#a5" style="display:block; color:inherit; text-decoration:none;">Use Cases</a>
-      <a href="#a6" style="display:block; color:inherit; text-decoration:none;">Open &amp; Verifiable</a>
-      <a href="#a7" style="display:block; color:inherit; text-decoration:none;">Technical Writeup</a>
-      <a href="#a8" style="display:block; color:inherit; text-decoration:none;">Where IRLid Is Heading</a>
-    </nav>
+          <section>
+          <h2 id="a3">Cryptographic Guarantees</h2>
+          <p>Every receipt goes through several checks. Here is what each one tells you.</p>
+          <div class="pairs">
+            <div>
+              <h3 id="a3-1">ECDSA P-256</h3>
+              <p><strong>Signatures.</strong> Each phone signs with a private key that never leaves the device. The receipt holds both signatures. Anyone can check them using the matching public keys.</p>
+            </div>
+            <div>
+              <h3 id="a3-2">Hash Chaining</h3>
+              <p><strong>Binding.</strong> Person B’s reply holds a SHA-256 hash (a digital fingerprint) of Person A’s HELLO. The reply only works for that exact HELLO, so an old reply cannot be used again.</p>
+            </div>
+            <div>
+              <h3 id="a3-3">90-Second Window</h3>
+              <p><strong>Freshness.</strong> The two times must be within 90 seconds of each other. This is to show that the scans happened live, not from an old recording.</p>
+            </div>
+            <div>
+              <h3 id="a3-4">12-Metre Tolerance</h3>
+              <p><strong>Closeness.</strong> The two reported locations must be within 12 metres. Together with the time check, this is good evidence that both phones were in the same place.</p>
+            </div>
+          </div>
+          <p class="note">These checks prove what the two phones signed. They cannot prove that a phone’s own location was right, or who was holding it. The <a href="blog-proof-of-personhood.html#s4-2">list of known limits</a> explains more.</p>
+          </section>
 
-    <!-- What is Proof of Personhood? -->
-    <div class="about-section">
-      <h2 id="a1">What is Proof of Personhood?</h2>
-      <p>
-        Proof of personhood is a way to verify that a digital identity belongs to a unique, real human being rather than a bot, an AI agent, or a duplicate account.
-        As online systems become increasingly automated, the ability to distinguish genuine human participation from synthetic activity is becoming a fundamental challenge.
-      </p>
-      <p>
-        Existing solutions often rely on biometric scans, centralised identity providers, or trust in a single company — approaches that can work, but come with trade-offs around privacy, accessibility, and vendor lock-in.
-        IRLid starts from a different angle: instead of asking <em>who</em> you are, it lets two devices create a tamper-evident, cryptographically signed record <em>that</em> they reported the same location (within 12 metres) at the same time (within 90 seconds), attested by both parties' signatures.
-      </p>
-    </div>
+          <section>
+          <h2 id="a4">Privacy &amp; Data</h2>
+          <p>IRLid works without body scans and without any personal details. Your device makes a random pair of keys. There is no form to fill in, and no email is needed for a handshake. We chose to start this way: get the basic signing right first, then add extras on top.</p>
+          <h3>Optional extras</h3>
+          <p>You can turn on stronger security in Settings. Both options are off by default. You are never asked about them during a scan, and the handshake works the same without them.</p>
+          <ul>
+            <li><strong>Device unlock (v4, April 2026).</strong> You unlock your phone at each handshake, with Face ID, Touch ID, a fingerprint or a passcode. This shows the receipt was signed on this device by someone who could unlock it at that moment. It does not say which person, or how they unlocked it.</li>
+            <li><strong>Hardware keys (v5, May 2026).</strong> Your keys live in the phone’s secure chip (Secure Enclave, TEE or Hello TPM). They cannot be copied out, even on a rooted device.</li>
+          </ul>
+          <p>No biometric data leaves your device with either option.</p>
+          <h3>Linking an account</h3>
+          <p>You can link a Google account if you want to. A direct email login is planned. Your name and picture then appear on receipts, so it is easy to see who you met. This is your choice. The handshake works the same either way.</p>
+          <h3>What is stored</h3>
+          <p>Receipts are stored with both people’s public keys. You can open the receipt data and see exactly what is in it.</p>
+          <p>The handshake itself runs between the two browsers. The server is used for optional features: linking accounts, storing receipts and letting other people check them. If the server ever disappeared, every receipt already made could still be checked, because the proof is inside the receipt.</p>
+          </section>
 
-    <hr class="divider">
+          <section>
+          <h2 id="a5">Use Cases</h2>
+          <div class="pairs">
+            <div>
+              <h3>Replacing CAPTCHAs</h3>
+              <p>“Click every traffic light” puzzles are annoying. Bots are getting better at them, and they do not show that you are a real person.</p>
+              <p>IRLid uses a signed record of meeting another person instead. That is much harder to fake. <a href="demo-login.html">See a live demo</a></p>
+            </div>
+            <div>
+              <h3>Proving You’re a Real Person Online</h3>
+              <p>AI makes it hard to tell real accounts from fake ones. One person can run hundreds of bots.</p>
+              <p>Receipts from meeting real people, face to face, are good evidence that your account is not a bot. This helps voting sites, online communities, and anywhere that needs to know its users are different people.</p>
+            </div>
+            <div>
+              <h3>Event Attendance</h3>
+              <p>Need a record that someone came to a conference, workshop or meet-up? People can swap handshakes instead of signing a sheet or using one central app. Each receipt is signed, with a time and a place.</p>
+            </div>
+            <div>
+              <h3>Trust Networks</h3>
+              <p>Each receipt stands for two people meeting in person. Over time these links build a web of trust based on real meetings, not just followers, likes or friend requests.</p>
+            </div>
+            <div>
+              <h3>Marketplace Handovers</h3>
+              <p>Selling something in person, through Facebook Marketplace or Gumtree for example? A handshake gives buyer and seller a record of the time and place, which helps if there is ever a dispute.</p>
+            </div>
+            <div>
+              <h3>Compliance &amp; Audit</h3>
+              <p>Some jobs need evidence that someone was there: site inspections, home visits, witness checks and field audits. IRLid gives a digital record that others can check. Any change after signing can be spotted. No central system or special hardware is needed.</p>
+            </div>
+          </div>
+          </section>
 
-    <!-- How IRLid Works -->
-    <div class="about-section">
-      <h2 id="a2">How IRLid Works</h2>
-      <p>
-        When two people meet, they complete a short QR-code handshake using their phones. Each device holds a unique ECDSA P-256 key pair generated in the browser.
-        The handshake binds both parties' cryptographic signatures to a shared timestamp and GPS location, producing a receipt that can be independently verified by anyone.
-      </p>
-      <p>
-        The whole process takes about ten seconds and requires no app download — IRLid runs entirely in the browser. The three steps are:
-      </p>
-    </div>
+          <section>
+          <h2 id="a6">Open &amp; Verifiable</h2>
+          <p>IRLid is open source. All of the code (the website, the server and the database design) is public on <a href="https://github.com/BunHead/IRLid">GitHub</a>. Anyone can study how it signs and checks, or run their own copy.</p>
+          <p>Anyone can check a receipt on the <a href="check.html">Check</a> page by pasting its code. Every check runs again in your own browser, so you do not have to trust our server.</p>
+          </section>
 
-    <img class="responsive" src="img/how-it-works-overview.svg" alt="How IRLid works — three-step overview showing the HELLO, Accept, and Receipt flow">
+          <section>
+          <h2 id="a7">Technical Writeup</h2>
+          <p>For the full detail, read <a href="blog-proof-of-personhood.html">Proof-of-Personhood Without Biometrics: The IRLid Protocol</a>. It covers how the protocol works, how it could be attacked, and how it compares with World ID and passkeys.</p>
+          </section>
 
-    <div class="about-section">
-      <p>
-        <strong>Step 1 — Show:</strong> Person A opens IRLid. Their phone generates a signed HELLO QR code containing their public key, GPS coordinates, a timestamp, and a random nonce. This is displayed on screen.
-      </p>
-      <p>
-        <strong>Step 2 — Scan &amp; Accept:</strong> Person B scans A's QR using their phone camera. IRLid opens and automatically creates a signed response that is cryptographically bound to A's specific HELLO. Person B's Accept QR is displayed on their screen.
-      </p>
-      <p>
-        <strong>Step 3 — Verify:</strong> Person A opens the Scan page and scans B's Accept QR. The app validates both signatures, checks that timestamps are within 90 seconds of each other, confirms GPS locations are within 12 metres, and combines everything into a single signed receipt. The receipt is uploaded and immediately available to both parties.
-      </p>
-    </div>
+          <section>
+          <h2 id="a8">Where IRLid Is Heading</h2>
+          <p>IRLid grows in layers. Every layer is optional and off by default. Receipts from v3 stay valid forever.</p>
+          <ul>
+            <li><strong>v3, the base:</strong> a receipt signed by two phones that met.</li>
+            <li><strong>v4, April 2026:</strong> optional trust history, device unlock and privacy mode.</li>
+            <li><strong>v5, May 2026:</strong> signing keys moved into the phone’s secure chip. This fixed the strongest fair criticism of earlier versions.</li>
+            <li><strong>v5.x, planned:</strong> each person can take a photo of the other as a witness.</li>
+            <li><strong>v6 and later, planned:</strong> time checked by several witnesses against atomic clocks, trust networks, drone deliveries and smart devices.</li>
+            <li><strong>v7, planned:</strong> showing you were present without showing where (zero-knowledge proofs).</li>
+          </ul>
+          <p>The score grows with each layer, from a base of 20 points up to 100. A standard receipt with no extras is fully valid for everyday use. You control every extra in Settings.</p>
+          <ul class="link-list">
+            <li><a href="roadmap.html">Full roadmap, layer by layer</a></li>
+            <li><a href="verify-visual.html">Verification score breakdown</a></li>
+          </ul>
+          </section>
 
-    <hr class="divider">
-
-    <p style="font-size:0.9rem; color:#888; margin: -8px 0 20px;">
-      Want to go deeper? Read the <a href="blog-proof-of-personhood.html#s3" style="color:#555;">full technical writeup</a>.
-    </p>
-
-    <!-- Cryptographic Guarantees -->
-    <div class="about-section">
-      <h2 id="a3">Cryptographic Guarantees</h2>
-      <p>
-        Every receipt undergoes multiple verification checks. Here is what each check proves:
-      </p>
-
-      <div class="guarantee-grid">
-        <div class="guarantee-card">
-          <div class="card-label">Signatures</div>
-          <h3 id="a3-1">ECDSA P-256</h3>
-          <p>Each party signs their payload with a private key that never leaves the device. The receipt contains both signatures, verifiable by anyone using the corresponding public keys.</p>
-        </div>
-        <div class="guarantee-card">
-          <div class="card-label">Binding</div>
-          <h3 id="a3-2">Hash Chaining</h3>
-          <p>Person B's response contains a SHA-256 hash of Person A's HELLO. This prevents replay attacks — a response is only valid for the exact HELLO it was created for.</p>
-        </div>
-        <div class="guarantee-card">
-          <div class="card-label">Freshness</div>
-          <h3 id="a3-3">90-Second Window</h3>
-          <p>Both timestamps must be within 90 seconds of each other. This ensures the exchange happened in real time, not replayed from an old recording.</p>
-        </div>
-        <div class="guarantee-card">
-          <div class="card-label">Proximity</div>
-          <h3 id="a3-4">12-Metre Tolerance</h3>
-          <p>GPS coordinates from both devices must be within 12 metres. Combined with the time constraint, this provides strong evidence of physical co-presence.</p>
-        </div>
+          <section>
+          <h2>Ready to try it?</h2>
+          <p>All you need is two phones and a friend.</p>
+          <a class="btn" href="index.html">Open IRLid</a>
+          </section>
+        </article>
       </div>
     </div>
-
-    <hr class="divider">
-
-    <!-- Privacy & Data -->
-    <div class="about-section">
-      <h2 id="a4">Privacy &amp; Data</h2>
-      <p>
-        Right now, IRLid works without biometrics and without requiring any personal information.
-        Your device generates a random key pair — there is no registration form and no email needed just to complete a handshake.
-        This is a deliberate starting point: prove the cryptographic model works before adding layers on top.
-      </p>
-      <p>
-        Optional hardware-backed enhancements are now available as Settings-gated features.
-        v4 (April 2026) added an optional device-unlock gate — a live unlock (Face ID, Touch ID, fingerprint, or passcode) at handshake time,
-        proving the receipt was signed on this device by someone who could unlock it at that moment (not copied, automated, or replayed —
-        it deliberately doesn't claim which person or which method; identifying the person is a separate layer). v5 (May 2026) added optional
-        hardware-backed signing — keys live in the device's Secure Enclave / TEE / Hello TPM and are non-extractable even on rooted devices.
-        No biometric data leaves the device in either case. Both are off by default and never prompted during a scan; the core handshake works the same without them.
-      </p>
-      <p>
-        Even today, linking a Google account (and soon, a direct email login) improves the experience in practical ways:
-        your name and profile picture appear on receipts, making it easy to see who you met at a glance.
-        Account linking is entirely optional — the core handshake works the same either way.
-      </p>
-      <p>
-        Receipts are stored with the public keys of both parties. The receipt JSON is fully transparent — anyone can
-        inspect exactly what data is stored. The core handshake works entirely between two browsers; the backend server
-        is used only for optional features like account linking, receipt storage, and third-party verification.
-        If the server were to disappear, every receipt already issued would remain independently verifiable
-        using the cryptographic data embedded within it.
-      </p>
-    </div>
-
-    <hr class="divider">
-
-    <!-- Use Cases -->
-    <div class="about-section">
-      <h2 id="a5">Use Cases</h2>
-      <ul class="use-case-list">
-        <li>
-          <strong>Replacing CAPTCHAs</strong>
-          You know those "click every traffic light" puzzles you have to solve to prove you're human? They're annoying, they're getting easier for bots to beat, and they don't actually prove you're a real person — just that something solved a visual puzzle. IRLid takes a completely different approach: instead of asking a computer to guess whether you're human, it uses cryptographic proof that you physically met another human being. That's a much harder thing to fake. <a href="demo-login.html" style="color:#555;">See a live demo →</a>
-        </li>
-        <li>
-          <strong>Proving You're a Real Person Online</strong>
-          As AI gets better, it's becoming almost impossible to tell real accounts from fake ones. One person can run hundreds of convincing bot accounts. IRLid creates a verifiable chain of in-person meetings — if your account has receipts showing you've met real people face to face, that's strong evidence you're not a bot. Useful for voting platforms, online communities, or anywhere that needs to know its users are genuinely different people.
-        </li>
-        <li>
-          <strong>Event Attendance</strong>
-          Need proof that someone actually showed up to a conference, workshop, or meetup? Instead of relying on a sign-in sheet or a centralised check-in app, attendees can exchange IRLid handshakes. Each receipt is a timestamped, location-stamped, cryptographically signed record that the person was physically there.
-        </li>
-        <li>
-          <strong>Trust Networks</strong>
-          Every IRLid receipt represents a verified, in-person meeting between two people. Over time, these connections build into a web of trust grounded in real-world relationships — not just followers, likes, or friend requests, but proof that two humans actually stood in the same room.
-        </li>
-        <li>
-          <strong>Marketplace Handovers</strong>
-          Selling something in person through a marketplace like Facebook Marketplace or Gumtree? An IRLid handshake at the point of exchange creates a tamper-evident record that both buyer and seller met at a specific time and place. Useful if there's ever a dispute about whether the handover happened.
-        </li>
-        <li>
-          <strong>Compliance &amp; Audit</strong>
-          Some jobs require evidence that someone was present — site inspections, home visits, witness verification, field audits. IRLid provides a digital record that's independently verifiable and tamper-evident (any change after signing is detectable), without needing a centralised system or special hardware.
-        </li>
-      </ul>
-    </div>
-
-    <hr class="divider">
-
-    <!-- Open & Verifiable -->
-    <div class="about-section">
-      <h2 id="a6">Open &amp; Verifiable</h2>
-      <p>
-        IRLid is open source. The entire codebase — frontend, backend, and database schema — is publicly available on
-        <a href="https://github.com/BunHead/IRLid" style="color:#000; text-decoration:underline;">GitHub</a>.
-        Anyone can audit the cryptographic logic, verify that the signing process is sound, or run their own instance.
-      </p>
-      <p>
-        Receipts can be independently verified on the <a href="check.html" style="color:#000; text-decoration:underline;">Check</a> page by pasting a receipt hash. All cryptographic checks are re-run in the browser — no trust in the server is required.
-      </p>
-    </div>
-
-    <!-- Technical Writeup -->
-    <div class="about-section">
-      <h2 id="a7">Technical Writeup</h2>
-      <p>
-        For a deep-dive into the cryptographic protocol, threat model, attack surface, and comparison to alternatives like World ID and passkeys, read the full
-        <a href="blog-proof-of-personhood.html" style="color:#000; text-decoration:underline;">Proof-of-Personhood Without Biometrics: The IRLid Protocol</a>.
-      </p>
-    </div>
-
-    <hr class="divider">
-
-    <!-- Roadmap -->
-    <div class="about-section">
-      <h2 id="a8">Where IRLid Is Heading</h2>
-      <p>
-        IRLid v3 was the foundation — a cryptographic receipt proving two people physically met. v4 (April 2026) added optional trust history, bio-metric gating, and privacy mode. v5 (May 2026) moved signing keys into the device's Secure Enclave, Trusted Execution Environment, or Windows Hello TPM via WebAuthn, closing the strongest honest criticism of the earlier versions. The protocol continues to grow in layers — future work includes mutual face capture (v5.x), multi-witness time anchoring against atomic clocks (v6), trust-network analysis (v6), drone-delivery and IoT integration (v6+), and zero-knowledge presence proofs (v7). Every layer is optional and off by default; v3-era receipts remain fully valid forever.
-      </p>
-      <p style="margin-top:12px;">
-        The scoring system grows with each layer — from a base of 20 points today to a ceiling of 100 points, maintaining symmetry with the % Confirmed display. All optional enhancements are off by default and user-controlled from Settings. A standard receipt without any extras is fully valid for everyday use.
-      </p>
-      <p style="margin-top:16px; display:flex; gap:16px; flex-wrap:wrap;">
-        <a href="roadmap.html" style="color:#000; text-decoration:underline; font-weight:500;">Full roadmap — layer by layer →</a>
-        <a href="verify-visual.html" style="color:#000; text-decoration:underline; font-weight:500;">Verification score breakdown →</a>
-      </p>
-    </div>
-
-    <div class="cta-bar">
-      <p>Ready to try it? All you need is two phones and a friend.</p>
-      <a class="btn" href="index.html">Open IRLid</a>
-    </div>
-
   </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="check.html">Check a receipt</a></li>
+        <li><a href="forums.html">Community</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 Spencer Austin. All rights reserved. IRLid&trade;</p>
+  </footer>
 
   <script src="js/auth.js"></script>
   <script src="js/backend.js"></script>
   <script src="js/nav.js"></script>
-
-  <footer class="site-footer">
-    &copy; 2026 Spencer Austin. All rights reserved.
-    &nbsp;&middot;&nbsp;
-    <a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a>
-    &nbsp;&middot;&nbsp;
-    IRLid&trade;
-  </footer>
 </body>
 </html>
