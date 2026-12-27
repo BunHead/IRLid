@@ -112,7 +112,7 @@
     <div class="nav-item" id="navSettings" data-min-role="lead_admin" onclick="showPanel('settings', this)"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></div>
     <!-- v5.9 - first live deployment of the Org dashboard. From here, live and test-env version pills track separately.
          v5.9.0.5 - env strings hostname-gated via .env-badge-test / .env-badge-live spans. -->
-    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="font-weight: 600;">Build v6.8.38</span></div>
+    <div class="sidebar-footer">IRLid Protocol v5<br><span class="env-badge-test">Test Environment</span><span class="env-badge-live">Live</span> / Offline-safe<br><span style="font-weight: 600;">Build v6.8.39</span></div>
   </div>
 </div>
 
@@ -12387,7 +12387,7 @@ function formatTimestamp(ts) {
 }
 function formatLastSeen(ts) {
   const date = dateFromStoredTimestamp(ts);
-  return date ? date.toLocaleDateString('en-GB', { timeZone: 'Europe/London' }) : '—';
+  return date ? date.toLocaleString(displayLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/London' }) : '—';
 }
 function timestampMs(ts) {
   const d = dateFromStoredTimestamp(ts);
@@ -13162,7 +13162,7 @@ function renderTable(rows) {
     // currently checked in (active_checkin_id + not expected/conflict/invalid).
     const isCurrentlyIn = !!checkinId && r.status !== 'expected' && r.status !== 'expected_linked' && r.status !== 'invalid' && r.status !== 'conflict';
     const lateMinutes = isCurrentlyIn ? lateMinutesForAttendanceRow(r, eventInfo) : 0;
-    const lateHtml = lateMinutes > 0 ? `<span class="late-marker">${lateMinutes} min late</span>` : '';
+    const lateHtml = lateMinutes > 0 ? ` <span class="late-marker">${lateMinutes} min late</span>` : '';
     const roleHtml = expectedRoleBadge(r.prototype_role, isCurrentlyIn);
     return `<tr${rowClass}><td>${escapeHtml(displayLabel)}${pendingPill}</td><td>${formatTimestamp(r.first_seen_display)}</td><td>${formatLastSeen(r.last_seen)}${lateHtml}</td><td>${r.scan_count || 0}</td><td>${rowStatus}${assuranceHtml}${gpsBandHtml}</td><td class="att-role-col">${roleHtml}</td><td><div class="att-action-cell">${actionHtml}</div></td></tr>`;
   }).join('');
