@@ -73,8 +73,8 @@
     // to Org.html (canonical v5.11 dashboard).
     slot.innerHTML =
       '<details class="nav-dropdown" id="accountDropdown">' +
-        '<summary class="nav-btn">' + safeName + ' ▼</summary>' +
-        '<div class="dropdown-menu" role="menu" aria-label="Account menu">' +
+        '<summary class="nav-btn">' + safeName + ' <span aria-hidden="true">▼</span></summary>' +
+        '<div class="dropdown-menu" role="group" aria-label="Account menu">' +
           '<a href="receipt.html">Receipts</a>' +
           '<a href="account.html">Account</a>' +
           '<a href="Org.html" data-members-only="true">Organisation <span style="font-size:10px;background:var(--accent,#58a6ff);color:#fff;padding:1px 5px;border-radius:3px;margin-left:4px;vertical-align:middle;">members</span></a>' +

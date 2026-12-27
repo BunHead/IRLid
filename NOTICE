@@ -7,6 +7,7 @@ This product includes software developed by Spencer Austin
 (https://github.com/BunHead/IRLid).
 
 Third-party libraries used under their respective licences:
-- qrcode (https://github.com/soldair/node-qrcode) — MIT
+- qrcode (https://github.com/soldair/node-qrcode) — MIT (js/vendor/qrcode.min.js, v1.5.1)
 - html5-qrcode (https://github.com/mebjas/html5-qrcode) — Apache 2.0
 - jsQR (https://github.com/cozmo/jsQR) — Apache 2.0
+- Atkinson Hyperlegible Next (https://github.com/googlefonts/atkinson-hyperlegible-next) — SIL OFL 1.1 (fonts/)

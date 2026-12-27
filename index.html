@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- Deploy v1 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -7,117 +6,239 @@
   <meta name="copyright" content="Copyright 2026 Spencer Austin. All rights reserved." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'" />
+  <meta name="theme-color" content="#0d1117" />
   <title>IRLid — Proof of Personhood</title>
-  <meta name="description" content="IRLid lets two people prove they met in real life using ECDSA cryptography. No app, no biometrics, no central authority — just two phones, two scans, and a cryptographic receipt." />
+  <meta name="description" content="Two people scan each other’s phones and get a receipt signed by both, with the time and place each phone reported. Free, no app, no biometrics, no sign-up." />
   <meta property="og:title" content="IRLid — Proof of Personhood" />
-  <meta property="og:description" content="Cryptographic proof that two people physically met. No app, no biometrics. Just scan and verify." />
+  <meta property="og:description" content="A signed record of meeting in real life. No app, no biometrics. Just scan and verify." />
   <meta property="og:url" content="https://irlid.co.uk" />
-  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css?v=6.8.39">
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="brand-wrap">
       <a class="brand" href="index.html" aria-label="IRLid Home">
-        <img src="logo.png" alt="IRLid Logo" id="logo">
+        <img src="img/logo-white.svg" alt="" width="59" height="40">
       </a>
     </div>
-
     <nav class="site-nav" aria-label="Primary">
-      <a class="nav-btn" href="index.html">Home</a>
+      <a class="nav-btn" href="index.html" aria-current="page">Home</a>
       <a class="nav-btn" href="scan.html">Scan</a>
-
       <details class="nav-dropdown" id="aboutDropdown">
-        <summary class="nav-btn">Info ▼</summary>
-        <div class="dropdown-menu" role="menu" aria-label="Info menu">
-        <a href="check.html">Check</a>
-        <a href="about.html">About</a>
-        <a href="forums.html">Community</a>
-        <a href="features.html">Features</a>
-        <a href="contact.html">Contact</a>
-      </div>
+        <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+        <div class="dropdown-menu">
+          <a href="check.html">Check</a>
+          <a href="about.html">About</a>
+          <a href="forums.html">Community</a>
+          <a href="features.html">Features</a>
+          <a href="contact.html">Contact</a>
+        </div>
       </details>
-
-      <span id="accountSlot"></span>
+      <!-- js/nav.js swaps this for the account menu when you are signed in -->
+      <span id="accountSlot"><a class="nav-btn" href="login.html">Login</a></span>
     </nav>
   </header>
 
-  <div id="qrError" aria-live="polite"></div>
+  <main id="main-content" tabindex="-1">
+    <section class="band blue hero">
+      <div class="hero-text">
+        <h1>Meet in real life. Get a signed record.</h1>
+        <p class="lead">Two people scan each other’s phones. Both phones sign a receipt with the time and place they reported.</p>
+      </div>
 
-  <!-- Force column layout only on this page so debug button sits UNDER QR -->
-  <main class="home-main" style="flex-direction:column; align-items:center;">
-    <div class="qr-box home-qr" id="myQr" aria-label="Your IRLid Signed HELLO (Offer) QR"></div>
+      <div class="code-card">
+        <h2 id="codeTitle">Your code</h2>
+        <p>Ask the other person to scan this with their phone camera.</p>
+        <div id="qrError" aria-live="polite"></div>
+        <div class="qr-stage" id="qrStage">
+          <p id="qrWait">Getting your code ready. If your phone asks for your location, tap Allow.</p>
+          <div class="qr-box" id="myQr"></div>
+        </div>
+        <div role="status"><p id="qrOld" hidden>This code is more than 90 seconds old. If they have not scanned it yet, make a new one.</p></div>
+        <div class="code-actions">
+          <a class="btn" href="scan.html">Now scan their code</a>
+          <button class="btn secondary" id="qrFullBtn" type="button">Full screen</button>
+          <button class="btn secondary" id="qrNewBtn" type="button">New code</button>
+        </div>
+        <div id="debugControls" hidden>
+          <button class="btn secondary" id="clearLocalBtn" type="button">Clear local data</button>
+        </div>
+      </div>
 
-    <p style="margin-top:14px; font-size:0.85rem; color:#888; text-align:center;">
-      <a href="about.html#a2" style="color:#888; text-decoration:underline; text-underline-offset:3px;">How does this work?</a>
-    </p>
+      <div class="hero-more">
+        <a class="btn hero-link" href="about.html#a2">How does this work?</a>
+        <p>Free to use. No app to install. No sign-up needed.</p>
+      </div>
+    </section>
 
-    <div id="debugControls" style="display:none; text-align:center; margin-top:12px;">
-      <button class="btn secondary" id="clearLocalBtn" type="button">Clear local data</button>
-    </div>
+    <section class="band">
+      <h2>Three steps, about ten seconds</h2>
+      <p class="lead">You need two phones, close together. IRLid runs in the web browser.</p>
+      <ol class="steps">
+        <li>
+          <img src="img/step1-hello.svg" alt="" width="480" height="320" loading="lazy">
+          <h3>1. Show your code</h3>
+          <p>Open this page on your phone. It makes a new code for this meeting.</p>
+        </li>
+        <li>
+          <img src="img/step2-accept.svg" alt="" width="480" height="320" loading="lazy">
+          <h3>2. They scan it</h3>
+          <p>The other person points their phone camera at your code. Their phone signs a reply and shows its own code.</p>
+        </li>
+        <li>
+          <img src="img/step3-receipt.svg" alt="" width="480" height="320" loading="lazy">
+          <h3>3. You scan theirs</h3>
+          <p>Tap Scan and point your phone at their code. IRLid checks both sides and makes the receipt.</p>
+        </li>
+      </ol>
+      <p class="more"><a href="features.html#f1">See each step in detail</a></p>
+    </section>
+
+    <section class="band tint">
+      <div class="split">
+        <div class="slip">
+          <h3>Example receipt</h3>
+          <dl>
+            <div><dt>Time apart</dt><dd>42 seconds</dd></div>
+            <div><dt>Distance apart</dt><dd>1 metre</dd></div>
+            <div class="sign"><dt>Person A’s phone</dt><dd><svg viewBox="-68 130 90 44" role="img" aria-label="Signature"><path fill="none" stroke="#0a4bc2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M-62 158c10-26 20-28 18-8s-6 20 2 6 14-14 12-2 10 0 14-6 8-2 10 2"/></svg></dd></div>
+            <div class="sign"><dt>Person B’s phone</dt><dd><svg viewBox="-68 180 90 44" role="img" aria-label="Signature"><path fill="none" stroke="#12171d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M-62 212c4-30 22-30 14-12s14-10 12 6-22 10-8 2 20-12 22-4 12 0 16-6"/></svg></dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2>What the receipt shows</h2>
+          <ul class="checks">
+            <li><strong>Both phones signed it.</strong> If anyone changes the receipt later, the check fails.</li>
+            <li><strong>Both sides belong to the same meeting.</strong> An old reply cannot be used again.</li>
+            <li><strong>Both phones reported the same time.</strong> To within 90 seconds.</li>
+            <li><strong>Both phones reported the same place.</strong> To within 12 metres.</li>
+          </ul>
+          <div class="limits">
+            <h3>What it cannot show</h3>
+            <p>It cannot tell who was holding each phone. A phone’s location can also be faked. Treat the receipt as good evidence, not certain proof.</p>
+            <a href="blog-proof-of-personhood.html#s4-2">Read the full list of limits</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2>Where it helps</h2>
+      <ul class="pairs">
+        <li>
+          <h3>Events</h3>
+          <p>Keep a signed record of who came to a talk, workshop or meet-up.</p>
+        </li>
+        <li>
+          <h3>Selling in person</h3>
+          <p>Buyer and seller both get a record of the handover, in case there is a dispute.</p>
+        </li>
+        <li>
+          <h3>Real people online</h3>
+          <p>Receipts from meeting people face to face help show that an account is not a bot.</p>
+        </li>
+        <li>
+          <h3>Visits and inspections</h3>
+          <p>Record a home visit or site check in a way that others can verify.</p>
+        </li>
+      </ul>
+      <p class="more"><a href="about.html#a5">See more ways to use IRLid</a></p>
+    </section>
+
+    <section class="band dark">
+      <div class="pairs">
+        <div>
+          <h2>Your privacy</h2>
+          <p>You do not have to give a name or an email address.</p>
+          <p>The secret key that signs for you stays on your phone.</p>
+          <p>The receipt includes the location of both phones. It is saved on the IRLid server so you can both open it, and anyone you share it with can see it too.</p>
+        </div>
+        <div>
+          <h2>Free and open</h2>
+          <p>IRLid is free and open source. Anyone can read the code, and anyone can check a receipt.</p>
+          <ul class="link-list">
+            <li><a href="check.html">Check a receipt</a></li>
+            <li><a href="https://github.com/BunHead/IRLid">See the code on GitHub</a></li>
+            <li><a href="blog-proof-of-personhood.html">Read how it works, for developers</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <div id="qrFullscreenOverlay" role="dialog" aria-modal="true" aria-label="Your code, full screen">
+    <div id="qrFullscreenHolder"></div>
+    <button class="btn" id="qrExitBtn" type="button">Close</button>
+  </div>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="check.html">Check a receipt</a></li>
+        <li><a href="forums.html">Community</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 Spencer Austin. All rights reserved. IRLid&trade;</p>
+  </footer>
 
   <script src="js/auth.js"></script>
   <script src="js/backend.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/sign.js?v=5.0"></script>
+  <script src="js/vendor/qrcode.min.js?v=1.5.1"></script><!-- served from here, so js/qr.js needs no other site -->
   <script src="js/qr.js?v=63"></script>
-
   <script>
-    const qrErrorEl = document.getElementById("qrError");
+    const $id = (id) => document.getElementById(id);
+    const qrBox = $id("myQr");
+    const qrErrorEl = $id("qrError");
+    const CODE_LIFE_S = 90; // the other phone refuses a code older than this (js/sign.js)
+
+    // Problems are shown in plain words. The technical detail is one tap away.
     function showErr(e){
       console.error(e);
-      qrErrorEl.style.display = "block";
-
-      // GPS errors get a clean, human-readable card with fix instructions
+      const add = (tag, text, cls) => {
+        const n = document.createElement(tag);
+        n.textContent = text;
+        if (cls) n.className = cls;
+        qrErrorEl.appendChild(n);
+        return n;
+      };
+      qrErrorEl.textContent = "";
       if (e && e.irlidGeoError) {
-        qrErrorEl.style.fontFamily = "Arial, sans-serif";
-        qrErrorEl.style.whiteSpace = "pre-wrap";
         const parts = (e.message || "").split("\n\n");
-        const headline = parts[0] || "Location unavailable.";
-        const detail = parts.slice(1).join("\n\n");
-        qrErrorEl.innerHTML =
-          "<strong style='display:block;margin-bottom:8px;font-size:15px;'>" +
-          "\uD83D\uDCCD " + headline.replace(/</g,"&lt;") +
-          "</strong>" +
-          "<span style='font-size:13px;line-height:1.6;'>" +
-          detail.replace(/</g,"&lt;").replace(/\n/g,"<br>") +
-          "</span>";
-        return;
+        add("strong", parts[0] || "Location unavailable.");
+        add("div", parts.slice(1).join("\n\n"), "detail");
+      } else {
+        add("strong", "Sorry, something went wrong. Tap New code to try again.");
+        const box = add("details", "");
+        const label = document.createElement("summary");
+        label.textContent = "Technical details";
+        const pre = document.createElement("pre");
+        pre.textContent = String(e && (e.stack || e.message) ? (e.stack || e.message) : e);
+        box.append(label, pre);
       }
-
-      // All other errors: keep original monospace stack trace style
-      qrErrorEl.style.fontFamily = "";
-      qrErrorEl.style.whiteSpace = "";
-      qrErrorEl.textContent = String(e && (e.stack || e.message) ? (e.stack || e.message) : e);
+      qrErrorEl.style.display = "block";
+      if (!qrBox.firstChild) $id("qrStage").hidden = true; // no code to show
     }
     window.addEventListener("error", (e) => showErr(e.error || e.message));
     window.addEventListener("unhandledrejection", (e) => showErr(e.reason || e));
 
+    // The size js/qr.js will really draw at (it has the same limits).
     function computeQrSize(){
-      const box = document.getElementById("myQr");
-      const boxW = box.clientWidth || Math.min(window.innerWidth - 24, 900);
-
-      const header = document.querySelector("header.site-header");
-      const headerH = header ? header.getBoundingClientRect().height : 0;
-
-      const isMobile = window.matchMedia("(max-width: 720px)").matches;
-      const nav = document.querySelector("nav.site-nav");
-      const navH = nav ? nav.getBoundingClientRect().height : 0;
-
-      const vv = window.visualViewport;
-      const viewportH = vv ? vv.height : window.innerHeight;
-
-      const pad = isMobile ? 16 : 40;
-      const availH = Math.max(240, viewportH - headerH - (isMobile ? navH : 0) - pad);
-
-      const size = Math.floor(Math.min(boxW, availH));
-      return Math.max(260, Math.min(size, 980));
+      const vw = Math.max(320, window.innerWidth || 360);
+      const vh = Math.max(480, window.innerHeight || 640);
+      return Math.max(180, Math.floor(Math.min(qrBox.clientWidth || 320, vw - 64, vh * 0.55, 520)));
     }
 
     let cachedHello = null;
     let cachedHelloUrl = null;
+    let drawnSize = 0;
 
     async function generateHello(){
       if (typeof makeSignedHelloAsync === "function") {
@@ -140,42 +261,26 @@
         if (typeof b64urlEncode !== "function") throw new Error("b64urlEncode() missing in js/sign.js");
         if (typeof makeQR !== "function") throw new Error("makeQR() missing in js/qr.js");
 
-        // Clear stale handshake data from any previous session (only on first render)
+        // Generate a HELLO only when there isn't one yet
         if (!cachedHello) {
+          // Clear stale handshake data from any previous session
           try {
             localStorage.removeItem("irlid_last_self_response");
             delete window.__irlid_last_self_response;
           } catch(e){}
-        }
 
-        // Check if there's a still-fresh HELLO in localStorage we should reuse
-        if (!cachedHello) {
-          try {
-            const existingB64 = localStorage.getItem("irlid_last_hello_b64");
-            if (existingB64) {
-              const existingObj = JSON.parse(new TextDecoder().decode(
-                Uint8Array.from(atob(existingB64.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0))
-              ));
-              // Reuse if it's less than 60 seconds old
-              if (existingObj && existingObj.ts && (Math.floor(Date.now()/1000) - existingObj.ts) < 60) {
-                cachedHello = existingObj;
-              }
-            }
-          } catch(e) {}
-        }
-
-        // Generate new HELLO only if we don't have a fresh one
-        if (!cachedHello) {
-          cachedHello = await generateHello();
+          const hello = await generateHello();
 
           const baseUrl = location.origin + (location.pathname.includes("/IRLid") ? "/IRLid" : "");
           if (typeof irlidHasCompression === "function" && irlidHasCompression()) {
-            const compressed = await irlidCompressToB64url(cachedHello);
+            const compressed = await irlidCompressToB64url(hello);
             cachedHelloUrl = `${baseUrl}/accept.html#HZ=${compressed}`;
           } else {
-            const encodedHello = b64urlEncode(new TextEncoder().encode(JSON.stringify(cachedHello)));
+            const encodedHello = b64urlEncode(new TextEncoder().encode(JSON.stringify(hello)));
             cachedHelloUrl = `${baseUrl}/accept.html#HELLO=${encodedHello}`;
           }
+          cachedHello = hello;
+          drawnSize = 0;
 
           // Save to localStorage for scan.html Scan page
           try {
@@ -184,12 +289,20 @@
           } catch(e) { console.warn("Could not save HELLO:", e); }
         }
 
-        // Re-render QR at current size (same HELLO)
+        // Draw the code, or redraw the same one at a new size
+        $id("qrStage").hidden = false;
         const size = computeQrSize();
-        await makeQR("myQr", cachedHelloUrl, size);
+        if (size !== drawnSize) {
+          await makeQR("myQr", cachedHelloUrl, size);
+          drawnSize = size;
+          qrBox.setAttribute("role", "img");
+          qrBox.setAttribute("aria-label", "Your IRLid QR code, for the other person to scan");
+        }
+        $id("qrWait").hidden = true;
 
         qrErrorEl.style.display = "none";
         qrErrorEl.textContent = "";
+        checkAge();
       } catch (e) {
         showErr(e);
       }
@@ -208,14 +321,38 @@
     let _rerenderTimer = null;
     const rerender = () => {
       if (_rerenderTimer) clearTimeout(_rerenderTimer);
-      _rerenderTimer = setTimeout(safeRenderHelloQr, 150);
+      _rerenderTimer = setTimeout(() => { if (cachedHello) safeRenderHelloQr(); }, 150);
     };
     window.addEventListener("resize", rerender);
     window.addEventListener("orientationchange", rerender);
     if (window.visualViewport) window.visualViewport.addEventListener("resize", rerender);
 
-    // Initial render — via rerender so it goes through the same debounce path
-    rerender();
+    // Say when the code has run out. It is never replaced by itself: the other
+    // person may already have scanned it, and a new code would break that.
+    let _ageTimer = null;
+    function checkAge(){
+      clearTimeout(_ageTimer);
+      const ts = cachedHello && Number(cachedHello.offer ? cachedHello.offer.payload.ts : cachedHello.ts);
+      const left = ts ? ts + CODE_LIFE_S - Date.now() / 1000 : 1;
+      $id("qrOld").hidden = left > 0;
+      if (ts && left > 0) _ageTimer = setTimeout(checkAge, left * 1000 + 50);
+    }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkAge(); });
+
+    $id("qrNewBtn").addEventListener("click", () => {
+      if (_qrRendering) return;
+      cachedHello = null;
+      qrBox.textContent = "";
+      qrBox.removeAttribute("role");
+      qrBox.removeAttribute("aria-label");
+      qrErrorEl.style.display = "none";
+      $id("qrStage").hidden = false;
+      $id("qrWait").hidden = false;
+      checkAge();
+      safeRenderHelloQr();
+    });
+
+    safeRenderHelloQr();
 
     function isDebug(){
       try{
@@ -233,55 +370,39 @@
       return false;
     }
 
-    const debugControls = document.getElementById("debugControls");
-    if (debugControls) debugControls.style.display = isDebug() ? "block" : "none";
+    $id("debugControls").hidden = !isDebug();
+    $id("clearLocalBtn").addEventListener("click", () => {
+      try{
+        const keys = [
+          "irlid_last_hello_b64",
+          "irlid_last_self_response",
+          "irlid_resp_self",
+          "irlid_resp_other",
+          "irlid_receipts",
+          "irlid_receipt_last",
+          "irlid_preferred_camera_id"
+        ];
+        for (const k of keys) localStorage.removeItem(k);
+      }catch{}
+      location.hash = "";
+      location.reload();
+    });
 
-    const clearLocalBtn = document.getElementById("clearLocalBtn");
-    if (clearLocalBtn) {
-      clearLocalBtn.addEventListener("click", () => {
-        try{
-          const keys = [
-            "irlid_last_hello_b64",
-            "irlid_last_self_response",
-            "irlid_resp_self",
-            "irlid_resp_other",
-            "irlid_receipts",
-            "irlid_receipt_last",
-            "irlid_preferred_camera_id"
-          ];
-          for (const k of keys) localStorage.removeItem(k);
-        }catch{}
-        location.hash = "";
-        location.reload();
-      });
-    }
-
-    // ========== Double-tap fullscreen QR ==========
+    // ========== Full screen code: button, double tap or double click ==========
     (function(){
-      const qrEl = document.getElementById("myQr");
-      if (!qrEl) return;
-
-      // Fullscreen overlay (CSS fallback for iOS which lacks Fullscreen API)
-      const overlay = document.createElement("div");
-      overlay.id = "qrFullscreenOverlay";
-      overlay.style.cssText = "display:none;position:fixed;inset:0;z-index:99999;background:#000;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;";
-      const qrHolder = document.createElement("div");
-      qrHolder.id = "qrFullscreenHolder";
-      qrHolder.style.cssText = "width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;";
-      const hint = document.createElement("div");
-      hint.textContent = "Tap to exit";
-      hint.style.cssText = "position:absolute;bottom:max(24px,env(safe-area-inset-bottom,12px));color:rgba(255,255,255,0.35);font:500 13px/1 system-ui,sans-serif;letter-spacing:0.04em;";
-      overlay.appendChild(qrHolder);
-      overlay.appendChild(hint);
-      document.body.appendChild(overlay);
-
+      const overlay = $id("qrFullscreenOverlay");
+      const holder = $id("qrFullscreenHolder");
+      const exitBtn = $id("qrExitBtn");
       let isFullscreen = false;
+      let cameFrom = null;
 
       async function enterFullscreenQr(){
-        if (isFullscreen) return;
+        if (isFullscreen || !cachedHello || !cachedHelloUrl) return;
         isFullscreen = true;
+        cameFrom = document.activeElement;
 
-        // Try native fullscreen first (works on Android Chrome, desktop)
+        // Try native fullscreen first (works on Android Chrome, desktop).
+        // iPhones do not have it, so the overlay covers the page either way.
         try {
           if (document.documentElement.requestFullscreen) {
             await document.documentElement.requestFullscreen();
@@ -290,33 +411,23 @@
           }
         } catch(e){}
 
-        overlay.style.display = "flex";
+        overlay.classList.add("open");
         document.body.style.overflow = "hidden";
-
-        // Render a large QR into the fullscreen holder
-        const vw = window.innerWidth || screen.width;
-        const vh = window.innerHeight || screen.height;
-        const size = Math.floor(Math.min(vw, vh) - 32);
-        if (cachedHelloUrl && typeof makeQR === "function") {
-          qrHolder.innerHTML = "";
-          await makeQR("qrFullscreenHolder", cachedHelloUrl, size);
-        }
+        exitBtn.focus();
+        await makeQR("qrFullscreenHolder", cachedHelloUrl, holder.clientWidth);
       }
 
       function exitFullscreenQr(){
         if (!isFullscreen) return;
         isFullscreen = false;
-        overlay.style.display = "none";
+        overlay.classList.remove("open");
         document.body.style.overflow = "";
-        qrHolder.innerHTML = "";
-
+        holder.textContent = "";
         try {
-          if (document.exitFullscreen) document.exitFullscreen();
+          if (document.exitFullscreen && document.fullscreenElement) document.exitFullscreen().catch(() => {});
           else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
         } catch(e){}
-
-        // Re-render normal QR
-        rerender();
+        if (cameFrom && cameFrom.focus) cameFrom.focus();
       }
 
       // Exit on native fullscreen change (e.g. back button on Android)
@@ -326,13 +437,18 @@
       document.addEventListener("webkitfullscreenchange", () => {
         if (!document.webkitFullscreenElement && isFullscreen) exitFullscreenQr();
       });
+      document.addEventListener("keydown", (e) => {
+        if (!isFullscreen) return;
+        if (e.key === "Escape") exitFullscreenQr();
+        if (e.key === "Tab") { e.preventDefault(); exitBtn.focus(); }
+      });
 
-      // Tap overlay to exit
       overlay.addEventListener("click", exitFullscreenQr);
+      $id("qrFullBtn").addEventListener("click", enterFullscreenQr);
 
       // Double-tap detection on the QR element
       let lastTap = 0;
-      qrEl.addEventListener("touchend", function(e){
+      qrBox.addEventListener("touchend", function(e){
         const now = Date.now();
         if (now - lastTap < 350) {
           e.preventDefault();
@@ -344,20 +460,11 @@
       }, { passive: false });
 
       // Desktop: double-click
-      qrEl.addEventListener("dblclick", function(e){
+      qrBox.addEventListener("dblclick", function(e){
         e.preventDefault();
-        if (isFullscreen) exitFullscreenQr();
-        else enterFullscreenQr();
+        enterFullscreenQr();
       });
     })();
   </script>
-
-  <footer class="site-footer">
-    &copy; 2026 Spencer Austin. All rights reserved.
-    &nbsp;&middot;&nbsp;
-    <a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a>
-    &nbsp;&middot;&nbsp;
-    IRLid&trade;
-  </footer>
 </body>
 </html>

@@ -1,96 +1,87 @@
-<!-- forums.html -->
 <!DOCTYPE html>
-<!-- v6.4 — Community hub. Replaces the v5.9 "coming soon" placeholder.
-     Points at the real, live community channels: GitHub Discussions (the
-     forum), the open-source repo + Issues, Patreon, and support email.
-     GitHub Discussions must be enabled on the repo (Settings -> Features ->
-     Discussions) for that link to resolve; it 404s gracefully until then. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <script src="js/irlid-env.js?v=6.8.16"></script><!-- v6.8.16: LIVE vs TEST, first script on the page -->
   <meta name="copyright" content="Copyright 2026 Spencer Austin. All rights reserved." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'" />
+  <meta name="theme-color" content="#0d1117" />
   <title>IRLid — Community</title>
   <meta name="description" content="Join the IRLid community: ask questions and talk protocol on GitHub Discussions, contribute on GitHub, support the project on Patreon, or email support directly." />
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css?v=6.8.39">
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <div class="brand-wrap">
       <a class="brand" href="index.html" aria-label="IRLid Home">
-        <img src="logo.png" alt="IRLid Logo" id="logo">
+        <img src="img/logo-white.svg" alt="" width="59" height="40">
       </a>
     </div>
-
     <nav class="site-nav" aria-label="Primary">
       <a class="nav-btn" href="index.html">Home</a>
       <a class="nav-btn" href="scan.html">Scan</a>
-
       <details class="nav-dropdown" id="aboutDropdown">
-        <summary class="nav-btn">Info &#9662;</summary>
-        <div class="dropdown-menu" role="menu" aria-label="Info menu">
-        <a href="check.html">Check</a>
-        <a href="about.html">About</a>
-        <a href="forums.html">Community</a>
-        <a href="features.html">Features</a>
-        <a href="contact.html">Contact</a>
-      </div>
+        <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+        <div class="dropdown-menu">
+          <a href="check.html">Check</a>
+          <a href="about.html">About</a>
+          <a href="forums.html" aria-current="page">Community</a>
+          <a href="features.html">Features</a>
+          <a href="contact.html">Contact</a>
+        </div>
       </details>
-
-      <span id="accountSlot"></span>
+      <!-- js/nav.js swaps this for the account menu when you are signed in -->
+      <span id="accountSlot"><a class="nav-btn" href="login.html">Login</a></span>
     </nav>
   </header>
 
-  <main class="page-main page-content">
-    <h2>Community</h2>
-    <p>
-      IRLid is built in the open. Whether you're using it, running check-ins at a venue, poking holes
-      in the protocol, or just curious — here's where to talk to us and to each other.
-    </p>
-
-    <h3 style="margin-top:1.6rem;">&#128172; Discussion forum</h3>
-    <p>
-      Questions, ideas, deployment patterns, and protocol design happen in the open on
-      <strong>GitHub Discussions</strong> — our community forum. If you have a GitHub login, you're in;
-      no separate account to set up.
-    </p>
-    <ul style="line-height:1.9;">
-      <li><a href="https://github.com/BunHead/IRLid/discussions" target="_blank" rel="noopener">Open the Discussions forum &rarr;</a></li>
-    </ul>
-
-    <h3 style="margin-top:1.8rem;">&#128027; Code &amp; bug reports</h3>
-    <p>IRLid is open source. Read the code, star the repo, or file a bug or feature request as a GitHub Issue.</p>
-    <ul style="line-height:1.9;">
-      <li><a href="https://github.com/BunHead/IRLid" target="_blank" rel="noopener">The IRLid repository</a></li>
-      <li><a href="https://github.com/BunHead/IRLid/issues" target="_blank" rel="noopener">Report a bug or request a feature</a></li>
-    </ul>
-
-    <h3 style="margin-top:1.8rem;">&#10084;&#65039; Support the project</h3>
-    <p>
-      IRLid is built by one developer. If it's useful to you, backing it on <strong>Patreon</strong>
-      keeps the project moving and gets you updates as new features ship.
-    </p>
-    <ul style="line-height:1.9;">
-      <li><a href="https://www.patreon.com/c/IRLid" target="_blank" rel="noopener">Support IRLid on Patreon &rarr;</a></li>
-    </ul>
-
-    <h3 style="margin-top:1.8rem;">&#9993;&#65039; Direct contact</h3>
-    <p>
-      Prefer email? Reach us at <a href="mailto:support@irlid.co.uk">support@irlid.co.uk</a> for
-      questions, bug reports, or partnership enquiries.
-    </p>
+  <main id="main-content" tabindex="-1">
+    <div class="band blue page-head">
+      <h1>Community</h1>
+      <p class="lead">IRLid is built in the open. If you use it, run check-ins at a venue, want to test its security, or are just curious, come and talk to us and to each other.</p>
+    </div>
+    <div class="band">
+      <div class="pairs" style="margin-top:0">
+        <div>
+          <h2>Discussion forum</h2>
+          <p>Ask questions, share ideas and talk about the design on <strong>GitHub Discussions</strong>, our community forum. If you have a GitHub login, you can join in. There is no other account to set up.</p>
+          <p><a href="https://github.com/BunHead/IRLid/discussions" target="_blank" rel="noopener">Open the Discussions forum (new tab)</a></p>
+        </div>
+        <div>
+          <h2>Code &amp; bug reports</h2>
+          <p>IRLid is open source. Read the code, star the project, or tell us about a bug or an idea with a GitHub Issue.</p>
+          <p><a href="https://github.com/BunHead/IRLid" target="_blank" rel="noopener">The IRLid repository (new tab)</a></p>
+          <p><a href="https://github.com/BunHead/IRLid/issues" target="_blank" rel="noopener">Report a bug or request a feature (new tab)</a></p>
+        </div>
+        <div>
+          <h2>Support the project</h2>
+          <p>IRLid is built by one developer. If it is useful to you, backing it on <strong>Patreon</strong> keeps it moving. You also get updates when new features come out.</p>
+          <p><a href="https://www.patreon.com/c/IRLid" target="_blank" rel="noopener">Support IRLid on Patreon (new tab)</a></p>
+        </div>
+        <div>
+          <h2>Direct contact</h2>
+          <p>Prefer email? Write to us with questions, bug reports or partnership ideas:</p>
+          <p><a href="mailto:support@irlid.co.uk">support@irlid.co.uk</a></p>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
-    &copy; 2026 Spencer Austin. All rights reserved.
-    &nbsp;&middot;&nbsp;
-    <a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a>
-    &nbsp;&middot;&nbsp;
-    IRLid&trade;
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="check.html">Check a receipt</a></li>
+        <li><a href="forums.html">Community</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 Spencer Austin. All rights reserved. IRLid&trade;</p>
   </footer>
 
   <script src="js/auth.js"></script>

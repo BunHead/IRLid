@@ -2,7 +2,7 @@
    check, receipt, account, settings, login and org-login.
    Linked after each page's own <style>, so it wins ties by order.
    The landing page (index.html) and the public information pages do not load
-   this file. css/style.css is shared with them, so it is left unchanged. */
+   this file: they use css/site.css (v6.8.39), which has the same header. */
 :root {
   --ui-ink: #12171d;
   --ui-muted: #55606c;
