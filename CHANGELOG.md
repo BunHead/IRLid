@@ -2,9 +2,21 @@
 
 Release history of the dashboard shell, newest first. It used to live in one very long comment on the `CACHE_VERSION` line in `sw.js`. Copied here unchanged on 10 Nov 2026 (review 5.3) so it can be read on a phone. Each entry starts with its service-worker cache version where the original had one.
 
-## irlid-shell-v227
+## irlid-shell-v229
 
-v6.8.36 UI REFRESH: a sharper look for the dashboard (`css/org-ui.css`) and the app pages scan, accept, check, receipt, account, settings, login and org-login (`css/app.css`). On phones the dashboard's icon-only side rail is now a labelled bar at the bottom, and the app pages' menu is one row instead of two. The settings chips are real buttons, so they work from a keyboard. On an upright phone the attendance board shows name, last seen and status only (sideways shows every column). Dashboard text that was below WCAG AA contrast is fixed. The landing page (`index.html`, `css/style.css`) is unchanged. v225 and v226 are used by PR #226.
+v6.8.38 UI REFRESH: a sharper look for the dashboard (`css/org-ui.css`) and the app pages scan, accept, check, receipt, account, settings, login and org-login (`css/app.css`). On phones the dashboard's icon-only side rail is now a labelled bar at the bottom, and the app pages' menu is one row instead of two. The settings chips are real buttons, so they work from a keyboard. On an upright phone the attendance board shows name, last seen and status only (sideways shows every column). Dashboard text that was below WCAG AA contrast is fixed. The landing page (`index.html`, `css/style.css`) is unchanged.
+
+## irlid-shell-v228
+
+v6.8.37 — First seen shows the earliest valid check-in across the person's history, including offline check-ins. People with no valid check-in still show a dash.
+
+## irlid-shell-v226
+
+v6.8.35 — Last seen keeps the latest valid visit after an invalid or conflicting scan and when the dashboard stays open overnight.
+
+## irlid-shell-v225
+
+v6.8.34 — Last seen shows the latest check-in date in London time, including visits before today.
 
 ## irlid-shell-v224
 

@@ -1,4 +1,4 @@
-// UI refresh (v6.8.36): the new look must stay off the landing page and the
+// UI refresh (v6.8.38): the new look must stay off the landing page and the
 // public information pages, load in the right order on the app pages, and
 // never fetch anything from another site (free to use, works offline: C1).
 import test from "node:test";
