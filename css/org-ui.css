@@ -281,6 +281,11 @@ body.audit-mode .att-table th { background: var(--panel); }
 [data-banner-customise="on"][data-banner-colour="palette-3"] .v511-theme-preview-banner { background: lch(from var(--cel-pal-3, var(--cel-pal-2, var(--cel-pal-1, #ffffff))) calc((49.44 - l) * infinity) 0 0); }
 .v512-stage-crosshair.v512-stage-crosshair span { top: -26px; padding: 3px 6px; border-radius: 4px; background: #14181d; color: #fff; text-shadow: none; font-size: 14px; }
 
+/* The preview's own "Active mode" tag: readable, and clear of the logo. Phones
+   have no room for it; the "Editing" badge above says the same. */
+#v511ThemePreviewStage #v511ThemePreviewModeLabel { position: absolute; top: 8px; left: 8px; right: auto; transform: none; margin: 0; padding: 4px 8px; border-radius: 4px; background: #14181d; color: #fff; font-size: 14px; }
+@media (max-width: 760px) { #v511ThemePreviewStage #v511ThemePreviewModeLabel { display: none; } }
+
 /* ---------- 15. Settings: contrast ---------- */
 .content ::placeholder { color: var(--muted); opacity: 1; }
 #panel-settings .v511-chip, #panel-settings .v511-cycle-dir-cell, #panel-settings .v511-day-chip { background: var(--panel); border-color: var(--ui-field-line); color: var(--text); }

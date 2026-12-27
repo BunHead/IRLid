@@ -136,5 +136,6 @@ main a.back-btn.back-btn { color: var(--ui-ink); }
 #resultCard > [style*="opacity"], .field-row label span[style*="opacity"], #debugState span[style*="opacity"], .settings-kv span[style*="opacity"] { opacity: 1 !important; font-size: 14px !important; color: var(--ui-muted); }
 .receipt-hash-chip .copy-icon { opacity: 1; }
 .device-card.revoked { opacity: 1; background: var(--ui-soft); color: var(--ui-muted); }
-.party-role, .page-info, .device-meta, .link-code-timer, .or-divider, .receipt-empty, .bio-status-row, #metaHash, main summary, main label { font-size: 15px; }
+.party-role, .page-info, .device-meta, .link-code-timer, .or-divider, .receipt-empty, .bio-status-row, #metaHash, main summary, main label { font-size: 15px !important; }
 main p[style*="font-size:12px"], main p[style*="font-size:13px"], main .btn[style*="font-size"] { font-size: 15px !important; }
+.checks-grid .check-badge { width: auto; min-width: 52px; padding-inline: 6px; }
