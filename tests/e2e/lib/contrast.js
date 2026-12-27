@@ -57,8 +57,11 @@ window.__contrastReport = function (rootSel, ignoreSel) {
     if (hidden) continue;
     if (el.closest("[aria-hidden=true]")) continue;
     if (ignoreSel && el.closest(ignoreSel)) continue;
+    if (el.closest(":disabled")) continue; // unavailable controls are exempt (WCAG 1.4.3)
     const bgs = bgsOf(el); if (!bgs) { unknown++; continue; }
     const fg0 = parse(cs.color); if (!fg0) continue;
+    // Faded text (opacity on it or anything around it) is measured as it looks.
+    for (let e = el; e; e = e.parentElement) fg0.a *= Number(getComputedStyle(e).opacity);
     checked++;
     let ratio = 99, bg = bgs[0];
     for (const b of bgs) { const fg = blend(fg0, b); const L1 = lum(fg), L2 = lum(b); const r = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05); if (r < ratio) { ratio = r; bg = b; } }

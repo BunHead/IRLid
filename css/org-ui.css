@@ -3,8 +3,10 @@
    are prefixed with #panel-settings because the settings panel has its own
    inline <style> further down the page.
    Only the dashboard uses this file: the landing page never loads it.
-   Not restyled here on purpose: the venue QR stage, the theme preview and the
-   full-screen check-in screens. Their look belongs to each organisation. */
+   The venue QR stage, the theme preview and the full-screen check-in screens
+   keep each organisation's own look; section 14 only makes their labels
+   readable on any colours.
+   Text size: 14px is the smallest, 15 to 16px for anything read often. */
 
 /* ---------- 1. Tokens ---------- */
 :root {
@@ -44,7 +46,7 @@
 }
 
 /* ---------- 2. Type and base ---------- */
-body { font-family: var(--ui-font); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--ui-font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 .btn, .input-group input, .input-group select, .input-group textarea { font-family: inherit; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
 summary:focus-visible, [tabindex]:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
@@ -54,33 +56,34 @@ summary:focus-visible, [tabindex]:focus-visible, [role="button"]:focus-visible {
 .sidebar-logo { min-height: 64px; padding: 12px 20px; border-bottom: 0; }
 .sidebar-logo img { height: 34px; opacity: 1; }
 .org-badge { margin: 0 12px 12px; padding: 10px 12px; border-radius: var(--radius); }
-.org-badge .org-name { font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
-.org-badge .org-plan { font-size: 12px; color: var(--muted); }
+.org-badge .org-name { font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; }
+.org-badge .org-plan { font-size: 14px; color: var(--muted); }
 .nav-main { padding: 0 12px; display: grid; gap: 4px; }
 .nav-bottom { padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
-.nav-item { gap: 12px; min-height: 40px; padding: 8px 12px; border-left: 0; border-radius: 6px; font-size: 14px; font-weight: 500; transition: background-color .15s, color .15s; }
+.nav-item { gap: 12px; min-height: 44px; padding: 8px 12px; border-left: 0; border-radius: 6px; font-size: 16px; font-weight: 500; transition: background-color .15s, color .15s; }
 .nav-item.active { background: var(--panel-2); color: var(--text); font-weight: 600; box-shadow: inset 3px 0 0 var(--blue); }
 .nav-item:focus-visible { outline-offset: -3px; }
 .nav-icon { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .nav-item.active .nav-icon { color: var(--blue); }
-.sidebar-footer { padding: 12px 12px 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.sidebar-footer { padding: 12px 12px 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 
 /* ---------- 4. Top bar and page ---------- */
 .topbar { min-height: 64px; padding: 12px 24px; }
-.topbar-title { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; }
+.topbar-title { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; }
 .topbar-actions { flex-wrap: nowrap; }
 .content { padding: 24px; }
 
 /* ---------- 5. Buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 7px 14px; font-size: 13px; font-weight: 600; line-height: 1.2; transition: background-color .15s, border-color .15s; }
-.btn-sm { min-height: 32px; padding: 5px 12px; font-size: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 7px 14px; font-size: 15px; font-weight: 600; line-height: 1.2; transition: background-color .15s, border-color .15s; }
+.btn-sm { min-height: 36px; padding: 5px 12px; font-size: 14px; }
 .btn-primary { background: var(--ui-action); }
 .btn-primary:hover { background: var(--ui-action-hover); }
 .btn-secondary { background: transparent; }
 .btn-secondary:hover { background: var(--panel-2); border-color: var(--ui-field-line); }
 .btn-danger, .btn-confirm { background: #c9302c; }
 .btn-danger:hover, .btn-confirm:hover { background: #ab2723; }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
+/* Unavailable buttons stay readable: a dashed outline shows the state, not faint text. */
+.btn:disabled, .btn:disabled:hover { opacity: 1; background: transparent; border: 1px dashed var(--ui-field-line); color: var(--muted); cursor: not-allowed; }
 
 /* Delete sits on every row, so it is outlined; solid red is for the final confirm. */
 .att-table .btn-danger { background: transparent; border: 1px solid var(--red); color: var(--red); }
@@ -89,49 +92,51 @@ summary:focus-visible, [tabindex]:focus-visible, [role="button"]:focus-visible {
 /* ---------- 6. Cards ---------- */
 .card { margin-bottom: 16px; overflow: hidden; }
 .card-header { min-height: 52px; padding: 12px 20px; }
-.card-title { font-size: 15px; font-weight: 650; }
-.card-header > div:not(.card-title) { color: var(--muted) !important; font-size: 12px !important; }
+.card-title { font-size: 18px; font-weight: 650; }
+.card-header > div:not(.card-title) { color: var(--muted) !important; font-size: 14px !important; }
 .card-body { padding: 20px; }
 .setup-card { border-radius: var(--radius); margin: 32px auto; }
-.setup-card h2 { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
-.setup-card p { font-size: 14px; }
-.input-group label { font-size: 13px; font-weight: 500; }
-.input-group input, .input-group textarea, .input-group select { min-height: 40px; border-color: var(--ui-field-line); background: var(--ui-field); }
+.setup-card h2 { font-size: 24px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
+.setup-card p { font-size: 16px; }
+.input-group label { font-size: 15px; font-weight: 500; }
+.input-group input, .input-group textarea, .input-group select { min-height: 44px; font-size: 16px; border-color: var(--ui-field-line); background: var(--ui-field); }
 
 /* ---------- 7. Stats ---------- */
 .stats-row { gap: 16px; margin-bottom: 16px; }
 .stat-card { padding: 16px 20px; }
-.stat-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.stat-label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; text-transform: none; letter-spacing: 0; }
 .stat-label::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--muted); }
 .stat-label:has(+ .green)::before { background: var(--green); }
 .stat-label:has(+ .blue)::before { background: var(--blue); }
 .stat-label:has(+ .orange)::before { background: var(--orange); }
 .stat-label:has(+ .purple)::before { background: var(--ui-purple); }
 .stat-value, .stat-value.green, .stat-value.blue, .stat-value.orange, .stat-value.purple { color: var(--text); font-size: 30px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.stat-sub { font-size: 12px; }
+.stat-sub { font-size: 14px; }
 
 /* ---------- 8. Attendance table ---------- */
 #attendanceBody { max-height: clamp(260px, 46dvh, 560px); }
-.att-table th { position: sticky; top: 0; z-index: 1; background: var(--panel); font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; padding: 8px 12px; box-shadow: inset 0 -1px 0 var(--line); }
-.att-table td { height: 48px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.att-table th { position: sticky; top: 0; z-index: 1; background: var(--panel); font-size: 14px; font-weight: 600; text-transform: none; letter-spacing: 0; padding: 8px 12px; box-shadow: inset 0 -1px 0 var(--line); }
+.att-table td { height: 52px; font-size: 15px; font-variant-numeric: tabular-nums; }
 .att-table td:first-child { font-weight: 600; }
 .att-table th:first-child, .att-table td:first-child { padding-left: 20px; }
 /* Room for "offline / unverified", which used to be cut off. */
 .att-table th:nth-child(4), .att-table td:nth-child(4) { width: 8%; }
 .att-table th:nth-child(5), .att-table td:nth-child(5) { width: 17%; }
 .att-table th:nth-child(2), .att-table td:nth-child(2), .att-table th:nth-child(3), .att-table td:nth-child(3) { width: 15.5%; }
-.att-action-passive { color: var(--muted); font-size: 12px; }
-.role-mini { min-width: 24px; height: 24px; font-size: 11px; }
-body:not(.audit-mode) .att-table .status-in, body:not(.audit-mode) .att-table .status-out { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.att-action-passive { color: var(--muted); font-size: 14px; }
+.role-mini { min-width: 28px; height: 28px; font-size: 14px; }
+body:not(.audit-mode) .att-table .status-in, body:not(.audit-mode) .att-table .status-out { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 14px; font-weight: 650; white-space: nowrap; }
 body:not(.audit-mode) .att-table .status-in { background: var(--ui-in-bg); }
 body:not(.audit-mode) .att-table .status-out { background: var(--ui-out-bg); }
-.status-conflict, .status-invalid, .late-marker { font-size: 12px; }
-.assurance-offline-badge, .checkout-signed-badge, .checkout-legacy-badge { font-size: 12px; }
+.status-conflict, .status-invalid, .late-marker { font-size: 14px; }
+.assurance-offline-badge, .checkout-signed-badge, .checkout-legacy-badge { font-size: 14px; }
+.att-table td:nth-child(5) { white-space: normal; overflow: visible; }
+.att-table td:nth-child(5) .assurance-offline-badge, .att-table td:nth-child(5) .checkout-signed-badge, .att-table td:nth-child(5) .checkout-legacy-badge { display: block; margin-left: 0; white-space: normal; }
 body.audit-mode .att-table th { background: var(--panel); }
 
 /* ---------- 9. Collapsible sections ---------- */
 .dashboard-collapsible { margin: 0 0 12px; }
-.dashboard-collapsible > summary { min-height: 52px; padding: 8px 20px; font-size: 14px; color: var(--text); background: var(--panel); }
+.dashboard-collapsible > summary { min-height: 52px; padding: 8px 20px; font-size: 16px; color: var(--text); background: var(--panel); }
 .dashboard-collapsible > summary:hover { background: var(--panel-2); border-color: var(--line); color: var(--text); }
 .dashboard-collapsible > summary:focus-visible { outline-offset: -3px; }
 .dashboard-collapsible[open], :root[data-theme="light"] .dashboard-collapsible[open] { background: var(--panel); }
@@ -139,12 +144,12 @@ body.audit-mode .att-table th { background: var(--panel); }
 :root[data-theme="light"] .dashboard-collapsible > summary { background: var(--panel); color: var(--text); }
 .dashboard-collapsible[open] > .card-body, .dashboard-collapsible[open] > .checkin-lower-grid, .dashboard-collapsible[open] > .debug-maintenance { padding: 20px; }
 .match-panel { background: var(--ui-field); }
-.match-panel h5, .expected-admin-panel h5 { font-size: 14px; }
-.match-panel p, .mini-help, .staff-auth-sub, .dashboard-scan-sub, .scan-panel-sub { font-size: 12px; line-height: 1.5; }
+.match-panel h5, .expected-admin-panel h5 { font-size: 16px; }
+.match-panel p, .mini-help, .staff-auth-sub, .dashboard-scan-sub, .scan-panel-sub { font-size: 14px; line-height: 1.5; }
 .staff-auth-panel, .scan-panel { border-radius: var(--radius); background: var(--ui-field); }
-.staff-auth-badge { font-size: 11px; }
-.expected-item { font-size: 13px; padding: 12px 16px; }
-.expected-meta, .expected-pill { font-size: 12px; }
+.staff-auth-badge { font-size: 14px; }
+.expected-item { font-size: 15px; padding: 12px 16px; }
+.expected-meta, .expected-pill { font-size: 14px; }
 /* Light mode: these rules exist in org.css but an unclosed comment there
    switches them off, which left dark boxes with dark text. */
 :root[data-theme="light"] .match-panel,
@@ -154,14 +159,14 @@ body.audit-mode .att-table th { background: var(--panel); }
 
 /* ---------- 10. Check-in ---------- */
 .prototype-checkin #panel-checkin .card-header { padding: 12px 20px; }
-.prototype-checkin #panel-checkin .card-title::after { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
+.prototype-checkin #panel-checkin .card-title::after { font-size: 14px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
 
 #currentEventQrBadge { color: var(--blue) !important; }
 
 /* ---------- 11. Settings ---------- */
 #panel-settings .v511-mockup { max-width: 1120px; margin: 0 auto; padding: 0; }
 #panel-settings .v511-tabs { flex-wrap: nowrap; gap: 0; padding: 0 4px; margin-bottom: 16px; top: -24px; overflow-x: auto; scrollbar-width: thin; background: var(--panel); border-radius: var(--radius); backdrop-filter: none; -webkit-backdrop-filter: none; }
-#panel-settings .v511-tabs button { flex: 0 0 auto; min-height: 48px; padding: 0 12px; border: 0; border-radius: 0; font-size: 13px; font-weight: 500; color: var(--muted); background: transparent; box-shadow: none; }
+#panel-settings .v511-tabs button { flex: 0 0 auto; min-height: 48px; padding: 0 10px; border: 0; border-radius: 0; font-size: 14px; font-weight: 500; color: var(--muted); background: transparent; box-shadow: none; }
 #panel-settings .v511-tabs button:hover { color: var(--text); background: var(--panel-2); }
 #panel-settings .v511-tabs button.active { color: var(--text); font-weight: 650; background: transparent; box-shadow: inset 0 -3px 0 var(--blue); }
 #panel-settings .v511-tabs button:focus-visible { outline-offset: -3px; }
@@ -170,19 +175,19 @@ body.audit-mode .att-table th { background: var(--panel); }
 #panel-settings .v511-panel { border-radius: var(--radius); padding: 20px 24px 72px; }
 #panel-settings .v511-panel .v511-save { right: 24px; bottom: 16px; }
 #panel-settings .v511-head { padding-bottom: 12px; margin-bottom: 16px; }
-#panel-settings .v511-head h3 { font-size: 17px; font-weight: 650; }
-#panel-settings .v511-sub { font-size: 14px; margin: 24px 0 8px; }
+#panel-settings .v511-head h3 { font-size: 20px; font-weight: 650; }
+#panel-settings .v511-sub { font-size: 16px; margin: 24px 0 8px; }
 #panel-settings .v511-sub:first-child { margin-top: 0; }
-#panel-settings .v511-hint { font-size: 12px; line-height: 1.5; }
+#panel-settings .v511-hint { font-size: 14px; line-height: 1.5; }
 #panel-settings .v511-day-chip:not(.is-current) { color: var(--muted); }
-#panel-settings .v511-day-chip { min-height: 28px; }
+#panel-settings .v511-day-chip { min-height: 32px; font-size: 14px; }
 #panel-settings .v511-hint a { color: var(--blue); }
 #panel-settings .v511-row input[type=text], #panel-settings .v511-row input[type=url], #panel-settings .v511-row input[type=number],
 #panel-settings .v511-row input[type=email], #panel-settings .v511-row input[type=tel], #panel-settings .v511-row select,
 #panel-settings .v511-row textarea { min-height: 36px; border-color: var(--ui-field-line); border-radius: 6px; background-color: var(--ui-field); color: var(--text); }
 #panel-settings input[type=number] { min-height: 32px; padding: 0 8px; border: 1px solid var(--ui-field-line); border-radius: 6px; background: var(--ui-field); color: var(--text); font: inherit; }
-#panel-settings .v511-btn { min-height: 34px; font-weight: 500; border-radius: 6px; }
-#panel-settings .v511-btn-mini { min-height: 28px; font-size: 12px; }
+#panel-settings .v511-btn { min-height: 36px; font-size: 14px; font-weight: 500; border-radius: 6px; }
+#panel-settings .v511-btn-mini { min-height: 32px; font-size: 14px; }
 #panel-settings .v511-btn-primary { background: var(--ui-action); border-color: var(--ui-action); color: #fff; font-weight: 600; }
 #panel-settings .v511-btn-primary:hover { background: var(--ui-action-hover); }
 #panel-settings .v511-btn.is-saved { background: #1d7a35; border-color: #1d7a35; color: #fff; }
@@ -209,13 +214,13 @@ body.audit-mode .att-table th { background: var(--panel); }
   .nav-main, .nav-bottom { background: var(--panel); border-top: 1px solid var(--line); margin: 0; padding: 0 0 env(safe-area-inset-bottom); }
   .nav-main { grid-area: nav; display: flex; }
   .nav-bottom { grid-area: set; }
-  .nav-item { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 60px; padding: 6px 4px; border-radius: 0; font-size: 12px; line-height: 1.2; }
+  .nav-item { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; min-height: 60px; padding: 6px 2px; border-radius: 0; font-size: 14px; line-height: 1.2; }
   .nav-bottom .nav-item { width: 25vw; }
   .nav-item span { display: inline; }
   .nav-item.active { background: transparent; box-shadow: inset 0 3px 0 var(--blue); }
   .nav-icon { width: 22px; height: 22px; flex-basis: 22px; }
   .topbar { min-height: 56px; padding: 6px 16px; border-top: 1px solid var(--line); }
-  .topbar-title { font-size: 18px; min-width: 0; }
+  .topbar-title { font-size: 20px; min-width: 0; }
   .content { height: auto; padding: 16px; }
   .prototype-checkin .content { scrollbar-gutter: auto; }
   .setup-card { margin: 8px auto; padding: 24px 20px; }
@@ -232,30 +237,85 @@ body.audit-mode .att-table th { background: var(--panel); }
   .input-group input, .input-group select, .input-group textarea { font-size: 16px; min-height: 44px; }
 }
 @media (max-width: 640px) {
-  .btn, .btn-sm, #panel-settings .v511-btn { min-height: 44px; font-size: 14px; }
+  .btn, .btn-sm, #panel-settings .v511-btn { min-height: 44px; font-size: 15px; }
   body[data-active-panel="dashboard"] .stats-row { gap: 12px; }
   body[data-active-panel="dashboard"] .stats-row .stat-card { padding: 14px 16px; }
-  body[data-active-panel="dashboard"] .stats-row .stat-label { font-size: 13px; }
+  body[data-active-panel="dashboard"] .stats-row .stat-label { font-size: 15px; }
   body[data-active-panel="dashboard"] .stats-row .stat-value { font-size: 28px; }
-  body[data-active-panel="dashboard"] .stats-row .stat-sub { font-size: 12px; }
+  body[data-active-panel="dashboard"] .stats-row .stat-sub { font-size: 14px; }
   .view-board-btn { margin: 16px 0; min-height: 52px; padding: 12px 16px; background: var(--ui-action); font-family: inherit; border-radius: var(--radius); }
   .staff-auth-head { flex-direction: column; }
 }
-/* Attendance board on an upright phone: name, last seen and status, large
-   enough to read. Six columns cut every name down to a letter or two. Turn the
-   phone sideways for first seen, scan count and role. */
+/* Attendance board on an upright phone: one block per person with the name and
+   status on top, then First seen and Last seen, all at full reading size. Six
+   columns cut every name down to a letter or two. Turn the phone sideways for
+   scan count and role. */
 @media (max-width: 760px) and (orientation: portrait) {
-  body.audit-mode #dashboardAttendanceCard { padding: 16px 0; }
-  body.audit-mode .att-table th:nth-child(2), body.audit-mode .att-table td:nth-child(2):not([colspan]),
-  body.audit-mode .att-table th:nth-child(4), body.audit-mode .att-table td:nth-child(4),
-  body.audit-mode .att-table th:nth-child(6), body.audit-mode .att-table td:nth-child(6) { display: none; }
-  body.audit-mode .att-table th:nth-child(1), body.audit-mode .att-table td:nth-child(1):not([colspan]) { width: 40%; overflow-wrap: anywhere; }
-  body.audit-mode .att-table th:nth-child(3), body.audit-mode .att-table td:nth-child(3) { width: 28%; font-size: 13px; font-weight: 400; }
-  body.audit-mode .att-table th:nth-child(5), body.audit-mode .att-table td:nth-child(5) { width: 32%; }
-  body.audit-mode .att-table th { padding: 10px 12px; letter-spacing: 0; }
-  body.audit-mode .att-table td { padding: 10px 12px; }
-  body.audit-mode .assurance-offline-badge, body.audit-mode .checkout-signed-badge, body.audit-mode .checkout-legacy-badge { display: block; margin-left: 0; white-space: normal; }
+  body.audit-mode #dashboardAttendanceCard { padding: 16px 0 88px; }
+  body.audit-mode #dashboardAttendanceCard .att-table, body.audit-mode #dashboardAttendanceCard .att-table tbody { display: block; width: 100%; }
+  body.audit-mode #dashboardAttendanceCard .att-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body.audit-mode #dashboardAttendanceCard .att-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  body.audit-mode #dashboardAttendanceCard .att-table thead tr { display: block; padding: 0; }
+  body.audit-mode #attendanceRows td { width: auto; height: auto; padding: 0; border: 0; font-size: 16px; line-height: 1.5; white-space: normal; overflow: visible; }
+  body.audit-mode #attendanceRows td[colspan] { grid-column: 1 / -1; }
+  body.audit-mode #attendanceRows td:nth-child(1):not([colspan]) { grid-area: 1 / 1; font-size: 18px; overflow-wrap: anywhere; }
+  body.audit-mode #attendanceRows td:nth-child(2) { grid-area: 2 / 1; font-weight: 400; }
+  body.audit-mode #attendanceRows td:nth-child(3) { grid-area: 3 / 1; font-weight: 400; }
+  body.audit-mode #attendanceRows td:nth-child(2)::before { content: "First seen "; color: var(--muted); }
+  body.audit-mode #attendanceRows td:nth-child(3)::before { content: "Last seen "; color: var(--muted); }
+  body.audit-mode #attendanceRows td:nth-child(4), body.audit-mode #attendanceRows td:nth-child(6), body.audit-mode #attendanceRows td:nth-child(7) { display: none; }
+  body.audit-mode #attendanceRows td:nth-child(5) { grid-area: 1 / 2 / span 3; max-width: 42vw; text-align: right; }
 }
+/* Light mode drew dark text on this dark button. */
+#auditExitBtn { color: #fff; }
+
+/* ---------- 14. Labels on the check-in stage ----------
+   The stage shows the organisation's own colours or picture, so nothing in the
+   page can promise contrast against it. Each label brings its own plate. */
+:is(.v511-theme-preview-stage, .v511-runtime-stage) .v511-theme-preview-banner { width: fit-content; max-width: 94%; padding: .25em .6em; border-radius: .3em; background: #14181d; font-size: max(18px, 3.2cqi); overflow-wrap: anywhere; }
+:root[data-theme="light"] .v511-theme-preview-banner { color: #fff; text-shadow: none; }
+/* A label in one of the organisation's palette colours gets a black or a white
+   plate, whichever that colour stands out from (at least 4.5:1). */
+[data-banner-customise="on"][data-banner-colour="palette-1"] .v511-theme-preview-banner { background: lch(from var(--cel-pal-1, #ffffff) calc((49.44 - l) * infinity) 0 0); }
+[data-banner-customise="on"][data-banner-colour="palette-2"] .v511-theme-preview-banner { background: lch(from var(--cel-pal-2, var(--cel-pal-1, #ffffff)) calc((49.44 - l) * infinity) 0 0); }
+[data-banner-customise="on"][data-banner-colour="palette-3"] .v511-theme-preview-banner { background: lch(from var(--cel-pal-3, var(--cel-pal-2, var(--cel-pal-1, #ffffff))) calc((49.44 - l) * infinity) 0 0); }
+.v512-stage-crosshair.v512-stage-crosshair span { top: -26px; padding: 3px 6px; border-radius: 4px; background: #14181d; color: #fff; text-shadow: none; font-size: 14px; }
+
+/* ---------- 15. Settings: contrast ---------- */
+.content ::placeholder { color: var(--muted); opacity: 1; }
+#panel-settings .v511-chip, #panel-settings .v511-cycle-dir-cell, #panel-settings .v511-day-chip { background: var(--panel); border-color: var(--ui-field-line); color: var(--text); }
+#panel-settings .v511-chip { min-height: 32px; font-size: 14px; }
+#panel-settings .v511-chip:hover, #panel-settings .v511-cycle-dir-cell:hover, #panel-settings .v511-day-chip:hover { background: var(--panel-2); color: var(--text); }
+#panel-settings .v511-chip[aria-pressed="true"], #panel-settings .v511-cycle-dir-cell[aria-pressed="true"],
+#panel-settings .v511-day-chip.is-current, #panel-settings .v511-day-chip[aria-pressed="true"] { background: var(--ui-action); border-color: var(--ui-action); color: #fff; }
+#panel-settings .v511-chip .v511-hint-inline, #panel-settings .v511-chip .v512-font-meta { color: inherit; font-size: 14px; }
+#panel-settings .v512-section-num { background: var(--ui-action); color: #fff; font-size: 14px; }
+#panel-settings .v512-sound-file { background: var(--ui-field); color: var(--text); font-size: 14px; }
+#panel-settings .v511-wav-icon { background: var(--panel) !important; color: var(--green) !important; }
+#panel-settings .v511-palette-swatch.empty { background: var(--panel); border-color: var(--ui-field-line); color: var(--text); }
+#panel-settings .v511-cel-seq-item .v511-cel-seq-zorder, #panel-settings .v511-cel-seq-item .v511-cel-seq-withprev { min-width: 28px; min-height: 28px; opacity: 1; background: var(--panel); border-color: var(--ui-field-line); color: var(--text); font-size: 14px; }
+#panel-settings .v511-cel-seq-item .v511-cel-seq-zorder[aria-pressed="true"], #panel-settings .v511-cel-seq-item .v511-cel-seq-withprev[aria-pressed="true"] { background: var(--ui-action); border-color: var(--ui-action); color: #fff; }
+#panel-settings #scanUrlBox, #panel-settings #outcomeUrlLine { background: var(--ui-field); border-color: var(--ui-field-line); color: var(--text); }
+/* Past, out-of-hours and not-yet-available rows were faded until unreadable.
+   Now they use the quieter text colour, and controls get a dashed outline. */
+#panel-settings .v511-cal-row.is-past, #panel-settings .v511-cal-row.event-past, #panel-settings .v511-cal-row.event-past button,
+#panel-settings .v511-list-row.is-offhours, #panel-settings .v511-row[style*="opacity"], #panel-settings .v511-row [style*="opacity"]:is(input, select, textarea, button) { opacity: 1 !important; }
+#panel-settings .v511-list-time { color: var(--muted); }
+#panel-settings :is(input, select, textarea, button):disabled { opacity: 1 !important; border: 1px dashed var(--ui-field-line); background: transparent; color: var(--muted) !important; cursor: not-allowed; }
+#panel-settings .v511-list-row.is-past, #panel-settings .v511-list-row.is-past .v511-btn, #panel-settings .v511-list-row .v511-muted { opacity: 1 !important; }
+
+/* ---------- 16. No small print: 14px is the floor ---------- */
+#currentEventQrBadge, #staffAuthStatus, .toast, .empty-state, .debug-banner, .expected-head, .staff-auth-title, .dashboard-scan-title,
+.dashboard-scan-camera-placeholder, #attendanceWeekStatus, #attendanceWeekPanel .v511-hint, #attendanceWeekPanel span, #attendanceWeekPanel strong,
+.dashboard-collapsible strong, #modeChip, .alert, .small-note, .settings-summary-label, .settings-summary-value, .mode-btn { font-size: 14px !important; }
+#dashboardScanCameraSelect, #dashboardScanPayloadInput { font-size: 16px; }
+#panel-settings .v511-week-label, #panel-settings .v511-cal-view-toggle button, #panel-settings .v511-day-list-headrow *, #panel-settings .v511-saved-pulse, #panel-settings #scanUrlBox, #panel-settings .v511-week-grid * { font-size: 14px; }
+#panel-settings :is(label, summary, strong, p, h4, h5, th, td, select, input, textarea, kbd, .v511-hint-inline, .v511-badge, .v511-info, .v511-masthead-slug,
+  .v511-list-time, .v511-list-event, .v511-lane-empty, .v511-room-cap, .v511-jump-now-btn, .v511-cal-now-label, .v511-expected-role, .v511-day-lane-label, .v512-section-title, .v512-undo-pill,
+  .v511-cel-lib-item, .v511-cel-seq-item *, .v511-cel-settings-empty, .v620-permissions-cell, #v511CelSeqCount, #v511WavName, #v511WavFile, #v511WavIcon,
+  #v511ModeBadge, .v511-day-ticks *, .v511-day-lane-head *, .v511-week-grid *, .staff-name, .staff-role) { font-size: 14px; }
+#panel-settings :is([style*="font-size: 10px"], [style*="font-size:10px"], [style*="font-size: 11px"], [style*="font-size:11px"], [style*="font-size: 12px"], [style*="font-size:12px"],
+  [style*="font-size: 10.5px"], [style*="font-size: 11.5px"], [style*="font-size: 12.5px"], [style*="font-size: 13px"], [style*="font-size:13px"]) { font-size: 14px !important; }
 @media (prefers-reduced-motion: reduce) {
   .nav-item, .btn, .toast { transition: none; }
 }

@@ -3,10 +3,10 @@
 // For a spread of organisation themes (IRLid's own look, light mode, the red
 // "dragon" theme, a green dark theme, and a pale yellow light theme as the
 // worst case) this opens the real Org.html (Check-in, Dashboard and Settings
-// panels) and the attendee's first-scan screen in org-entry.html, and checks
+// panels) and the attendee's screens in org-entry.html, and checks
 // every visible piece of text for contrast (WCAG AA, tests/e2e/lib/contrast.js).
 //
-// Contrast problems that exist today are listed in KNOWN_LOW_CONTRAST below,
+// Any contrast problem that has to wait is listed in KNOWN_LOW_CONTRAST below,
 // so they are visible rather than skipped. The test fails if:
 //   - a new low-contrast text appears that is not on the list, or
 //   - something on the list is fixed (then take it off, so it can't come back).
@@ -32,17 +32,19 @@ const THEMES = {
   paleYellowLight: { primary: "#FDE047", accent: "#FEF9C3", darkMode: false, palette: ["#FDE047", "#FFFFFF"] }
 };
 
-// Low-contrast text found on 19 Nov 2026, as "screen|element". Each one is a
-// real accessibility gap (I5) to fix in its own PR. When one is fixed, this
-// test fails until it is taken off the list, so it can't quietly come back.
-// None of these change with the theme's colours: they are IRLid's own CSS.
-const KNOWN_LOW_CONTRAST = new Set([
-  // Attendee phone, first scan: white text on the orange screen (2.0 to 2.9:1).
-  "entry|#title", "entry|#subtitle", "entry|#orangeScanInstruction", "entry|#helloStatus",
-  // Check-in panel, light mode: white banner and crosshair labels, measured
-  // against the pale preview stage rather than the colour layer drawn over it.
-  "checkin|.v511-theme-preview-banner", "checkin|.v512-stage-crosshair>span",
-]);
+// Low-contrast text that is known and not fixed yet, as "screen|element".
+// Each one would be a real accessibility gap (I5). The list from 19 Nov 2026
+// had 28 items; the last six (the attendee's orange screen and the check-in
+// stage labels in light mode) were fixed in v6.8.38, so it is empty. Keep it so.
+const KNOWN_LOW_CONTRAST = new Set([]);
+
+const SETTINGS_TABS = ["org", "cal", "roles", "theme", "auth", "tools", "records"];
+// The answers an attendee's phone can show besides the first-scan screen.
+const ENTRY_ANSWERS = [
+  { status: "allow", title: "Welcome", subtitle: "You're checked in", meta: "Re-entry allowed" },
+  { status: "review", title: "Identity review", subtitle: "This name is linked to another device", meta: "Staff can confirm" },
+  { status: "deny", title: "Check-in rejected", subtitle: "Could not record check-in", meta: "Please ask staff for help" }
+];
 
 // Theme text and an organisation name with script in them (S11). The Worker
 // keeps unknown theme keys as sent, so _v512 text reaches the dashboard as is.
@@ -115,6 +117,18 @@ test("every theme: text is readable on the dashboard and the attendee screen; th
         await page.click("#" + nav);
         await page.waitForFunction((p) => document.body.dataset.activePanel === p, panel, { timeout: 5000 });
         await page.waitForTimeout(400); // let entrance animations finish
+        if (panel === "settings") {
+          // Every settings tab with every section open, not just the first tab.
+          await page.evaluate(() => document.querySelectorAll("#panel-settings details").forEach((d) => { d.open = true; }));
+          for (const tab of SETTINGS_TABS) {
+            await page.click(`[data-v511-tab="${tab}"]`);
+            await page.waitForTimeout(250);
+            // #outcomeQr and #scanQr hold the test's stand-in "QR" text. The
+            // "Signed in" #toast is fading out by now; Check-in measured it whole.
+            for (const f of (await report(page, "#outcomeQr, #scanQr, #toast")).fails) found.push({ theme: k, screen: "settings-" + tab, ...f });
+          }
+          continue;
+        }
         const r = await report(page);
         assert.ok(r.checked > 20, `${k} ${panel}: measured ${r.checked} texts`);
         for (const f of r.fails) found.push({ theme: k, screen: panel, ...f });
@@ -129,6 +143,17 @@ test("every theme: text is readable on the dashboard and the attendee screen; th
       const r2 = await report(ph, "#helloQrBox");
       assert.ok(r2.checked >= 3, `${k} entry: measured ${r2.checked} texts`);
       for (const f of r2.fails) found.push({ theme: k, screen: "entry", ...f });
+      // Then each answer: green, amber and red, plus the check-out question.
+      for (const st of ENTRY_ANSWERS) {
+        await ph.evaluate((x) => render(x), st);
+        await ph.waitForTimeout(1200); // colour flash and fade-in
+        const ra = await report(ph);
+        assert.ok(ra.checked >= 4, `${k} entry ${st.status}: measured ${ra.checked} texts`);
+        for (const f of ra.fails) found.push({ theme: k, screen: "entry-" + st.status, ...f });
+      }
+      await ph.evaluate(() => renderCheckoutChoice({ name: "Example Person", checkin_id: "x" }));
+      await ph.waitForTimeout(1200);
+      for (const f of (await report(ph)).fails) found.push({ theme: k, screen: "entry-checkout", ...f });
       await ctx.close();
     }
 
