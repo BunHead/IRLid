@@ -27,9 +27,9 @@ test('Last seen includes prior visits while today’s count stays empty and peop
   const result = displayAttendance(rows, expectedAttendees);
   const formatted = seconds => new Date(seconds * 1000).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
   assert.deepEqual(structuredClone(result), [
-    [formatted(1700000000), '14/11/2023', 2],
+    [formatted(1700000000), '14/11/2023, 23:13', 2],
     ['—', '—', 0],
-    ['—', '16/12/2026', 0]
+    ['—', '16/12/2026, 14:00', 0]
   ]);
 });
 
@@ -39,7 +39,7 @@ test('Last seen follows the latest London check-in even if checkout is later', (
     { name: 'Jo', checkin_at: Date.parse('2026-06-15T23:30Z') / 1000 },
     { name: 'Jo', checkin_at: Date.parse('2026-06-14T12:00Z') / 1000, checkout_at: Date.parse('2026-06-17T08:00Z') / 1000 }
   ];
-  assert.equal(runInNewContext(source + 'formatLastSeen(aggregateAttendees(checkins)[0].last_seen)', { checkins }), '16/06/2026');
+  assert.equal(runInNewContext(source + 'formatLastSeen(aggregateAttendees(checkins)[0].last_seen)', { checkins, displayLocale: () => 'en-GB' }), '16/06/2026, 00:30');
 });
 
 function todayRows(checkins) {
@@ -55,7 +55,7 @@ test('invalid and conflicting scans keep the matching person’s earlier valid v
     if (status === 'conflict') rows[0].prototype_role = 'staff';
     const result = displayAttendance(rows, staff);
     assert.equal(result.length, 1);
-    assert.equal(result[0][1], '14/06/2026', status);
+    assert.equal(result[0][1], '14/06/2026, 13:00', status);
   }
 });
 
@@ -69,11 +69,11 @@ test('the first empty Today refresh after London midnight retains the visit with
     checkin_at: Date.parse('2026-06-15T22:59Z') / 1000
   })));
   const before = displayAttendance(rows, staff);
-  assert.deepEqual(Array.from(before, row => row[1]), ['15/06/2026', '15/06/2026']);
+  assert.deepEqual(Array.from(before, row => row[1]), ['15/06/2026, 23:59', '15/06/2026, 23:59']);
   const formatted = new Date(Date.parse('2026-06-15T22:59Z')).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' });
   assert.deepEqual(structuredClone(displayAttendance(todayRows([]), staff)), [
-    [formatted, '15/06/2026', 0],
-    [formatted, '15/06/2026', 0]
+    [formatted, '15/06/2026, 23:59', 0],
+    [formatted, '15/06/2026, 23:59', 0]
   ]);
 });
 
@@ -88,7 +88,7 @@ test('First seen displays the earliest valid check-in before and after today’s
     { id: 3, name: 'Sam', created_at: first, linked_at: first }
   ];
   assert.deepEqual(structuredClone(displayAttendance([], staff)), [
-    [formatted(first), '16/12/2026', 0],
+    [formatted(first), '16/12/2026, 10:00', 0],
     ['—', '—', 0],
     ['—', '—', 0]
   ]);

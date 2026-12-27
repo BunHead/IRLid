@@ -150,6 +150,8 @@ body.audit-mode .att-table th { background: var(--panel); }
 .staff-auth-badge { font-size: 14px; }
 .expected-item { font-size: 15px; padding: 12px 16px; }
 .expected-meta, .expected-pill { font-size: 14px; }
+/* Green on org.css's darker green was 4.2:1; AA needs 4.5:1. */
+.expected-pill.ok { background: var(--ui-in-bg); }
 /* Light mode: these rules exist in org.css but an unclosed comment there
    switches them off, which left dark boxes with dark text. */
 :root[data-theme="light"] .match-panel,
