@@ -91,6 +91,17 @@ test("shared app styles are monochrome apart from result and warning colours", (
   for (const [p, ok] of Object.entries(allowed)) assert.deepEqual(coloured(read(p)).filter((c) => !ok.includes(c)), [], p);
 });
 
+test("app pages use no blue", () => {
+  for (const p of ["scan", "accept", "check", "receipt", "account", "settings", "login", "org-login"]) {
+    const blue = coloured(read(p + ".html")).filter((c) => {
+      const h = c.length === 4 ? [...c.slice(1)].map((x) => x + x).join("") : c.slice(1);
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+      return b > r + 10 && b > g + 10;
+    });
+    assert.deepEqual(blue, [], p);
+  }
+});
+
 test("each app page has one h1, and its menu is not announced as an application menu (I5)", () => {
   for (const p of ["scan", "accept", "check", "receipt", "account", "settings", "login", "org-login"]) {
     const html = read(p + ".html");

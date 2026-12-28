@@ -45,8 +45,7 @@
       font-family: monospace;
     }
     .check-input-wrap input:focus {
-      border-color: #00b894;
-      outline: none;
+      border-color: #000;
     }
     .check-input-wrap button {
       padding: 10px 20px;
@@ -251,11 +250,8 @@
     /* --- Protocol-version indicator: top bar on panel + pill in header --- */
     .party-panel { border-top: 4px solid transparent; transition: border-color 0.3s, box-shadow 0.3s; }
     .party-panel.v3 { border-top-color: #999; }
-    .party-panel.v4 { border-top-color: #4a6cf7; }
-    .party-panel.v5 {
-      border-top-color: #2d8f3a;
-      box-shadow: 0 0 14px rgba(45, 143, 58, 0.18), inset 0 0 0 1px rgba(45, 143, 58, 0.08);
-    }
+    .party-panel.v4 { border-top-color: #555; }
+    .party-panel.v5 { border-top-color: #000; }
 
     .version-pill {
       display: inline-flex;
@@ -279,15 +275,14 @@
       color: #555;
     }
     .version-pill.v4 {
-      background: #e6efff;
-      border-color: #7b9fff;
-      color: #1a3a8f;
+      background: #fff;
+      border-color: #111;
+      color: #111;
     }
     .version-pill.v5 {
-      background: linear-gradient(135deg, #d8f5d8 0%, #eafff0 100%);
-      border-color: #2d8f3a;
-      color: #0f5a1a;
-      box-shadow: 0 0 10px rgba(45, 143, 58, 0.25);
+      background: #111;
+      border-color: #111;
+      color: #fff;
     }
   </style>
   <link rel="stylesheet" href="css/app.css">

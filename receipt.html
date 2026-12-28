@@ -297,7 +297,9 @@
       align-items: center;
       gap: 10px;
     }
-    .receipt-item-time{ font-size: 14px; font-weight: 600; }
+    /* A real button, so a keyboard can open the receipt. The click carries on up to
+       the row, which opens it for a mouse or finger anywhere on the row. */
+    .receipt-item-time{ display: block; min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font-size: 14px; font-weight: 600; text-align: left; cursor: pointer; }
     .receipt-item-sub{ font-size: 12px; opacity: .7; margin-top: 3px; }
     .receipt-item-badge{
       font-size: 11px;
@@ -310,7 +312,7 @@
     .receipt-item-badge.unverified{ background: #ffecec; border-color: #ffd0d0; color: #8b2020; }
     .receipt-copy-btn{ margin-left: 8px; padding: 4px 10px; font-size: 12px; border-radius: 999px; border: 1px solid #ccc; background: #fff; color: #333; cursor: pointer; min-height: 32px; }
     .receipt-item-badge.local-badge{ background: #f7f7f7; border-color: #ddd; color: #555; }
-    .receipt-item-badge.org-badge{ background: #eef6ff; border-color: #cfe5ff; color: #07559d; }
+    .receipt-item-badge.org-badge{ background: #fff; border-color: #808080; color: #111; }
     .receipt-item-main{ min-width: 0; }
     .receipt-item-title-row{
       display: flex;
@@ -369,11 +371,8 @@
     /* --- Protocol-version indicator: top bar on panel + pill in header --- */
     .person-panel { border-top: 4px solid transparent; transition: border-color 0.3s, box-shadow 0.3s; }
     .person-panel.v3 { border-top-color: #999; }
-    .person-panel.v4 { border-top-color: #4a6cf7; }
-    .person-panel.v5 {
-      border-top-color: #2d8f3a;
-      box-shadow: 0 0 14px rgba(45, 143, 58, 0.18), inset 0 0 0 1px rgba(45, 143, 58, 0.08);
-    }
+    .person-panel.v4 { border-top-color: #555; }
+    .person-panel.v5 { border-top-color: #000; }
 
     .version-pill {
       display: flex;
@@ -400,15 +399,14 @@
       color: #555;
     }
     .version-pill.v4 {
-      background: #e6efff;
-      border-color: #7b9fff;
-      color: #1a3a8f;
+      background: #fff;
+      border-color: #111;
+      color: #111;
     }
     .version-pill.v5 {
-      background: linear-gradient(135deg, #d8f5d8 0%, #eafff0 100%);
-      border-color: #2d8f3a;
-      color: #0f5a1a;
-      box-shadow: 0 0 10px rgba(45, 143, 58, 0.25);
+      background: #111;
+      border-color: #111;
+      color: #fff;
     }
 
     /* --- Mobile adjustments --- */
@@ -1410,7 +1408,8 @@ function venueGpsBandLabel(band, distanceKm) {
     if (!tsMs && item.ts_b) tsMs = normalizeEpochMs(item.ts_b);
     if (!tsMs && item.created_at) tsMs = normalizeEpochMs(item.created_at);
 
-    const timeDiv = document.createElement("div");
+    const timeDiv = document.createElement("button");
+    timeDiv.type = "button";
     timeDiv.className = "receipt-item-time";
     timeDiv.textContent = formatTimeShort(tsMs);
     left.appendChild(timeDiv);
@@ -1451,7 +1450,8 @@ function venueGpsBandLabel(band, distanceKm) {
       tsMs = Math.max(ta || 0, tb || 0) || null;
     }
 
-    const timeDiv = document.createElement("div");
+    const timeDiv = document.createElement("button");
+    timeDiv.type = "button";
     timeDiv.className = "receipt-item-time";
     timeDiv.textContent = formatTimeShort(tsMs);
     left.appendChild(timeDiv);
@@ -1651,7 +1651,8 @@ function venueGpsBandLabel(band, distanceKm) {
     });
     titleRow.appendChild(logo);
 
-    const titleDiv = document.createElement("div");
+    const titleDiv = document.createElement("button");
+    titleDiv.type = "button";
     titleDiv.className = "receipt-item-time";
     titleDiv.textContent = entry.org_name || entry.org || "Organisation check-in";
     titleRow.appendChild(titleDiv);
@@ -2072,7 +2073,8 @@ function venueGpsBandLabel(band, distanceKm) {
         // Add copyable hash chip between QR box and confirm bar
         const existingChip = document.querySelector(".receipt-hash-chip");
         if (chipKey && !existingChip) {
-          const chip = document.createElement("div");
+          const chip = document.createElement("button");
+          chip.type = "button";
           chip.className = "receipt-hash-chip";
           chip.title = "Tap to copy receipt key";
           chip.innerHTML = '<span class="copy-icon">&#128203;</span><span>' + chipKey.substring(0, 32) + "…" + '</span>';
@@ -2088,7 +2090,8 @@ function venueGpsBandLabel(band, distanceKm) {
           topQrEl.insertAdjacentElement("afterend", chip);
 
           // Privacy share button — redacted receipt (no GPS)
-          const privacyBtn = document.createElement("div");
+          const privacyBtn = document.createElement("button");
+          privacyBtn.type = "button";
           privacyBtn.className = "receipt-hash-chip";
           privacyBtn.title = "Copy a privacy-safe version — GPS removed, signatures intact";
           privacyBtn.style.marginTop = "6px";

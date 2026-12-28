@@ -153,6 +153,27 @@ test("menus: Escape gives focus back, tabbing out closes, and the current page i
   } finally { await res.closeAll(); }
 });
 
+test("receipts: a keyboard can open one from the list, and the Check box shows focus", { skip: e2eSkip, timeout: 60000 }, async (t) => {
+  const res = cleanup(t);
+  try {
+    const browser = res.browser(await chromium.launch());
+    const { ctx } = await open(browser, { viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(SITE + "contact.html");
+    await page.evaluate(() => localStorage.setItem("irlid_org_receipts", JSON.stringify([{ receipt_id: "r1", org_name: "Test Venue", created_at: 1766900000 }])));
+    await page.goto(SITE + "receipt.html");
+    const row = page.getByRole("button", { name: "Test Venue" });
+    await row.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/receipt.html?org_receipt=r1");
+
+    await page.goto(SITE + "check.html");
+    await page.keyboard.press("Tab");
+    await page.locator(".check-input-wrap input").focus();
+    assert.equal(await page.locator(".check-input-wrap input").evaluate((e) => getComputedStyle(e).outlineStyle), "solid");
+  } finally { await res.closeAll(); }
+});
+
 test("landing page: no location shows the original error message", { skip: e2eSkip, timeout: 60000 }, async (t) => {
   const res = cleanup(t);
   try {
