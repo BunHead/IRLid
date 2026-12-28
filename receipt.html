@@ -64,7 +64,7 @@
     .person-row a{ color: #111; text-decoration: underline; }
     .person-note{
       font-size: 12px;
-      color: #55606c;
+      color: #595959;
       margin-top: 2px;
     }
     .person-avatar{
@@ -179,7 +179,7 @@
       gap: 4px 14px;
       font-size: 14px;
     }
-    .summary-kv .k{ color: #55606c; }
+    .summary-kv .k{ color: #595959; }
     .summary-kv .v{ word-break: break-word; }
     .summary-kv a{ color: #111; text-decoration: underline; }
 
@@ -221,7 +221,7 @@
     .check-label{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .check-detail{
       font-size: 11px;
-      color: #55606c;
+      color: #595959;
       margin-top: 1px;
     }
 
@@ -234,7 +234,7 @@
     .checks-expand summary{
       cursor: pointer;
       font-size: 13px;
-      color: #55606c;
+      color: #595959;
       padding: 6px 0;
     }
     .check-verbose{
@@ -266,7 +266,7 @@
     details.raw summary{
       cursor: pointer;
       font-size: 13px;
-      color: #55606c;
+      color: #595959;
       padding: 6px 0;
     }
     pre{
@@ -361,7 +361,7 @@
     /* Receipt hint / missing banner */
     .receipt-hint{
       font-size: 12px;
-      color: #55606c;
+      color: #595959;
       text-align: center;
       margin-top: 4px;
     }
@@ -432,7 +432,7 @@
 <header class="site-header">
   <div class="brand-wrap">
     <a class="brand" href="index.html" aria-label="IRLid Home">
-      <img src="logo.png" alt="IRLid Logo" id="logo" onerror="this.style.display='none'">
+      <img src="logo.png" alt="" id="logo" onerror="this.style.display='none'">
     </a>
   </div>
 
@@ -441,8 +441,8 @@
     <a class="nav-btn" href="scan.html">Scan</a>
 
     <details class="nav-dropdown" id="aboutDropdown">
-      <summary class="nav-btn">Info ▼</summary>
-      <div class="dropdown-menu" role="menu" aria-label="Info menu">
+      <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+      <div class="dropdown-menu">
         <a href="check.html">Check</a>
         <a href="about.html">About</a>
         <a href="forums.html">Community</a>
@@ -456,11 +456,12 @@
 </header>
 
 <main class="page-main">
+  <h1 class="sr-only">Receipts</h1>
   <div class="receipt-wrap">
 
     <!-- ===== LIST VIEW ===== -->
     <div id="listView" style="display:none;">
-      <h3 style="margin:0 0 4px; text-align:left;">My Receipts</h3>
+      <h3 aria-level="2" style="margin:0 0 4px; text-align:left;">My Receipts</h3>
       <!-- v6.8.26: opt-in backup. Hidden unless you are signed in and the server offers it. -->
       <div class="panel" id="backupPanel" style="display:none; margin:8px 0;">
         <label for="backupToggle" style="display:flex; gap:10px; align-items:flex-start; cursor:pointer;">
@@ -530,7 +531,7 @@
 
       <!-- Summary -->
       <div class="summary-section" id="summarySection" style="display:none;">
-        <h3 id="metaTitle">Combined Receipt</h3>
+        <h3 aria-level="2" id="metaTitle">Combined Receipt</h3>
         <div class="receipt-hint" id="receiptHint" style="display:none;"></div>
         <div class="summary-kv" id="summaryKv">
           <div class="k">Time</div><div class="v" id="sumTime"></div>

@@ -149,7 +149,7 @@
 
     .scan-status {
       font-size: 14px;
-      color: #55606c;
+      color: #595959;
       min-height: 22px;
       padding: 0 14px;
     }
@@ -237,15 +237,15 @@
 <header class="site-header">
   <div class="brand-wrap">
     <a class="brand" href="index.html" aria-label="IRLid Home">
-      <img src="logo.png" alt="IRLid Logo" id="logo" onerror="this.style.display='none'">
+      <img src="logo.png" alt="" id="logo" onerror="this.style.display='none'">
     </a>
   </div>
   <nav class="site-nav" aria-label="Primary">
     <a class="nav-btn" href="index.html">Home</a>
     <a class="nav-btn" href="scan.html" aria-current="page">Scan</a>
     <details class="nav-dropdown" id="aboutDropdown">
-      <summary class="nav-btn">Info ▼</summary>
-      <div class="dropdown-menu" role="menu" aria-label="Info menu">
+      <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+      <div class="dropdown-menu">
         <a href="check.html">Check</a>
         <a href="about.html">About</a>
         <a href="forums.html">Community</a>
@@ -258,6 +258,7 @@
 </header>
 
 <main class="scan-main">
+  <h1 class="sr-only">Scan</h1>
   <div class="scan-viewport state-idle" id="scanViewport">
     <!-- Idle state: ghost finder patterns -->
     <div class="scan-finders">

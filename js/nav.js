@@ -28,7 +28,17 @@
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeAllDropdowns(null);
+      if (e.key !== "Escape") return;
+      // Focus inside a menu that is closing would be lost: put it on the button.
+      var open = document.activeElement && document.activeElement.closest("details.nav-dropdown[open]");
+      closeAllDropdowns(null);
+      if (open) open.querySelector("summary").focus();
+    });
+
+    // Tabbing out of a menu closes it, so it never covers what has focus
+    // (WCAG 2.2 AA, 2.4.11 Focus Not Obscured).
+    document.addEventListener("focusin", function (e) {
+      if (!e.target.closest("details.nav-dropdown")) closeAllDropdowns(null);
     });
   }
 
@@ -77,7 +87,7 @@
         '<div class="dropdown-menu" role="group" aria-label="Account menu">' +
           '<a href="receipt.html">Receipts</a>' +
           '<a href="account.html">Account</a>' +
-          '<a href="Org.html" data-members-only="true">Organisation <span style="font-size:10px;background:var(--accent,#58a6ff);color:#fff;padding:1px 5px;border-radius:3px;margin-left:4px;vertical-align:middle;">members</span></a>' +
+          '<a href="Org.html" data-members-only="true">Organisation <span style="font-size:1rem;background:#fff;color:#000;padding:0 6px;margin-left:8px;">members</span></a>' +
           '<a href="settings.html">Settings</a>' +
           '<a href="#" id="acctLogoutLink">Logout</a>' +
         '</div>' +
@@ -119,14 +129,26 @@
     document.body.insertBefore(link, document.body.firstChild);
   }
 
+  // Say which menu link is the page you are on. The host serves pages with or
+  // without .html, so compare names without it.
+  function markCurrentPage() {
+    var name = function (path) { return path.split("/").pop().replace(/\.html$/, "") || "index"; };
+    var here = name(window.location.pathname);
+    document.querySelectorAll(".site-nav a[href]").forEach(function (a) {
+      if (a.getAttribute("href") !== "#" && name(a.pathname) === here) a.setAttribute("aria-current", "page");
+    });
+  }
+
   function initNav() {
     injectSkipLink();
     renderAccountNav(isLoggedIn());
+    markCurrentPage();
     wireDropdownCloseBehavior();
   }
 
   window.refreshNav = function () {
     renderAccountNav(isLoggedIn());
+    markCurrentPage();
   };
 
   if (document.readyState === "loading") {

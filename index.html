@@ -13,18 +13,56 @@
   <meta property="og:description" content="Cryptographic proof that two people physically met. No app, no biometrics. Just scan and verify." />
   <meta property="og:url" content="https://irlid.co.uk" />
   <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="css/style.css?v=6.8.41">
   <style>
-    /* Accessibility fixes for the original landing page. */
-    .home-help { margin-top: 14px; font-size: 1rem; text-align: center; }
-    .home-help a { display: inline-block; padding: 6px 4px; color: #111; text-decoration: underline; text-underline-offset: 3px; }
-    .skip-link { background: #fff; color: #000; border: 2px solid #000; border-radius: 0; }
-    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
-    .site-nav :focus-visible { outline-color: #fff; outline-offset: -4px; }
-    #qrError { border-color: #000; background: #fff; color: #000; font-size: 1rem; }
-    #accountSlot [data-members-only] span { background: #fff !important; color: #000 !important; font-size: 1rem !important; border-radius: 0 !important; }
-    footer, footer a, footer * { color: #444 !important; font-size: 1rem !important; }
-    footer a { text-decoration: underline; }
+    /* The landing page: here is a QR code, scan me. Black and white only.
+       Same free, self-hosted font as the information pages (css/site.css). */
+    @font-face { font-family: "Atkinson Next"; src: url(fonts/atkinson-next.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+    @font-face { font-family: "Atkinson Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 99.1%; ascent-override: 99.3%; descent-override: 31.9%; line-gap-override: 0%; }
+    :root {
+      color-scheme: only light; /* a browser's forced dark mode can make the code unscannable */
+      --qr: max(180px, min(100vw - 64px, 55vh, 520px)); /* the size js/qr.js draws */
+    }
+    body { display: flex; flex-direction: column; height: auto; min-height: 100vh; min-height: 100dvh; font: 1.125rem/1.5 "Atkinson Next", "Atkinson Fallback", Arial, sans-serif; }
+    .brand-wrap { padding-bottom: 10px; }
+    .site-nav .nav-btn { gap: 6px; min-height: 56px; padding: 0 18px; font-weight: 600; cursor: pointer; }
+    .dropdown-menu a { display: flex; align-items: center; min-height: 48px; }
+
+    .home-main { flex: 1; flex-direction: column; align-items: center; justify-content: center; }
+    .home-code { position: relative; width: 100%; max-width: 900px; }
+    .home-qr { display: block; min-height: calc(var(--qr) + 32px); padding: 16px 0; } /* room kept, so nothing jumps */
+    .home-help { margin: 0; text-align: center; }
+    .home-help a { display: inline-block; padding: 10px 8px; color: #000; font-weight: 600; text-underline-offset: 4px; }
+    .focus-reveal { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); min-height: 44px; font: inherit; font-weight: 600; white-space: nowrap; }
+    .focus-reveal:not(:focus):not(:active) { width: 1px; height: 1px; min-height: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+
+    #qrError { width: 100%; max-width: 34em; margin: 16px 0; padding: 16px 20px; border: 2px solid #000; background: #fff; color: #000; font: inherit; white-space: pre-line; overflow-wrap: anywhere; }
+    #qrError strong { display: block; margin-bottom: 8px; }
+
+    #qrFullscreen { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: #000; cursor: pointer; touch-action: manipulation; }
+    #qrFullscreen[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+    #qrFullscreen::backdrop { background: #000; }
+    #qrFullscreenHolder { --full: min(100vw - 32px, 100vh - 108px); --full: min(100vw - 32px, 100dvh - 108px); width: var(--full); height: var(--full); background: #fff; }
+    #qrFullscreenHolder canvas, #qrFullscreenHolder img { width: 100% !important; height: 100% !important; image-rendering: auto !important; }
+    #qrFullscreen .btn { min-height: 44px; border-color: #fff; font: inherit; font-weight: 600; }
+
+    .site-footer { margin-top: 16px; font-size: 1rem; color: #444; }
+    .site-footer a { display: inline-block; padding: 4px 2px; color: #444; }
+
+    @media (max-width: 720px) {
+      /* One row of four along the bottom, as on every other page. */
+      :root { --mobile-nav-h: 64px; }
+      .site-nav { grid-template-columns: none; grid-template-rows: 1fr; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+      .site-nav .nav-btn { min-height: 0; padding: 4px; border-bottom: 0; white-space: nowrap; }
+      .site-footer { padding-bottom: 18px; } /* the body already keeps room for the menu */
+    }
+    /* A short window (zoomed right in): let the menu scroll away. */
+    @media (max-width: 720px) and (max-height: 420px) {
+      body { padding-bottom: 0; }
+      .site-nav { position: relative; bottom: auto; }
+      .dropdown-menu { position: absolute; top: 100%; bottom: auto; }
+    }
   </style>
 </head>
 
@@ -32,17 +70,17 @@
   <header class="site-header">
     <div class="brand-wrap">
       <a class="brand" href="index.html" aria-label="IRLid Home">
-        <img src="logo.png" alt="IRLid Logo" id="logo">
+        <img src="logo.png" alt="" width="59" height="40" id="logo">
       </a>
     </div>
 
     <nav class="site-nav" aria-label="Primary">
-      <a class="nav-btn" href="index.html">Home</a>
+      <a class="nav-btn" href="index.html" aria-current="page">Home</a>
       <a class="nav-btn" href="scan.html">Scan</a>
 
       <details class="nav-dropdown" id="aboutDropdown">
-        <summary class="nav-btn">Info ▼</summary>
-        <div class="dropdown-menu" aria-label="Info menu">
+        <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+        <div class="dropdown-menu">
         <a href="check.html">Check</a>
         <a href="about.html">About</a>
         <a href="forums.html">Community</a>
@@ -51,16 +89,20 @@
       </div>
       </details>
 
-      <span id="accountSlot"></span>
+      <!-- js/nav.js swaps this for the account menu when you are signed in -->
+      <span id="accountSlot"><a class="nav-btn" href="login.html">Login</a></span>
     </nav>
   </header>
 
-  <div id="qrError" aria-live="polite"></div>
-
-  <!-- Force column layout only on this page so debug button sits UNDER QR -->
-  <main id="main-content" class="home-main" style="flex-direction:column; align-items:center;">
+  <main id="main-content" class="home-main" tabindex="-1">
     <h1 class="sr-only">IRLid</h1>
-    <div class="qr-box home-qr" id="myQr" role="img" aria-label="Your IRLid Signed HELLO (Offer) QR"></div>
+    <div id="qrError" role="alert"></div>
+    <div class="home-code">
+      <div class="qr-box home-qr" id="myQr" role="img" aria-label="Your IRLid QR code, for the other person to scan"></div>
+      <!-- Double tap does the same. This is the way in for keyboards and screen
+           readers, and shows only when focused, so the page stays just a code. -->
+      <button class="btn focus-reveal" id="qrFullscreenBtn" type="button">Show code full screen</button>
+    </div>
 
     <p class="home-help">
       <a href="about.html#a2">How does this work?</a>
@@ -71,40 +113,40 @@
     </div>
   </main>
 
+  <footer class="site-footer">
+    &copy; 2026 Spencer Austin. All rights reserved.
+    &nbsp;&middot;&nbsp;
+    <a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a>
+    &nbsp;&middot;&nbsp;
+    IRLid&trade;
+  </footer>
+
+  <dialog id="qrFullscreen" aria-label="Your IRLid QR code, full screen">
+    <div id="qrFullscreenHolder" role="img" aria-label="Your IRLid QR code, for the other person to scan"></div>
+    <button class="btn" type="button">Exit full screen</button>
+  </dialog>
+
   <script src="js/auth.js"></script>
   <script src="js/backend.js"></script>
-  <script src="js/nav.js"></script>
+  <script src="js/nav.js?v=6.8.41"></script>
   <script src="js/sign.js?v=5.0"></script>
   <script src="js/vendor/qrcode.min.js?v=1.5.1"></script>
   <script src="js/qr.js?v=63"></script>
 
   <script>
     const qrErrorEl = document.getElementById("qrError");
+    const qrCodeEl = document.querySelector(".home-code");
     function showErr(e){
       console.error(e);
+      // The full trace is in the console, and on the page in debug mode.
+      const msg = String(e && ((isDebug() && e.stack) || e.message) || e);
+      const [headline, ...detail] = msg.split("\n\n");
+      const strong = document.createElement("strong");
+      strong.textContent = headline;
+      qrErrorEl.replaceChildren(strong, detail.join("\n\n"));
       qrErrorEl.style.display = "block";
-
-      // GPS errors get a clean, human-readable card with fix instructions
-      if (e && e.irlidGeoError) {
-        qrErrorEl.style.fontFamily = "Arial, sans-serif";
-        qrErrorEl.style.whiteSpace = "pre-wrap";
-        const parts = (e.message || "").split("\n\n");
-        const headline = parts[0] || "Location unavailable.";
-        const detail = parts.slice(1).join("\n\n");
-        qrErrorEl.innerHTML =
-          "<strong style='display:block;margin-bottom:8px;font-size:15px;'>" +
-          "\uD83D\uDCCD " + headline.replace(/</g,"&lt;") +
-          "</strong>" +
-          "<span style='font-size:13px;line-height:1.6;'>" +
-          detail.replace(/</g,"&lt;").replace(/\n/g,"<br>") +
-          "</span>";
-        return;
-      }
-
-      // All other errors: keep original monospace stack trace style
-      qrErrorEl.style.fontFamily = "";
-      qrErrorEl.style.whiteSpace = "";
-      qrErrorEl.textContent = String(e && (e.stack || e.message) ? (e.stack || e.message) : e);
+      // No code yet: don't leave a big empty space where it would be.
+      if (!document.querySelector("#myQr canvas, #myQr img")) qrCodeEl.hidden = true;
     }
     window.addEventListener("error", (e) => showErr(e.error || e.message));
     window.addEventListener("unhandledrejection", (e) => showErr(e.reason || e));
@@ -121,7 +163,7 @@
       const navH = nav ? nav.getBoundingClientRect().height : 0;
 
       const vv = window.visualViewport;
-      const viewportH = vv ? vv.height : window.innerHeight;
+      const viewportH = vv ? vv.height * vv.scale : window.innerHeight; // zooming in must not shrink the code
 
       const pad = isMobile ? 16 : 40;
       const availH = Math.max(240, viewportH - headerH - (isMobile ? navH : 0) - pad);
@@ -132,6 +174,7 @@
 
     let cachedHello = null;
     let cachedHelloUrl = null;
+    let lastDrawn = "";
 
     async function generateHello(){
       if (typeof makeSignedHelloAsync === "function") {
@@ -199,8 +242,13 @@
         }
 
         // Re-render QR at current size (same HELLO)
+        qrCodeEl.hidden = false;
         const size = computeQrSize();
-        await makeQR("myQr", cachedHelloUrl, size);
+        const drawn = [size, window.innerWidth, window.innerHeight, window.devicePixelRatio].join();
+        if (drawn !== lastDrawn) {
+          await makeQR("myQr", cachedHelloUrl, size);
+          lastDrawn = drawn;
+        }
 
         qrErrorEl.style.display = "none";
         qrErrorEl.textContent = "";
@@ -212,7 +260,7 @@
     // Guard against concurrent renders (prevents double QR on load and back-navigation)
     let _qrRendering = false;
     async function safeRenderHelloQr() {
-      if (_qrRendering) return;
+      if (_qrRendering) { rerender(); return; }
       _qrRendering = true;
       try { await renderHelloQr(); } finally { _qrRendering = false; }
     }
@@ -228,8 +276,8 @@
     window.addEventListener("orientationchange", rerender);
     if (window.visualViewport) window.visualViewport.addEventListener("resize", rerender);
 
-    // Initial render — via rerender so it goes through the same debounce path
-    rerender();
+    // First draw straight away. A resize while it runs is drawn afterwards.
+    safeRenderHelloQr();
 
     function isDebug(){
       try{
@@ -270,108 +318,54 @@
       });
     }
 
-    // ========== Double-tap fullscreen QR ==========
+    // ========== Full screen QR: double tap, double click or the button ==========
+    // A <dialog> keeps keyboard focus inside, closes on Escape and gives focus
+    // back afterwards. It also covers iOS, which has no Fullscreen API.
     (function(){
       const qrEl = document.getElementById("myQr");
-      if (!qrEl) return;
-
-      // Fullscreen overlay (CSS fallback for iOS which lacks Fullscreen API)
-      const overlay = document.createElement("div");
-      overlay.id = "qrFullscreenOverlay";
-      overlay.style.cssText = "display:none;position:fixed;inset:0;z-index:99999;background:#000;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;";
-      const qrHolder = document.createElement("div");
-      qrHolder.id = "qrFullscreenHolder";
-      qrHolder.style.cssText = "width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;";
-      const hint = document.createElement("div");
-      hint.textContent = "Tap to exit";
-      hint.style.cssText = "position:absolute;bottom:max(24px,env(safe-area-inset-bottom,12px));color:rgba(255,255,255,0.35);font:500 13px/1 system-ui,sans-serif;letter-spacing:0.04em;";
-      overlay.appendChild(qrHolder);
-      overlay.appendChild(hint);
-      document.body.appendChild(overlay);
-
-      let isFullscreen = false;
+      const dialog = document.getElementById("qrFullscreen");
+      const holder = document.getElementById("qrFullscreenHolder");
+      if (!qrEl || !dialog || !dialog.showModal) return;
+      const root = document.documentElement;
+      const nativeFullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
+      let opening = false;
 
       async function enterFullscreenQr(){
-        if (isFullscreen) return;
-        isFullscreen = true;
-
-        // Try native fullscreen first (works on Android Chrome, desktop)
+        if (opening || dialog.open || !cachedHelloUrl) return;
+        opening = true;
         try {
-          if (document.documentElement.requestFullscreen) {
-            await document.documentElement.requestFullscreen();
-          } else if (document.documentElement.webkitRequestFullscreen) {
-            document.documentElement.webkitRequestFullscreen();
-          }
+          // Before showModal(), so the dialog ends up on top.
+          if (root.requestFullscreen) await root.requestFullscreen();
+          else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
         } catch(e){}
-
-        overlay.style.display = "flex";
-        document.body.style.overflow = "hidden";
-
-        // Render a large QR into the fullscreen holder
-        const vw = window.innerWidth || screen.width;
-        const vh = window.innerHeight || screen.height;
-        const size = Math.floor(Math.min(vw, vh) - 32);
-        if (cachedHelloUrl && typeof makeQR === "function") {
-          qrHolder.innerHTML = "";
-          await makeQR("qrFullscreenHolder", cachedHelloUrl, size);
-        }
+        dialog.showModal();
+        opening = false;
+        await makeQR("qrFullscreenHolder", cachedHelloUrl, Math.min(window.innerWidth, window.innerHeight));
       }
 
-      function exitFullscreenQr(){
-        if (!isFullscreen) return;
-        isFullscreen = false;
-        overlay.style.display = "none";
-        document.body.style.overflow = "";
-        qrHolder.innerHTML = "";
-
+      dialog.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("close", () => {
+        holder.replaceChildren();
+        if (!nativeFullscreen()) return;
         try {
-          if (document.exitFullscreen) document.exitFullscreen();
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
           else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
         } catch(e){}
-
-        // Re-render normal QR
-        rerender();
+      });
+      // Left native full screen another way (Escape, or Back on Android)
+      for (const type of ["fullscreenchange", "webkitfullscreenchange"]) {
+        document.addEventListener(type, () => { if (!nativeFullscreen() && dialog.open) dialog.close(); });
       }
 
-      // Exit on native fullscreen change (e.g. back button on Android)
-      document.addEventListener("fullscreenchange", () => {
-        if (!document.fullscreenElement && isFullscreen) exitFullscreenQr();
-      });
-      document.addEventListener("webkitfullscreenchange", () => {
-        if (!document.webkitFullscreenElement && isFullscreen) exitFullscreenQr();
-      });
-
-      // Tap overlay to exit
-      overlay.addEventListener("click", exitFullscreenQr);
-
-      // Double-tap detection on the QR element
+      document.getElementById("qrFullscreenBtn").addEventListener("click", enterFullscreenQr);
+      qrEl.addEventListener("dblclick", (e) => { e.preventDefault(); enterFullscreenQr(); });
       let lastTap = 0;
-      qrEl.addEventListener("touchend", function(e){
+      qrEl.addEventListener("touchend", (e) => {
         const now = Date.now();
-        if (now - lastTap < 350) {
-          e.preventDefault();
-          enterFullscreenQr();
-          lastTap = 0;
-        } else {
-          lastTap = now;
-        }
+        if (now - lastTap < 350) { e.preventDefault(); enterFullscreenQr(); lastTap = 0; }
+        else lastTap = now;
       }, { passive: false });
-
-      // Desktop: double-click
-      qrEl.addEventListener("dblclick", function(e){
-        e.preventDefault();
-        if (isFullscreen) exitFullscreenQr();
-        else enterFullscreenQr();
-      });
     })();
   </script>
-
-  <footer class="site-footer">
-    &copy; 2026 Spencer Austin. All rights reserved.
-    &nbsp;&middot;&nbsp;
-    <a href="https://github.com/BunHead/IRLid/blob/main/LICENSE">Licence</a>
-    &nbsp;&middot;&nbsp;
-    IRLid&trade;
-  </footer>
 </body>
 </html>
