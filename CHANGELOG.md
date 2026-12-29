@@ -2,6 +2,10 @@
 
 Release history of the dashboard shell, newest first. It used to live in one very long comment on the `CACHE_VERSION` line in `sw.js`. Copied here unchanged on 10 Nov 2026 (review 5.3) so it can be read on a phone. Each entry starts with its service-worker cache version where the original had one.
 
+## irlid-shell-v232
+
+v6.8.41 MONOCHROME AND KEYBOARD POLISH (main website): the landing page is still just the QR code, now bigger and sharper on a phone, in the same font as the information pages, with the same one-row menu. Pinch-zooming no longer redraws the code at a lower resolution. Full screen (double tap) also works from a keyboard or screen reader, closes with Escape, and fills the screen. Errors are plain words; the technical trace shows in debug mode only. The app pages (scan, accept, check, receipt, account, settings, login, org-login) use black, white and grey instead of blue; green, amber and red stay for results and warnings only. Menus close when you tab out of them, Escape puts you back on the menu button, and each page's menu marks where you are. Every app page has a main heading. Receipts in My Receipts can be opened, and the copy chips on a receipt used, from a keyboard. Unused landing page styles were removed from css/site.css.
+
 ## irlid-shell-v231
 
 v6.8.40 PUBLIC INFORMATION PAGES: about.html, features.html, contact.html, forums.html and the blog have clearer content and layout in the original black-and-white style (css/site.css). The landing page keeps its original minimal QR code design, with better contrast for its link. The dashboard image upload and QR data field have accessible labels, and the dashboard export buttons are separate from the disclosure controls.

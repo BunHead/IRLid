@@ -26,7 +26,7 @@
     }
     .check-subtitle {
       font-size: 14px;
-      color: #55606c;
+      color: #595959;
       margin: 0 0 20px;
     }
 
@@ -45,8 +45,7 @@
       font-family: monospace;
     }
     .check-input-wrap input:focus {
-      border-color: #00b894;
-      outline: none;
+      border-color: #000;
     }
     .check-input-wrap button {
       padding: 10px 20px;
@@ -61,7 +60,7 @@
     .check-input-wrap button:hover { background: #333; }
     .check-or {
       text-align: center;
-      color: #55606c;
+      color: #595959;
       font-size: 13px;
       margin: 12px 0;
     }
@@ -82,7 +81,7 @@
     /* Status */
     .check-status {
       font-size: 14px;
-      color: #55606c;
+      color: #595959;
       min-height: 22px;
       margin-bottom: 16px;
     }
@@ -127,7 +126,7 @@
     .party-role {
       font-weight: 700;
       font-size: 13px;
-      color: #55606c;
+      color: #595959;
       text-transform: uppercase;
       letter-spacing: .04em;
     }
@@ -138,7 +137,7 @@
     }
     .party-detail {
       font-size: 13px;
-      color: #55606c;
+      color: #595959;
       margin: 2px 0;
     }
     .party-avatar {
@@ -177,7 +176,7 @@
       vertical-align: top;
     }
     .check-meta td:first-child {
-      color: #55606c;
+      color: #595959;
       width: 100px;
     }
 
@@ -189,7 +188,7 @@
       padding: 12px 16px;
       font-size: 14px;
       font-weight: 600;
-      color: #55606c;
+      color: #595959;
       cursor: pointer;
       user-select: none;
     }
@@ -251,11 +250,8 @@
     /* --- Protocol-version indicator: top bar on panel + pill in header --- */
     .party-panel { border-top: 4px solid transparent; transition: border-color 0.3s, box-shadow 0.3s; }
     .party-panel.v3 { border-top-color: #999; }
-    .party-panel.v4 { border-top-color: #4a6cf7; }
-    .party-panel.v5 {
-      border-top-color: #2d8f3a;
-      box-shadow: 0 0 14px rgba(45, 143, 58, 0.18), inset 0 0 0 1px rgba(45, 143, 58, 0.08);
-    }
+    .party-panel.v4 { border-top-color: #555; }
+    .party-panel.v5 { border-top-color: #000; }
 
     .version-pill {
       display: inline-flex;
@@ -279,15 +275,14 @@
       color: #555;
     }
     .version-pill.v4 {
-      background: #e6efff;
-      border-color: #7b9fff;
-      color: #1a3a8f;
+      background: #fff;
+      border-color: #111;
+      color: #111;
     }
     .version-pill.v5 {
-      background: linear-gradient(135deg, #d8f5d8 0%, #eafff0 100%);
-      border-color: #2d8f3a;
-      color: #0f5a1a;
-      box-shadow: 0 0 10px rgba(45, 143, 58, 0.25);
+      background: #111;
+      border-color: #111;
+      color: #fff;
     }
   </style>
   <link rel="stylesheet" href="css/app.css">
@@ -298,15 +293,15 @@
 <header class="site-header">
   <div class="brand-wrap">
     <a class="brand" href="index.html" aria-label="IRLid Home">
-      <img src="logo.png" alt="IRLid Logo" id="logo" onerror="this.style.display='none'">
+      <img src="logo.png" alt="" id="logo" onerror="this.style.display='none'">
     </a>
   </div>
   <nav class="site-nav" aria-label="Primary">
     <a class="nav-btn" href="index.html">Home</a>
     <a class="nav-btn" href="scan.html">Scan</a>
     <details class="nav-dropdown" id="aboutDropdown">
-      <summary class="nav-btn">Info ▼</summary>
-      <div class="dropdown-menu" role="menu" aria-label="Info menu">
+      <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+      <div class="dropdown-menu">
         <a href="check.html" aria-current="page">Check</a>
         <a href="about.html">About</a>
         <a href="forums.html">Community</a>
@@ -333,7 +328,7 @@
     📎 Upload Image
     <input type="file" id="uploadInput" accept="image/*" style="display:none;" />
   </label>
-  <div id="uploadStatus" style="font-size:13px; color:#55606c; margin-bottom:8px; min-height:20px;"></div>
+  <div id="uploadStatus" style="font-size:13px; color:#595959; margin-bottom:8px; min-height:20px;"></div>
 
   <div id="scannerWrap">
     <div id="scanner"></div>

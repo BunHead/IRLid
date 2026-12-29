@@ -88,6 +88,92 @@ test("landing page: makes a valid signed code by itself, with no other site", { 
   } finally { await res.closeAll(); }
 });
 
+test("landing page: a big, sharp code that survives zooming, and full screen from the keyboard", { skip: e2eSkip, timeout: 60000 }, async (t) => {
+  const res = cleanup(t);
+  try {
+    const browser = res.browser(await chromium.launch());
+    const { ctx } = await open(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage();
+    await page.goto(SITE);
+    await page.waitForSelector("#myQr canvas");
+    await page.addScriptTag({ content: JSQR });
+    const code = () => page.evaluate(() => { const c = document.querySelector("#myQr canvas"); return { px: c.width, css: c.getBoundingClientRect().width }; });
+    const before = await code();
+    assert.equal(before.px, Math.floor(before.css * 3), "drawn at the screen's own resolution, not squashed");
+    assert.ok(before.css >= 390 * 0.8, "fills the phone: " + before.css);
+
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 3 });
+    await page.waitForFunction(() => visualViewport.scale > 2.9);
+    await page.waitForTimeout(400); // longer than the 150 ms redraw delay
+    assert.deepEqual(await code(), before, "pinch zoom does not redraw the code smaller");
+    await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
+
+    const button = page.locator("#qrFullscreenBtn");
+    assert.ok((await button.boundingBox()).width <= 1, "out of sight until focused");
+    await page.locator(".site-nav a").last().focus();
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "qrFullscreenBtn");
+    assert.ok((await button.boundingBox()).height >= 44, "shown when focused");
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#qrFullscreenHolder canvas");
+    assert.equal(await scan(page, "#qrFullscreenHolder"), await scan(page, "#myQr"), "the same code");
+    await page.keyboard.press("Tab");
+    assert.ok(await page.evaluate(() => document.activeElement === document.body || !!document.activeElement.closest("dialog")), "focus never lands behind it");
+    await page.locator("#qrFullscreen button").focus();
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#qrFullscreen", { state: "hidden" });
+    assert.equal(await page.evaluate(() => document.activeElement.id), "qrFullscreenBtn", "focus goes back");
+  } finally { await res.closeAll(); }
+});
+
+test("menus: Escape gives focus back, tabbing out closes, and the current page is marked", { skip: e2eSkip, timeout: 60000 }, async (t) => {
+  const res = cleanup(t);
+  try {
+    const browser = res.browser(await chromium.launch());
+    const { ctx } = await open(browser, { viewport: { width: 1280, height: 800 } });
+    const page = await ctx.newPage();
+    for (const p of ["index.html", "about.html", "check.html"]) {
+      await page.goto(SITE + p);
+      const menu = page.locator("#aboutDropdown");
+      const isOpen = () => menu.evaluate((d) => d.open);
+      await menu.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+      assert.ok(await isOpen(), p);
+      await page.keyboard.press("Escape");
+      assert.ok(!(await isOpen()), p);
+      assert.equal(await page.evaluate(() => document.activeElement.tagName), "SUMMARY", p);
+      await page.keyboard.press("Enter");
+      for (let i = 0; i < 6; i++) await page.keyboard.press("Tab"); // five links, then Login
+      assert.equal(await page.evaluate(() => document.activeElement.textContent), "Login", p);
+      assert.ok(!(await isOpen()), p + ": closed after tabbing out");
+      assert.deepEqual(await page.locator(".site-nav [aria-current=page]").evaluateAll((a) => a.map((x) => x.getAttribute("href"))), [p], p);
+    }
+  } finally { await res.closeAll(); }
+});
+
+test("receipts: a keyboard can open one from the list, and the Check box shows focus", { skip: e2eSkip, timeout: 60000 }, async (t) => {
+  const res = cleanup(t);
+  try {
+    const browser = res.browser(await chromium.launch());
+    const { ctx } = await open(browser, { viewport: { width: 390, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(SITE + "contact.html");
+    await page.evaluate(() => localStorage.setItem("irlid_org_receipts", JSON.stringify([{ receipt_id: "r1", org_name: "Test Venue", created_at: 1766900000 }])));
+    await page.goto(SITE + "receipt.html");
+    const row = page.getByRole("button", { name: "Test Venue" });
+    await row.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/receipt.html?org_receipt=r1");
+
+    await page.goto(SITE + "check.html");
+    await page.keyboard.press("Tab");
+    await page.locator(".check-input-wrap input").focus();
+    assert.equal(await page.locator(".check-input-wrap input").evaluate((e) => getComputedStyle(e).outlineStyle), "solid");
+  } finally { await res.closeAll(); }
+});
+
 test("landing page: no location shows the original error message", { skip: e2eSkip, timeout: 60000 }, async (t) => {
   const res = cleanup(t);
   try {
@@ -96,6 +182,9 @@ test("landing page: no location shows the original error message", { skip: e2eSk
     const page = await ctx.newPage();
     await page.goto(SITE);
     await page.waitForSelector("#qrError", { state: "visible" });
-    assert.ok((await page.locator("#qrError").innerText()).trim().length > 0);
+    const text = (await page.locator("#qrError").innerText()).trim();
+    assert.match(text, /^Location/);
+    assert.ok(!/\bat \S+:\d+/.test(text), "no stack trace");
+    assert.ok(!(await page.locator("#myQr").isVisible()), "no empty space where the code would be");
   } finally { await res.closeAll(); }
 });

@@ -24,7 +24,7 @@
       width: 44px; height: 52px; text-align: center; font-size: 22px; font-weight: 700;
       border: 2px solid #ccc; padding: 0;
     }
-    .link-code-inputs input:focus { border-color: #000; outline: none; }
+    .link-code-inputs input:focus { border-color: #000; }
     #googleBtnWrap { display: flex; justify-content: center; margin: 12px 0; }
 
     /* Recent receipts list */
@@ -38,11 +38,11 @@
       gap: 8px;
     }
     .receipt-row:last-child { border-bottom: none; }
-    .receipt-row-meta { color: #55606c; font-size: 12px; }
+    .receipt-row-meta { color: #595959; font-size: 12px; }
     .receipt-row-hash {
       font-family: monospace;
       font-size: 11px;
-      color: #55606c;
+      color: #595959;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -55,7 +55,7 @@
       color: #111;
       text-decoration: underline;
     }
-    .receipt-empty { font-size: 13px; color: #55606c; }
+    .receipt-empty { font-size: 13px; color: #595959; }
   </style>
   <link rel="stylesheet" href="css/app.css">
 </head>
@@ -64,15 +64,15 @@
   <header class="site-header">
     <div class="brand-wrap">
       <a class="brand" href="index.html" aria-label="IRLid Home">
-        <img src="logo.png" alt="IRLid Logo" id="logo" onerror="this.style.display='none'">
+        <img src="logo.png" alt="" id="logo" onerror="this.style.display='none'">
       </a>
     </div>
     <nav class="site-nav" aria-label="Primary">
       <a class="nav-btn" href="index.html">Home</a>
       <a class="nav-btn" href="scan.html">Scan</a>
       <details class="nav-dropdown" id="aboutDropdown">
-        <summary class="nav-btn">Info ▼</summary>
-        <div class="dropdown-menu" role="menu" aria-label="Info menu">
+        <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+        <div class="dropdown-menu">
         <a href="check.html">Check</a>
         <a href="about.html">About</a>
         <a href="forums.html">Community</a>
@@ -85,6 +85,7 @@
   </header>
 
   <main class="page-main">
+    <h1 class="sr-only">Login</h1>
     <div class="login-wrap">
 
       <!-- Already logged in -->
@@ -93,14 +94,14 @@
         <!-- Welcome header -->
         <div class="panel" style="margin-bottom:16px;">
           <h2 style="margin:0 0 4px;">Welcome, <span id="welcomeName"></span></h2>
-          <p id="welcomeInfo" style="margin:0; font-size:13px; color:#55606c;"></p>
+          <p id="welcomeInfo" style="margin:0; font-size:13px; color:#595959;"></p>
         </div>
 
         <!-- Recent receipts -->
         <div class="panel" id="receiptsPanel">
           <h3 style="margin:0 0 12px; font-size:15px;">Recent Receipts</h3>
           <div id="receiptsList">
-            <p style="font-size:13px; color:#55606c;">Loading receipts…</p>
+            <p style="font-size:13px; color:#595959;">Loading receipts…</p>
           </div>
           <div style="margin-top:12px;">
             <a class="btn" href="receipt.html" style="font-size:13px;">View all receipts</a>
@@ -218,7 +219,7 @@
         } else if (result.status === 403 && result.data && result.data.error === "not_on_allowlist") {
           googleStatus.innerHTML = '<strong>IRLid login is currently for Recognised members.</strong><br>'
             + '<a href="https://patreon.com/c/IRLid" target="_blank" rel="noopener">Support on Patreon (from &pound;1/month)</a> to unlock receipt history, login, and trust score.'
-            + '<br><span style="font-size:12px;color:#55606c;">Anonymous handshakes and receipts are always free &mdash; no login needed.</span>';
+            + '<br><span style="font-size:12px;color:#595959;">Anonymous handshakes and receipts are always free &mdash; no login needed.</span>';
         } else {
           googleStatus.textContent = "Error: " + (result.error || "Google sign-in failed.");
         }
@@ -240,7 +241,7 @@
     // ===== Load and render recent receipts =====
     // listReceipts(page) returns { receipts: [{hash, created_at, ...}], total, page }
     async function loadRecentReceipts() {
-      receiptsList.innerHTML = '<p style="font-size:13px;color:#55606c;">Loading receipts…</p>';
+      receiptsList.innerHTML = '<p style="font-size:13px;color:#595959;">Loading receipts…</p>';
       try {
         var result = await window.IRLBackend.listReceipts(1);
         if (!result || !result.ok) throw new Error(result ? (result.error || "failed") : "no response");

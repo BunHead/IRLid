@@ -68,15 +68,44 @@ test("landing page keeps the original minimal QR layout", () => {
   const html = read("index.html");
   assert.match(html, /class="qr-box home-qr" id="myQr"/);
   assert.match(html, /How does this work\?/);
+  assert.match(html, /<button class="btn focus-reveal" id="qrFullscreenBtn"/, "full screen has a keyboard way in, hidden until focused");
   assert.ok(!/class="[^"]*\bhero\b/.test(html));
   assert.ok(!html.includes("Meet in real life. Get a signed record."));
 });
 
-test("public information pages and their illustrations are monochrome", () => {
-  for (const p of ["css/site.css", ...PAGES.filter((p) => p !== "index.html"), "img/step1-hello.svg", "img/step2-accept.svg", "img/step3-receipt.svg"]) {
-    for (const [hex] of read(p).matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) {
-      const h = hex.length === 4 ? [...hex.slice(1)].map((c) => c + c).join("") : hex.slice(1);
-      assert.ok(h.slice(0, 2) === h.slice(2, 4) && h.slice(2, 4) === h.slice(4, 6), p + " " + hex);
-    }
+// Every #hex colour in a file that is not black, white or grey.
+const coloured = (text) => [...text.matchAll(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)].map(([hex]) => hex.toLowerCase()).filter((hex) => {
+  const h = hex.length === 4 ? [...hex.slice(1)].map((c) => c + c).join("") : hex.slice(1);
+  return !(h.slice(0, 2) === h.slice(2, 4) && h.slice(2, 4) === h.slice(4, 6));
+});
+
+test("public pages, their illustrations and the shared menu are monochrome", () => {
+  for (const p of ["css/site.css", ...PAGES, "js/nav.js", "img/step1-hello.svg", "img/step2-accept.svg", "img/step3-receipt.svg"]) {
+    assert.deepEqual(coloured(read(p)), [], p);
+  }
+});
+
+test("shared app styles are monochrome apart from result and warning colours", () => {
+  // Red: stop, or an error. Pale green and red: a check passed or failed. No blue.
+  const allowed = { "css/app.css": ["#c81e1e", "#c00"], "css/style.css": ["#eaffea", "#c8f2c8", "#ffecec", "#ffd0d0"] };
+  for (const [p, ok] of Object.entries(allowed)) assert.deepEqual(coloured(read(p)).filter((c) => !ok.includes(c)), [], p);
+});
+
+test("app pages use no blue", () => {
+  for (const p of ["scan", "accept", "check", "receipt", "account", "settings", "login", "org-login"]) {
+    const blue = coloured(read(p + ".html")).filter((c) => {
+      const h = c.length === 4 ? [...c.slice(1)].map((x) => x + x).join("") : c.slice(1);
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+      return b > r + 10 && b > g + 10;
+    });
+    assert.deepEqual(blue, [], p);
+  }
+});
+
+test("each app page has one h1, and its menu is not announced as an application menu (I5)", () => {
+  for (const p of ["scan", "accept", "check", "receipt", "account", "settings", "login", "org-login"]) {
+    const html = read(p + ".html");
+    assert.equal((html.match(/<h1[ >]/g) || []).length, 1, p);
+    assert.ok(!/role="menu"/.test(html), p);
   }
 });

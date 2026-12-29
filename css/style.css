@@ -111,6 +111,15 @@ body{
 .site-nav .nav-btn:hover{ background:#111; }
 .site-nav .nav-btn:active{ background:#222; }
 
+/* The page you are on: a line under the word. A bar at the edge of the menu
+   would run into the white page. */
+.site-nav .nav-btn[aria-current="page"],
+.dropdown-menu a[aria-current="page"]{
+  text-decoration:underline;
+  text-decoration-thickness:3px;
+  text-underline-offset:6px;
+}
+
 /* Dropdown */
 .nav-dropdown{ position:relative; }
 .nav-dropdown > summary{ list-style:none; }
@@ -186,25 +195,7 @@ body{
   height:auto;
 }
 
-/* Mobile: cap QR at 72vw so "How it works" is visible below the fold */
-@media (max-width: 720px){
-  .home-qr canvas,
-  .home-qr img{
-    width: 72vw !important;
-    height: 72vw !important;
-  }
-}
-
-#qrError{
-  display:none;
-  margin: 8px var(--side-pad) 0 var(--side-pad);
-  padding:10px;
-  border:1px solid #f3c0c0;
-  background:#fff3f3;
-  color:#600;
-  font-family: ui-monospace, monospace;
-  white-space: pre-wrap;
-}
+#qrError{ display:none; }
 
 /* Scanner container */
 #scanner{
@@ -405,7 +396,8 @@ pre{
 
 /* 2.4.7 Focus Visible — a clear keyboard focus ring on every
    interactive element. Only shows for keyboard users (:focus-visible),
-   so mouse clicks don't get a ring. */
+   so mouse clicks don't get a ring. Black with a white edge, so it shows
+   on light and dark backgrounds alike (1.4.11, 3:1). */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -414,10 +406,19 @@ textarea:focus-visible,
 summary:focus-visible,
 [tabindex]:focus-visible,
 [role="button"]:focus-visible {
-  outline: 3px solid #58a6ff;
+  outline: 3px solid #000;
   outline-offset: 2px;
-  border-radius: 3px;
+  box-shadow: 0 0 0 2px #fff;
 }
+/* On the black menu: white, inside the button. */
+.site-nav .nav-btn:focus-visible,
+.dropdown-menu a:focus-visible {
+  outline-color: #fff;
+  outline-offset: -5px;
+  box-shadow: none;
+}
+/* The skip link puts focus on the page itself; no ring round all of it. */
+main[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
 
 /* 2.4.1 Bypass Blocks — "Skip to main content" link, hidden until
    focused, then pinned top-left. Injected by js/nav.js. */
@@ -427,17 +428,20 @@ summary:focus-visible,
   top: -48px;
   z-index: 100000;
   padding: 8px 14px;
-  background: #58a6ff;
-  color: #04101f;
+  background: #fff;
+  color: #000;
   font-weight: 700;
-  border-radius: 0 0 8px 8px;
   text-decoration: none;
   transition: top 0.15s ease;
 }
 .skip-link:focus {
   top: 0;
-  outline: 3px solid #04101f;
-  outline-offset: 2px;
+  outline: 3px solid #000;
+  outline-offset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link { transition: none; }
 }
 
 /* Visually-hidden but available to screen readers (for sr-only headings). */

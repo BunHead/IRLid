@@ -19,7 +19,7 @@
     /* ---- chip picker (v4 settings) ---- */
     .settings-group-label{
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em;
-      color: #55606c; font-weight: 700; margin: 0 0 8px;
+      color: #595959; font-weight: 700; margin: 0 0 8px;
     }
     .chip-row{ display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
     .chip-pick{
@@ -31,7 +31,7 @@
     .chip-pick.active{ background: #111; color: #fff; border-color: #111; }
     .chip-pick.strict{ border-color: #e0c000; background: #fffbe6; color: #7a6000; }
     .chip-pick.strict.active{ background: #7a6000; color: #fff; border-color: #7a6000; }
-    .chip-desc{ font-size: 12px; color: #55606c; margin-bottom: 14px; }
+    .chip-desc{ font-size: 12px; color: #595959; margin-bottom: 14px; }
     /* ---- bio-metric status ---- */
     .bio-status-row{
       display: flex; align-items: center; gap: 8px;
@@ -40,7 +40,7 @@
     }
     .bio-status-row.enrolled{ background: #eaffea; color: #1a6e1a; }
     .bio-status-row.not-enrolled{ background: #fff8e1; color: #a05000; }
-    .bio-status-row.unavailable{ background: #f5f5f5; color: #55606c; }
+    .bio-status-row.unavailable{ background: #f5f5f5; color: #595959; }
     .bio-dot{ width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .dot-green{ background: #1a6e1a; }
     .dot-orange{ background: #e65100; }
@@ -53,7 +53,7 @@
   <header class="site-header">
     <div class="brand-wrap">
       <a class="brand" href="index.html" aria-label="IRLid Home">
-        <img src="logo.png" alt="IRLid Logo" id="logo" onerror="this.style.display='none'">
+        <img src="logo.png" alt="" id="logo" onerror="this.style.display='none'">
       </a>
     </div>
 
@@ -62,8 +62,8 @@
       <a class="nav-btn" href="scan.html">Scan</a>
 
       <details class="nav-dropdown" id="aboutDropdown">
-        <summary class="nav-btn">Info ▼</summary>
-        <div class="dropdown-menu" role="menu" aria-label="Info menu">
+        <summary class="nav-btn">Info <span aria-hidden="true">▼</span></summary>
+        <div class="dropdown-menu">
         <a href="check.html">Check</a>
         <a href="about.html">About</a>
         <a href="forums.html">Community</a>
@@ -78,7 +78,7 @@
 
   <main class="page-main">
     <div class="settings-wrap">
-      <h2 style="margin: 6px 0 10px;">Settings</h2>
+      <h1 style="margin: 6px 0 10px;">Settings</h1>
 
       <div class="panel">
         <div class="settings-row">
@@ -112,7 +112,7 @@
       </div>
 
       <div class="panel">
-        <h3 style="margin: 0 0 8px;">Data</h3>
+        <h3 aria-level="2" style="margin: 0 0 8px;">Data</h3>
         <p class="small" style="margin: 0 0 10px;">
           All data is stored locally in your browser (no backend). Clearing data cannot be undone.
         </p>
@@ -123,7 +123,7 @@
       </div>
 
       <div class="panel" id="identityPanel">
-        <h3 style="margin: 0 0 8px;">Identity</h3>
+        <h3 aria-level="2" style="margin: 0 0 8px;">Identity</h3>
         <p class="small" style="margin: 0 0 8px;">
           Your signing key is stored on-device. This page shows a short identifier for debugging.
         </p>
@@ -139,8 +139,8 @@
 
       <!-- ===== v4 Trust & Verification Settings ===== -->
       <div class="panel">
-        <h3 style="margin:0 0 4px;">Trust &amp; Verification</h3>
-        <p class="small" style="margin:0 0 18px; color:#55606c;">Adjust how strictly IRLid checks co-presence. Tighter settings increase your confidence score. All defaults work well for everyday use.</p>
+        <h3 aria-level="2" style="margin:0 0 4px;">Trust &amp; Verification</h3>
+        <p class="small" style="margin:0 0 18px; color:#595959;">Adjust how strictly IRLid checks co-presence. Tighter settings increase your confidence score. All defaults work well for everyday use.</p>
 
         <!-- Distance tolerance -->
         <div class="settings-group-label">📍 Distance tolerance</div>
@@ -185,8 +185,8 @@
 
       <!-- ===== Trust History ===== -->
       <div class="panel">
-        <h3 style="margin:0 0 4px;">📊 Trust History</h3>
-        <p class="small" style="margin:0 0 10px; color:#55606c;">IRLid stores a compact log of verified receipts on this device to build your local trust score (receipt depth, location diversity, device consistency).</p>
+        <h3 aria-level="2" style="margin:0 0 4px;">📊 Trust History</h3>
+        <p class="small" style="margin:0 0 10px; color:#595959;">IRLid stores a compact log of verified receipts on this device to build your local trust score (receipt depth, location diversity, device consistency).</p>
         <div class="settings-kv" id="trustHistoryLine">Loading…</div>
         <div class="controls" style="justify-content:flex-start; gap:10px; margin-top:10px;">
           <button class="btn secondary" id="clearTrustBtn" type="button">Clear trust history</button>
@@ -195,8 +195,8 @@
 
       <!-- ===== v5 Hardware-Backed Signing (Passkey / Secure Enclave) ===== -->
       <div class="panel" id="v5Panel">
-        <h3 style="margin:0 0 4px;">🔒 Hardware-Backed Signing</h3>
-        <p class="small" style="margin:0 0 12px; color:#55606c;">
+        <h3 aria-level="2" style="margin:0 0 4px;">🔒 Hardware-Backed Signing</h3>
+        <p class="small" style="margin:0 0 12px; color:#595959;">
           Keeps your IRLid signing key in your device's Secure Enclave (Apple) /
           TEE (Android) / Windows Hello TPM. The private key never leaves the hardware,
           and a device unlock (Face ID, Touch ID, fingerprint, or PIN) is required at every signature.
@@ -240,7 +240,7 @@
         </div>
 
         <div id="v5UnavailSection" style="display:none;">
-          <div class="settings-kv" style="color:#55606c;">
+          <div class="settings-kv" style="color:#595959;">
             Hardware-backed signing requires a platform authenticator (Touch ID, Face ID,
             fingerprint, or Windows Hello) and a recent browser (Safari on iOS 16+,
             Chrome on Android 9+, or Edge/Chrome on Windows with Windows Hello set up).
@@ -252,8 +252,8 @@
              unavailable on this device, or when it is already enrolled so it
              can still be managed/removed. sign.js ignores it whenever v5 signs. -->
         <div id="bioLegacyBlock" style="display:none; margin-top:18px; padding-top:14px; border-top:1px solid rgba(127,127,127,0.25);">
-        <h4 style="margin:0 0 4px;">👆 Older unlock check (fallback)</h4>
-        <p class="small" style="margin:0 0 12px; color:#55606c;">Only used when the hardware-backed key above is off or not available. Asks for a device unlock before each handshake, but the signing key itself stays in the browser. Not needed for the Org portal.</p>
+        <h4 aria-level="3" style="margin:0 0 4px;">👆 Older unlock check (fallback)</h4>
+        <p class="small" style="margin:0 0 12px; color:#595959;">Only used when the hardware-backed key above is off or not available. Asks for a device unlock before each handshake, but the signing key itself stays in the browser. Not needed for the Org portal.</p>
 
         <div id="bioStatusRow" class="bio-status-row not-enrolled">
           <div class="bio-dot dot-orange" id="bioDot"></div>
@@ -277,7 +277,7 @@
         </div>
 
         <div id="bioUnavailSection" style="display:none;">
-          <div class="settings-kv" style="color:#55606c;">Device unlock (Face ID / fingerprint / passcode) via WebAuthn is not available on this device or browser. Try Safari on iOS 16+ or Chrome on Android 9+.</div>
+          <div class="settings-kv" style="color:#595959;">Device unlock (Face ID / fingerprint / passcode) via WebAuthn is not available on this device or browser. Try Safari on iOS 16+ or Chrome on Android 9+.</div>
         </div>
         </div>
       </div>
